@@ -7,12 +7,12 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel a Netflix Subscription in 2026 (Web, App, Apple, Google)',
     metaTitle: 'How to Cancel Netflix in 2026',
     description:
-      'Cancel a Netflix subscription on the web, in the mobile app, or through Apple, Google, or PayPal billing - and keep watching until your paid period ends.',
+      'Cancel a Netflix subscription on the web, in the mobile app, or through Apple, Google, or PayPal billing, and keep watching until your paid period ends.',
     publishedAt: '2026-06-22',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Netflix takes about two minutes once you know where you are billed. The only real catch is third-party billing - if you signed up through Apple, Google, or PayPal, the cancel button is not inside Netflix.',
+      'Cancelling Netflix takes about two minutes once you know who bills you. If you signed up through Apple, Google, or PayPal, the cancel button is not inside Netflix.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -21,12 +21,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Do I lose Netflix access immediately when I cancel?',
         answer:
-          'No. You keep watching until the end of the period you have already paid for, then the account stops billing. There is nothing to refund, so cancelling early in a cycle costs you nothing - you simply use the time you already bought.',
+          'No. You keep watching until the end of the period you have already paid for, then the account stops billing. There is nothing to refund, so cancelling early in a cycle costs you nothing; you use the time you already bought.',
       },
       {
         question: 'Why is there no cancel option in my Netflix account?',
         answer:
-          'Because Netflix is not the merchant. If you subscribed through Apple, Google Play, or PayPal, the charge belongs to that platform and the cancel button lives there instead. Check the payment method on your Netflix account page, or find the Netflix receipt in your inbox - it names who is actually billing you.',
+          'Because Netflix is not the merchant. If you subscribed through Apple, Google Play, or PayPal, the charge belongs to that platform and the cancel button is there instead. Check the payment method on your Netflix account page, or find the Netflix receipt in your inbox, which names who is billing you.',
       },
       {
         question: 'Does cancelling Netflix delete my profiles and viewing history?',
@@ -45,15 +45,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel Netflix, go to netflix.com, open Account, and select "Cancel Membership". If you subscribed through Apple, Google Play, or PayPal, you must cancel there instead - the option will not appear inside Netflix. Either way, you keep access until the end of your current paid period and there is nothing to refund.',
+        text: 'TL;DR: To cancel Netflix, go to netflix.com, open Account, and select "Cancel Membership". If you subscribed through Apple, Google Play, or PayPal, you must cancel there instead, because the option will not appear inside Netflix. Either way, you keep access until the end of your current paid period and there is nothing to refund.',
       },
       {
         type: 'p',
-        text: 'Netflix is one of the easier services to cancel, but where you cancel depends entirely on how you pay. This guide covers the web, the mobile app, and the three most common third-party billing routes, plus what happens to your account afterwards.',
+        text: 'Netflix is one of the easier services to cancel, but where you cancel depends on how you pay. This guide covers the web, the mobile app, and the three most common third-party billing routes, plus what happens to your account afterwards.',
       },
       {
         type: 'h2',
-        text: 'Cancel Netflix on the Web',
+        text: 'Cancel Netflix on the web',
         badge: 'Recommended',
       },
       {
@@ -66,20 +66,20 @@ export const cancelGuides: BlogPost[] = [
           'Go to netflix.com and sign in',
           'Click your profile icon in the top-right corner and choose "Account"',
           'Under "Membership", select "Cancel Membership"',
-          'Confirm on the next screen - you will see the date your access ends',
+          'Confirm on the next screen, which shows the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel in the Mobile App',
+        text: 'Cancel in the mobile app',
       },
       {
         type: 'p',
-        text: 'You can manage your membership from the Netflix app under "Account", and the steps mirror the web. Note that if you subscribed via the Apple App Store or Google Play, the app will not show a cancel option at all - it will point you to the store instead. That is normal, and it is covered next.',
+        text: 'You can manage your membership from the Netflix app under "Account", and the steps mirror the web. If you subscribed via the Apple App Store or Google Play, the app will not show a cancel option at all and will point you to the store instead. That is normal, and the next section covers it.',
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, or PayPal",
+        text: "If you're billed through Apple, Google, or PayPal",
       },
       {
         type: 'p',
@@ -117,7 +117,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Netflix',
+        text: 'What happens after you cancel Netflix',
       },
       {
         type: 'p',
@@ -127,27 +127,27 @@ export const cancelGuides: BlogPost[] = [
         type: 'ul',
         items: [
           'You keep full access until your current billing period ends',
-          'No partial refund is issued - and none is needed, since you keep what you paid for',
+          'No partial refund is issued, and you keep the time you paid for',
           'Netflix retains your profiles and viewing history for 10 months in case you return',
           'You can restart anytime before that without losing your settings',
         ],
       },
       {
         type: 'h2',
-        text: "Don't Lose Track of the Next One",
+        text: "Don't lose track of the next one",
       },
       {
         type: 'p',
-        text: 'Netflix is rarely the only recurring charge on an account. The reason subscriptions add up is that each one is easy to forget individually. Keeping a single live list of every service, its cost, and its renewal date is the simplest way to stay in control - and a renewal reminder a week before each charge turns every renewal into a conscious choice rather than a surprise.',
+        text: 'Netflix is rarely the only recurring charge on an account, and each one is easy to forget on its own. Keep a single live list of every service, its cost, and its renewal date, and set a reminder a week before each charge so you decide on each renewal before you pay.',
       },
       {
         type: 'p',
-        text: 'If Netflix is one of several services you have been meaning to review, Quick Unsubscribe drops you straight onto the cancel page for each one in your list, so you are not hunting through account menus service by service.',
+        text: 'If Netflix is one of several services you have been meaning to review, Quick Unsubscribe drops you straight onto the cancel page for each one in your list, so you do not have to search account menus service by service.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -162,7 +162,7 @@ export const cancelGuides: BlogPost[] = [
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Amazon hides Prime cancellation behind several "are you sure?" retention screens. Here is the direct path to the real cancel button, plus the refund rules most people miss.',
+      'Amazon puts several "are you sure?" retention screens in front of the Prime cancel button. Here is the direct path to it, plus the refund rules most people miss.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do I find all my subscriptions?',
@@ -171,12 +171,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Can I get a refund when I cancel Amazon Prime?',
         answer:
-          'Possibly. If you have not used any Prime benefits in the current period, a full or prorated refund may be available - it depends on the plan and on what you have used. If you have been ordering with free shipping or streaming Prime Video, expect to keep the membership until the paid period ends instead.',
+          'Possibly. If you have not used any Prime benefits in the current period, a full or prorated refund may be available, depending on the plan and on what you have used. If you have been ordering with free shipping or streaming Prime Video, expect to keep the membership until the paid period ends instead.',
       },
       {
         question: 'Why does Amazon keep showing me offers instead of cancelling?',
         answer:
-          'Because the flow is designed that way. "Remind Me Later", "Pause Membership", and discount offers are retention screens, and none of them end the membership. Keep declining until you reach a screen that states a clear end date - that confirmation is the only signal the cancellation actually went through.',
+          'Because the flow is designed that way. "Remind Me Later", "Pause Membership", and discount offers are retention screens, and none of them end the membership. Keep declining until you reach a screen that states a clear end date. Only that confirmation means the cancellation went through.',
       },
       {
         question: 'Which other Amazon subscriptions should I check?',
@@ -198,11 +198,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Cancelling Prime is straightforward in principle, but Amazon deliberately adds friction: a series of screens offering reminders, pauses, and discounts designed to talk you out of leaving. The trick is knowing that the real cancel button sits at the end of that maze.',
+        text: 'Amazon adds friction to Prime cancellation on purpose: a series of screens offering reminders, pauses, and discounts to talk you out of leaving. The real cancel button is at the end of those screens, so keep going.',
       },
       {
         type: 'h2',
-        text: 'Cancel Prime Step by Step',
+        text: 'Cancel Prime step by step',
       },
       {
         type: 'ol',
@@ -210,17 +210,17 @@ export const cancelGuides: BlogPost[] = [
           'Sign in at amazon.com and open "Accounts & Lists"',
           'Select "Prime Membership" (or "Prime" from the menu)',
           'Choose "Manage Membership" → "End Membership" (sometimes labelled "Update, Cancel and More")',
-          'Click through the retention offers - decline each one',
+          'Click through the retention offers, declining each one',
           'Confirm the cancellation and note the end date shown',
         ],
       },
       {
         type: 'callout',
-        text: 'The retention maze: Amazon shows several screens designed to keep you - "Remind Me Later", "Pause Membership", and discount offers. None of these cancel your membership. Keep declining until you see a clear end date confirmation.',
+        text: 'Amazon shows several screens meant to keep you: "Remind Me Later", "Pause Membership", and discount offers. None of these cancel your membership. Keep declining until you see a clear end date confirmation.',
       },
       {
         type: 'h2',
-        text: 'Will You Get a Refund?',
+        text: 'Will you get a refund?',
       },
       {
         type: 'p',
@@ -234,7 +234,7 @@ export const cancelGuides: BlogPost[] = [
           rows: [
             ['Annual', 'None', 'Typically a full refund'],
             ['Annual', 'Some', 'Prorated refund, or none, depending on usage'],
-            ['Monthly', 'Either way', 'No refund - it runs to the end of the period'],
+            ['Monthly', 'Either way', 'No refund. It runs to the end of the period'],
             [
               'Any plan, in the EU',
               'Renewed in the last 14 days',
@@ -245,15 +245,15 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel a Prime Free Trial',
+        text: 'Cancel a Prime free trial',
       },
       {
         type: 'p',
-        text: 'If you are on a Prime free trial, cancel before it ends and you will not be charged - and you usually keep the benefits until the trial expiry date. Cancelling early does not cut the trial short. For the full playbook on timing trial cancellations, see our guide on cancelling a free trial before you get charged.',
+        text: 'If you are on a Prime free trial, cancel before it ends and you will not be charged, and you usually keep the benefits until the trial expiry date. Cancelling early does not cut the trial short. For more on timing trial cancellations, see our guide on cancelling a free trial before you get charged.',
       },
       {
         type: 'h2',
-        text: 'Other Amazon Subscriptions to Check',
+        text: 'Other Amazon subscriptions to check',
       },
       {
         type: 'p',
@@ -270,11 +270,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Keep an Eye on Recurring Amazon Charges',
+        text: 'Keep an eye on recurring Amazon charges',
       },
       {
         type: 'p',
-        text: 'Because Amazon spreads subscriptions across several products, it is easy to cancel Prime and still be paying for an Audible plan or a Prime Video channel you forgot about. A single dashboard that lists every recurring charge - Amazon and otherwise - makes these easy to spot before they renew.',
+        text: 'Amazon spreads subscriptions across several products, so it is easy to cancel Prime and still pay for an Audible plan or a Prime Video channel you forgot about. A single dashboard listing every recurring charge, from Amazon and everyone else, shows these before they renew.',
       },
       {
         type: 'p',
@@ -283,7 +283,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe gives you one place to see every subscription and its renewal date, free for manual tracking. PRO adds automatic email discovery to surface charges like Audible or Prime Video channels you may have missed - a one-time payment, not a recurring fee.',
+        text: 'Suprascribe gives you one place to see every subscription and its renewal date, free for manual tracking. PRO adds automatic email discovery to find charges like Audible or Prime Video channels you may have missed, for a one-time payment.',
       },
     ],
   },
@@ -292,12 +292,12 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'money'],
     title: 'Cancel a Free Trial Before You Get Charged',
     description:
-      'How to cancel a free trial in time, keep access until it ends, avoid being charged by the auto-renewal - and what to do if you get billed anyway.',
+      'How to cancel a free trial in time, keep access until it ends, avoid the auto-renewal charge, and what to do if you get billed anyway.',
     publishedAt: '2026-06-22',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'Around 86% of people mean to cancel a free trial and forget. The auto-renewal is the trap - it converts silently the moment the trial ends. Here is how to win every time.',
+      'Around 86% of people mean to cancel a free trial and forget, and the trial converts to paid the moment it ends. Here is how to cancel in time.',
     faqQuestions: [
       'How do renewal reminders work?',
       'How do I cancel a subscription I forgot about?',
@@ -311,7 +311,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How long before a trial ends should I cancel?',
         answer:
-          '24 to 48 hours. Cancelling in the final hours is unreliable - the renewal can already be in flight - and "I will cancel tomorrow" is how most people end up charged. If the service lets you cancel and keep trial access, do it the day you sign up instead.',
+          '24 to 48 hours. Cancelling in the final hours is unreliable because the renewal can already be in flight, and "I will cancel tomorrow" is how most people end up charged. If the service lets you cancel and keep trial access, do it the day you sign up instead.',
       },
       {
         question: 'What are my rights if a trial converts and I did not notice?',
@@ -328,11 +328,11 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Cancel a free trial 24-48 hours before it ends, not at the last minute. Most major services - Netflix, Spotify, Apple, Google, Amazon - let you cancel immediately after signing up and still keep access until the trial expiry date. The safest move is to set a reminder the moment you start the trial.',
+        text: 'TL;DR: Cancel a free trial 24-48 hours before it ends, not at the last minute. Most major services (Netflix, Spotify, Apple, Google, Amazon) let you cancel immediately after signing up and still keep access until the trial expiry date. The safest move is to set a reminder the moment you start the trial.',
       },
       {
         type: 'p',
-        text: 'Free trials work because of negative-option billing: doing nothing means you get charged. The trial is genuinely free, but it auto-converts to a paid subscription the instant it ends unless you act. Beating it is about timing and a reliable reminder, not about cancelling at the perfect second.',
+        text: 'Free trials rely on negative-option billing: if you do nothing, you get charged. The trial is free, but it converts to a paid subscription the instant it ends unless you act. What protects you is a reliable reminder and cancelling early, since there is no perfect last-second moment.',
       },
       {
         type: 'diagram',
@@ -346,7 +346,7 @@ export const cancelGuides: BlogPost[] = [
                 date: 'Day 0',
                 label: 'You start the trial',
                 detail:
-                  'Cancel now if the service lets you keep access until expiry - Netflix, Spotify, Apple, Google and Amazon Prime all do.',
+                  'Cancel now if the service lets you keep access until expiry. Netflix, Spotify, Apple, Google and Amazon Prime all do.',
               },
               {
                 date: 'Day 0-1',
@@ -372,27 +372,27 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel Immediately, Keep the Trial',
+        text: 'Cancel immediately, keep the trial',
       },
       {
         type: 'p',
-        text: 'The most common myth is that cancelling early cuts your trial short. For most major services it does not - you can cancel right after signing up and still use the trial until its expiry date. Cancelling simply switches off the auto-renewal.',
+        text: 'Many people think cancelling early cuts the trial short. For most major services it does not: you can cancel right after signing up and still use the trial until its expiry date. Cancelling only switches off the auto-renewal.',
       },
       {
         type: 'ul',
         items: [
           'Netflix, Spotify, Apple services, Google services, and Amazon Prime all let you cancel during a trial and keep access until it ends',
-          'Always check the wording on the confirmation screen - a few smaller services do end access on cancellation',
+          'Always check the wording on the confirmation screen, because a few smaller services do end access on cancellation',
           'When in doubt, cancel a day before expiry rather than on day one',
         ],
       },
       {
         type: 'h2',
-        text: 'Where to Cancel',
+        text: 'Where to cancel',
       },
       {
         type: 'p',
-        text: 'The cancel option lives wherever you set up billing, which is not always the provider itself:',
+        text: 'You cancel wherever you set up billing, which is not always the provider itself:',
       },
       {
         type: 'table',
@@ -410,27 +410,27 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Tip: "I will cancel tomorrow" is exactly how most people get charged. Cancel the day you sign up if the service lets you keep trial access, or set a hard reminder for 48 hours before the deadline.',
+        text: 'Tip: "I will cancel tomorrow" is how most people get charged. Cancel the day you sign up if the service lets you keep trial access, or set a hard reminder for 48 hours before the deadline.',
       },
       {
         type: 'h2',
-        text: "Set a Reminder You Won't Miss",
+        text: "Set a reminder you won't miss",
       },
       {
         type: 'p',
-        text: 'A calendar reminder works, but it is easy to dismiss and forget. A dedicated renewal reminder tied to the subscription itself is harder to ignore. Suprascribe PRO sends you an email before any subscription - including a converting trial - renews, so you always get a decision window instead of a surprise charge.',
+        text: 'A calendar reminder works, but it is easy to dismiss and forget. A renewal reminder tied to the subscription itself is harder to ignore. Suprascribe PRO emails you before any subscription renews, including a trial about to convert, so you can decide before the charge.',
       },
       {
         type: 'h2',
-        text: 'Know Your Rights (EU)',
+        text: 'Know your rights (EU)',
       },
       {
         type: 'p',
-        text: 'In the EU you often have a 14-day right of withdrawal on online purchases, and providers must disclose auto-renewal terms clearly up front. Cancellation must also be as easy as sign-up. These rules give you leverage if a service makes cancelling deliberately difficult.',
+        text: 'In the EU you often have a 14-day right of withdrawal on online purchases, providers must disclose auto-renewal terms clearly up front, and cancelling must be as easy as signing up. These rules help if a service makes cancelling difficult on purpose.',
       },
       {
         type: 'h2',
-        text: "What If You're Charged Anyway",
+        text: "What if you're charged anyway",
       },
       {
         type: 'p',
@@ -439,27 +439,27 @@ export const cancelGuides: BlogPost[] = [
       {
         type: 'ol',
         items: [
-          'Contact the provider and request a refund - many will reverse a charge made days after a clear cancellation',
+          'Contact the provider and request a refund. Many will reverse a charge made days after a clear cancellation',
           'Keep evidence: screenshots, the cancellation confirmation email, and any reference number',
           'If the provider refuses, ask your card issuer or bank to block future payments or dispute the charge',
         ],
       },
       {
         type: 'h2',
-        text: 'Track Trials So None Slip Through',
+        text: 'Track trials so none slip through',
       },
       {
         type: 'p',
-        text: 'The reliable long-term fix is to log every trial the moment you start it, with its end date, in one place. Suprascribe keeps a live list of your subscriptions and trials, and its email auto-discovery can surface trials you signed up for and forgot - before they quietly convert.',
+        text: 'The long-term fix is to log every trial the moment you start it, with its end date, in one place. Suprascribe keeps a live list of your subscriptions and trials, and its email auto-discovery can find trials you signed up for and forgot before they convert.',
       },
       {
         type: 'p',
-        text: "When a trial does need to go, Quick Unsubscribe takes you straight to that service's cancel page rather than leaving you to find it - which is usually where the intention to cancel dies.",
+        text: "When a trial does need to go, Quick Unsubscribe takes you straight to that service's cancel page, so you do not give up halfway while looking for it.",
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual tracking, with no bank access required. Renewal reminders and automatic email discovery are part of a one-time PRO upgrade - pay once, never pay a monthly fee to manage your monthly fees.',
+        text: 'Suprascribe is free for manual tracking, with no bank access required. Renewal reminders and automatic email discovery are part of a one-time PRO upgrade.',
       },
     ],
   },
@@ -469,12 +469,12 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Disney Plus (Disney+) in 2026: Web, App, and Bundle',
     metaTitle: 'How to Cancel Disney+ in 2026',
     description:
-      'Cancel Disney Plus whether you are billed directly or through Apple, Google, Amazon, or a cable provider - plus what the Hulu merger means for your bundle.',
+      'Cancel Disney Plus whether you are billed directly or through Apple, Google, Amazon, or a cable provider, plus what the Hulu merger means for your bundle.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Disney+ takes two minutes once you know who bills you. The one thing to watch in 2026 is the Hulu merger - if you are on a Disney+ and Hulu bundle, the cancel path is not where you expect it.',
+      'Cancelling Disney+ takes two minutes once you know who bills you. In 2026, watch out for the Hulu merger: if you are on a Disney+ and Hulu bundle, the cancel path is not where you expect it.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -483,12 +483,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How do I tell who is billing my Disney+ subscription?',
         answer:
-          'Open your Disney+ Account page and look at the payment method shown, or search your inbox for the Disney+ receipt - it names the billing platform. If the receipt comes from Apple, Google, Amazon, or a cable provider, that is where the cancel button is, and Disney cannot stop the charge for you.',
+          'Open your Disney+ Account page and look at the payment method shown, or search your inbox for the Disney+ receipt, which names the billing platform. If the receipt comes from Apple, Google, Amazon, or a cable provider, that is where the cancel button is, and Disney cannot stop the charge for you.',
       },
       {
         question: 'What happens to the Hulu bundle if I cancel Disney+?',
         answer:
-          'Bundles are handled as a single subscription, so cancelling can end more than you intended. If you want to keep one of the services, switch to a standalone plan first and then cancel the one you are dropping - otherwise the bundled service can keep billing or disappear along with it.',
+          'Bundles are handled as a single subscription, so cancelling can end more than you intended. If you want to keep one of the services, switch to a standalone plan first and then cancel the one you are dropping. Otherwise the bundled service can keep billing or disappear along with it.',
       },
       {
         question: 'Do I keep Disney+ until the end of the month I paid for?',
@@ -506,15 +506,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel Disney+, sign in at disneyplus.com, open your profile → Account → your subscription, then choose "Cancel Subscription" and confirm. If you signed up through Apple, Google, Amazon, or a cable provider, cancel there instead - Disney cannot stop that charge. You keep access until the end of the current billing period.',
+        text: 'TL;DR: To cancel Disney+, sign in at disneyplus.com, open your profile → Account → your subscription, then choose "Cancel Subscription" and confirm. If you signed up through Apple, Google, Amazon, or a cable provider, cancel there instead, because Disney cannot stop that charge. You keep access until the end of the current billing period.',
       },
       {
         type: 'p',
-        text: 'Disney+ is one of the more straightforward services to leave, but where you cancel depends entirely on how you pay. This guide covers the web, the app, third-party billing, and the one wrinkle that is new in 2026 - the folding of Hulu into Disney+.',
+        text: 'Disney+ is one of the more straightforward services to leave, but where you cancel depends on how you pay. This guide covers the web, the app, third-party billing, and one change new in 2026: Hulu being folded into Disney+.',
       },
       {
         type: 'h2',
-        text: 'Cancel Disney+ on the Web',
+        text: 'Cancel Disney+ on the web',
         badge: 'Recommended',
       },
       {
@@ -527,12 +527,12 @@ export const cancelGuides: BlogPost[] = [
           'Go to disneyplus.com and sign in',
           'Click your profile icon in the top-right and choose "Account"',
           'Under "Subscription", select your Disney+ plan',
-          'Choose "Cancel Subscription" and confirm - you will see the date your access ends',
+          'Choose "Cancel Subscription" and confirm. You will see the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, Amazon, or Cable",
+        text: "If you're billed through Apple, Google, Amazon, or cable",
       },
       {
         type: 'p',
@@ -557,11 +557,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Not sure who bills you? Open your Disney+ Account page and check the payment method shown, or search your inbox for the Disney+ receipt - it names the billing platform.',
+        text: 'Not sure who bills you? Open your Disney+ Account page and check the payment method shown, or search your inbox for the Disney+ receipt, which names the billing platform.',
       },
       {
         type: 'h2',
-        text: 'The Hulu Bundle Wrinkle',
+        text: 'The Hulu bundle',
       },
       {
         type: 'p',
@@ -569,7 +569,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Disney+',
+        text: 'What happens after you cancel Disney+',
       },
       {
         type: 'ul',
@@ -582,11 +582,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: "Don't Lose Track of the Next One",
+        text: "Don't lose track of the next one",
       },
       {
         type: 'p',
-        text: 'Disney+ is rarely the only streaming charge on an account. The reason streaming costs creep up is that each service is easy to forget on its own. A single live list of every subscription, its price, and its renewal date is the simplest way to stay in control - and a reminder before each renewal turns every charge into a decision instead of a surprise.',
+        text: 'Disney+ is rarely the only streaming charge on an account, and each service is easy to forget on its own. Keep a single live list of every subscription, its price, and its renewal date, and set a reminder before each renewal so you decide before the charge.',
       },
       {
         type: 'p',
@@ -595,7 +595,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -604,12 +604,12 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'streaming'],
     title: 'Cancel Spotify Premium in 2026',
     description:
-      'Cancel Spotify Premium and drop back to the free tier - on the web or through Apple, Google, or PayPal - and keep your playlists, follows, and library.',
+      'Cancel Spotify Premium and drop back to the free tier, on the web or through Apple, Google, or PayPal, and keep your playlists, follows, and library.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 4,
     intro:
-      'Cancelling Spotify Premium does not delete your account - it drops you to the free tier and keeps every playlist. The only catch is where you cancel, which depends on how you signed up.',
+      'Cancelling Spotify Premium does not delete your account. It drops you to the free tier and keeps every playlist. Where you cancel depends on how you signed up.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -623,7 +623,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How do I cancel a bundled Spotify plan?',
         answer:
-          'Switch to a standalone Premium plan first, then cancel. Bundles - like the old Spotify and Hulu plan - are managed differently, and cancelling the bundle directly can leave the other service still billing you.',
+          'Switch to a standalone Premium plan first, then cancel. Bundles, like the old Spotify and Hulu plan, are managed differently, and cancelling the bundle directly can leave the other service still billing you.',
       },
       {
         question: "Why can't I find the cancel option in Spotify?",
@@ -642,19 +642,19 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel Spotify Premium, go to spotify.com/account, open "Manage your plan", and select "Cancel Premium". If you subscribed through Apple, Google, or PayPal, cancel there instead. Cancelling drops you to the free tier - your account, playlists, and follows all stay.',
+        text: 'TL;DR: To cancel Spotify Premium, go to spotify.com/account, open "Manage your plan", and select "Cancel Premium". If you subscribed through Apple, Google, or PayPal, cancel there instead. Cancelling drops you to the free tier, and your account, playlists, and follows all stay.',
       },
       {
         type: 'p',
-        text: 'Spotify is unusual among subscriptions: cancelling Premium does not close your account or wipe your data. You simply revert to the ad-supported free tier and keep everything you built. Here is where to actually do it.',
+        text: 'Cancelling Spotify Premium does not close your account or delete your data, which is unusual for a subscription. You go back to the ad-supported free tier and keep everything you built. Here is where to cancel.',
       },
       {
         type: 'h2',
-        text: 'Cancel Spotify on the Web',
+        text: 'Cancel Spotify on the web',
       },
       {
         type: 'p',
-        text: 'Spotify does not let you cancel Premium inside the mobile app - you have to use a browser:',
+        text: 'Spotify does not let you cancel Premium inside the mobile app, so you have to use a browser:',
       },
       {
         type: 'ol',
@@ -662,12 +662,12 @@ export const cancelGuides: BlogPost[] = [
           'Go to spotify.com/account and log in',
           'Open "Manage your plan" (or "Available plans")',
           'Select "Cancel Premium" and follow the prompts',
-          'Confirm - you keep Premium until the end of the paid period, then move to free',
+          'Confirm. You keep Premium until the end of the paid period, then move to free',
         ],
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, or PayPal",
+        text: "If you're billed through Apple, Google, or PayPal",
       },
       {
         type: 'p',
@@ -691,16 +691,16 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Bundled Premium, like an old Spotify and Hulu plan, is managed differently - switch to a standalone plan first, then cancel, or the bundled service can keep billing.',
+        text: 'Bundled Premium, like an old Spotify and Hulu plan, is managed differently. Switch to a standalone plan first, then cancel, or the bundled service can keep billing.',
       },
       {
         type: 'h2',
-        text: 'What You Keep After Cancelling',
+        text: 'What you keep after cancelling',
       },
       {
         type: 'ul',
         items: [
-          'Your account stays open - cancelling Premium is not the same as deleting your account',
+          'Your account stays open, because cancelling Premium is not the same as deleting your account',
           'Playlists, saved albums, podcasts, and follows all remain',
           'You keep Premium features until the current period ends',
           'You can upgrade again anytime and pick up exactly where you left off',
@@ -708,20 +708,20 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Watch the Renewal, Not Just the Cancel',
+        text: 'Watch the renewal as well as the cancel',
       },
       {
         type: 'p',
-        text: 'Music is one of those categories where people quietly hold two or three overlapping services - Spotify, a video service that came with music, an audiobook subscription. Keeping one live list of every recurring charge and its renewal date is how you catch the overlap you would otherwise pay for indefinitely.',
+        text: 'People often hold two or three overlapping music services without realising it: Spotify, a video service that came with music, an audiobook subscription. A live list of every recurring charge and its renewal date shows you the overlap before you pay for it for years.',
       },
       {
         type: 'p',
-        text: 'If Spotify is part of a wider music and streaming clear-out, Quick Unsubscribe takes you straight to the cancel page for each service in your list rather than making you dig through settings for every one.',
+        text: 'If Spotify is part of a wider music and streaming clear-out, Quick Unsubscribe takes you straight to the cancel page for each service in your list, so you do not dig through settings for every one.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking, with no bank access required. PRO finds the subscriptions you have forgotten by scanning your inbox and reminds you before each renewal - a one-time payment, never a subscription.',
+        text: 'Suprascribe is free for manual subscription tracking, with no bank access required. PRO finds the subscriptions you have forgotten by scanning your inbox and reminds you before each renewal, for a one-time payment.',
       },
     ],
   },
@@ -731,14 +731,14 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Adobe Creative Cloud Without the Cancellation Fee',
     metaTitle: 'How to Cancel Adobe Creative Cloud',
     description:
-      'How to cancel Adobe Creative Cloud and avoid the early-termination fee - the annual-plan trap, the 14-day refund window, the App Store exception, and what happens to your files afterwards.',
+      'How to cancel Adobe Creative Cloud and avoid the early-termination fee: the annual-plan trap, the 14-day refund window, the App Store exception, and what happens to your files afterwards.',
     metaDescription:
       'Cancel Adobe Creative Cloud without the early-termination fee: the annual-plan trap, the 14-day refund window, and what happens to your files afterwards.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 7,
     intro:
-      'Adobe will let you cancel in a few clicks - and then charge you up to half of your remaining contract to do it. The fee is real, but it is avoidable if you know which plan you are on and when you are allowed to leave for free. There is also a second cost nobody warns you about: your cloud storage drops to 5 GB the moment you leave.',
+      'Adobe lets you cancel in a few clicks and then charges up to half of your remaining contract for it. You can avoid the fee if you know which plan you are on and when you can leave for free. Leaving also shrinks your cloud storage to 5 GB, which few guides mention.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -747,12 +747,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How much does it cost to cancel an Adobe annual plan early?',
         answer:
-          'Nothing within 14 days of purchase - that window is a full refund. After 14 days, leaving an annual plan paid monthly costs 50% of the remaining balance. Check your plan type at account.adobe.com under Plans and payment first; the word "annual" next to your plan is the signal that a fee may apply.',
+          'Nothing within 14 days of purchase, because that window gives a full refund. After 14 days, leaving an annual plan paid monthly costs 50% of the remaining balance. Check your plan type at account.adobe.com under Plans and payment first; the word "annual" next to your plan is the signal that a fee may apply.',
       },
       {
         question: 'What happens to my Creative Cloud files after I cancel Adobe?',
         answer:
-          'Your cloud storage drops to 5 GB and you get a 30-day window to retrieve anything above that. The window starts at cancellation, not at the end of your paid term, which is the part that catches people - it is easy to let it lapse while the apps still work. Download what you care about before you confirm.',
+          'Your cloud storage drops to 5 GB and you get a 30-day window to retrieve anything above that. The window starts at cancellation, not at the end of your paid term, so it is easy to let it lapse while the apps still work. Download what you care about before you confirm.',
       },
       {
         question: 'Can I cancel an App Store Adobe subscription on adobe.com?',
@@ -771,11 +771,11 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Sign in at account.adobe.com → Plans → "Manage plan" → "Cancel your plan". Cancel within 14 days of purchase for a full refund. After that, an annual plan paid monthly costs 50% of the remaining balance to leave. Bought through the App Store or Google Play? You cannot cancel it on adobe.com at all - go to Apple or Google. And whenever you do leave, your Creative Cloud storage drops to 5 GB with a 30-day grace period.',
+        text: 'TL;DR: Sign in at account.adobe.com → Plans → "Manage plan" → "Cancel your plan". Cancel within 14 days of purchase for a full refund. After that, an annual plan paid monthly costs 50% of the remaining balance to leave. Bought through the App Store or Google Play? You cannot cancel it on adobe.com at all, so go to Apple or Google. Whenever you leave, your Creative Cloud storage drops to 5 GB with a 30-day grace period.',
       },
       {
         type: 'p',
-        text: "Adobe's cancellation is not hard to find - the friction is financial. The company sells most Creative Cloud plans as annual commitments, and leaving one early triggers a fee that surprises a lot of people. Understanding the plan types is the whole game.",
+        text: "Adobe's cancel button is easy to find. The friction is the fee: Adobe sells most Creative Cloud plans as annual commitments, and leaving one early triggers a charge that surprises a lot of people. Which plan type you are on decides what leaving costs.",
       },
       {
         type: 'diagram',
@@ -802,7 +802,7 @@ export const cancelGuides: BlogPost[] = [
               },
               {
                 date: 'End of the term',
-                label: 'No fee - but the plan auto-renews unless you act',
+                label: 'No fee, but the plan auto-renews unless you act',
               },
             ],
           },
@@ -810,7 +810,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'First, Know Which Plan You Are On',
+        text: 'First, find out which plan you are on',
       },
       {
         type: 'p',
@@ -828,7 +828,7 @@ export const cancelGuides: BlogPost[] = [
               'Monthly instalments',
               '50% of the remaining contract balance, after day 14',
             ],
-            ['Annual, prepaid', 'Once, up front', 'Nothing - you finish the term you paid for'],
+            ['Annual, prepaid', 'Once, up front', 'Nothing. You finish the term you paid for'],
             ['Month-to-month', 'Monthly, at a higher rate', 'No early-termination fee'],
           ],
         },
@@ -839,15 +839,15 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The 14-Day Full-Refund Window',
+        text: 'The 14-day full-refund window',
       },
       {
         type: 'p',
-        text: 'For most plans, Adobe gives a full refund if you cancel within 14 days of the initial purchase - no cancellation fee. If you have just been charged for a renewal you did not want, act inside that window; it is the cleanest exit and the one Adobe advertises least. Refunds are typically returned to the original payment method within 10 to 15 business days.',
+        text: 'For most plans, Adobe gives a full refund if you cancel within 14 days of the initial purchase, with no cancellation fee. If you have just been charged for a renewal you did not want, act inside that window: it is the cleanest exit, and Adobe does not advertise it much. Refunds typically go back to the original payment method within 10 to 15 business days.',
       },
       {
         type: 'h2',
-        text: 'The Fee After 14 Days, and Why Adobe Charges It',
+        text: 'The fee after 14 days, and why Adobe charges it',
       },
       {
         type: 'p',
@@ -855,11 +855,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: "Adobe's stated reasoning is worth knowing because it points at the workaround. The annual price is discounted against the month-to-month price, so the fee is framed as clawing back part of that discount when you leave early. That is also why moving to a month-to-month plan removes the fee entirely - you give up the discount, and with it the commitment.",
+        text: "Adobe's stated reasoning points at the workaround. The annual price is discounted against the month-to-month price, and Adobe presents the fee as taking back part of that discount when you leave early. So moving to a month-to-month plan removes the fee entirely: you give up the discount, and with it the commitment.",
       },
       {
         type: 'h2',
-        text: 'How to Cancel on adobe.com',
+        text: 'How to cancel on adobe.com',
       },
       {
         type: 'ol',
@@ -868,17 +868,17 @@ export const cancelGuides: BlogPost[] = [
           'Open "Plans" (the Plans and payment window)',
           'Select "Manage plan" for the plan you want to cancel',
           'Select "Cancel your plan" and step past the retention offers',
-          'Review any fee Adobe quotes before you confirm - it appears on the final screen',
+          'Review any fee Adobe quotes before you confirm. It appears on the final screen',
           'Confirm, and save the cancellation confirmation email',
         ],
       },
       {
         type: 'h2',
-        text: 'If You Bought Adobe Through the App Store or Google Play',
+        text: 'If you bought Adobe through the App Store or Google Play',
       },
       {
         type: 'p',
-        text: 'This is the step that sends people in circles. Adobe plans purchased through the Apple App Store or the Google Play Store cannot be cancelled at adobe.com - Apple and Google manage all billing, cancellation, and refunds for their own purchases. If you sign in to your Adobe account and cannot find the subscription at all, that is almost always why.',
+        text: 'This step confuses a lot of people. Adobe plans purchased through the Apple App Store or the Google Play Store cannot be cancelled at adobe.com, because Apple and Google manage all billing, cancellation, and refunds for their own purchases. If you sign in to your Adobe account and cannot find the subscription at all, that is almost always why.',
       },
       {
         type: 'table',
@@ -895,11 +895,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Part Nobody Warns You About: Your Files',
+        text: 'What happens to your files',
       },
       {
         type: 'p',
-        text: 'Cancelling does not only end app access. After cancellation, your Creative Cloud storage allowance drops to 5 GB. If you are over that limit - and anyone who has been syncing project files for a year probably is - you have 30 days to bring your usage down. After those 30 days you can lose access to some or all of the files stored on Adobe servers.',
+        text: 'Cancelling ends more than app access. Your Creative Cloud storage allowance drops to 5 GB, and if you are over that limit (anyone who has synced project files for a year probably is), you have 30 days to bring your usage down. After those 30 days you can lose access to some or all of the files stored on Adobe servers.',
       },
       {
         type: 'callout',
@@ -907,12 +907,12 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Ways to Avoid or Shrink the Fee',
+        text: 'Ways to avoid or shrink the fee',
       },
       {
         type: 'ul',
         items: [
-          'Wait until you are near the end of the annual term - the 50% is of what remains, so it shrinks every month',
+          'Wait until you are near the end of the annual term. The 50% is of what remains, so it shrinks every month',
           'Switch to a month-to-month plan first if you only need the apps a little longer, then cancel with no fee',
           'Downgrade to a single-app plan instead of the full suite if cost is the real issue',
           'Cancel within the 14-day window after any renewal for a full refund',
@@ -920,20 +920,20 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Why This One Is Worth Tracking',
+        text: 'Why Adobe is worth tracking',
       },
       {
         type: 'p',
-        text: 'The Adobe fee is a clean example of why the renewal date matters as much as the price. An annual plan that auto-renews on a date you have forgotten locks you into another year - and another potential fee - before you have a chance to reconsider. A reminder a week before the renewal is the difference between choosing to continue and being committed by default.',
+        text: 'The Adobe fee shows why the renewal date matters as much as the price. An annual plan that auto-renews on a date you have forgotten locks you into another year, with another potential fee, before you have a chance to reconsider. A reminder a week before the renewal lets you choose whether to continue.',
       },
       {
         type: 'p',
-        text: 'Adobe is also rarely the only annual plan in the pile. Quick Unsubscribe takes you straight to the cancel page for each service in your list, so the annual renewals you only think about once a year get reviewed on your schedule rather than theirs.',
+        text: 'Adobe is also rarely the only annual plan you pay for. Quick Unsubscribe takes you straight to the cancel page for each service in your list, so you can review the annual renewals when it suits you instead of when they charge.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual tracking with no bank access required. PRO surfaces the annual renewals hiding in your inbox and reminds you before each one - a one-time payment, so the tool that watches your subscriptions is never a subscription itself.',
+        text: 'Suprascribe is free for manual tracking with no bank access required. PRO finds the annual renewals in your inbox and reminds you before each one, for a one-time payment, so the tool that watches your subscriptions is not a subscription itself.',
       },
     ],
   },
@@ -943,14 +943,14 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Planet Fitness (And Beat the Cancellation Runaround)',
     metaTitle: 'How to Cancel Planet Fitness',
     description:
-      'How to cancel Planet Fitness when it makes you do it in person or by certified letter - the exact process, a cancellation-letter template, and how to stop the annual fee.',
+      'How to cancel Planet Fitness when it makes you do it in person or by certified letter: the exact process, a cancellation-letter template, and how to stop the annual fee.',
     metaDescription:
       'Cancel Planet Fitness when it demands you do it in person or by certified letter: the exact process, a cancellation-letter template, and the annual fee.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'Planet Fitness is cheap to join and deliberately awkward to leave. There is no cancel button online - you have to show up in person or mail a certified letter. Here is the process that actually works, and how to avoid the annual fee catching you on the way out.',
+      'Planet Fitness is cheap to join and awkward to leave on purpose. There is no cancel button online; you have to show up in person or mail a certified letter. Here is the process that works, and how to avoid the annual fee on the way out.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -959,17 +959,17 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Can I cancel Planet Fitness online or over the phone?',
         answer:
-          'No. There are only two valid methods: go to your home club in person and fill out the cancellation form, or send a signed cancellation letter by certified mail to that club. Email, the app, and phone calls do not count - members who "cancelled" through the app have kept being charged.',
+          'No. There are only two valid methods: go to your home club in person and fill out the cancellation form, or send a signed cancellation letter by certified mail to that club. Email, the app, and phone calls do not count, and members who "cancelled" through the app have kept being charged.',
       },
       {
         question: 'When should I cancel Planet Fitness to avoid the next payment?',
         answer:
-          "Before the 10th of the month, or next month's dues still come out. Watch the annual fee separately - it usually lands in the first quarter and is charged on its own schedule, so a cancellation timed only around monthly dues can still be followed by the annual charge.",
+          "Before the 10th of the month, or next month's dues still come out. Watch the annual fee separately: it usually lands in the first quarter and is charged on its own schedule, so a cancellation timed only around monthly dues can still be followed by the annual charge.",
       },
       {
         question: 'What do I do if Planet Fitness keeps charging me after cancelling?',
         answer:
-          'Produce your proof - the signed form or the certified-mail receipt - and put the complaint in writing to the club. If the charges continue, dispute them with your bank or card issuer and attach that proof. This is exactly why the in-person and certified-mail routes matter: without documentation there is nothing to dispute with.',
+          'Produce your proof (the signed form or the certified-mail receipt) and put the complaint in writing to the club. If the charges continue, dispute them with your bank or card issuer and attach that proof. Without that documentation you have nothing to dispute with, which is why the in-person and certified-mail routes matter.',
       },
     ],
     relatedSlugs: [
@@ -986,11 +986,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Planet Fitness runs on the same model as most gyms: a low monthly price that is easy to sign up for and, by design, harder to stop. The cancellation friction is not an accident - it is the retention strategy. Knowing the exact process removes most of the pain.',
+        text: 'Planet Fitness works like most gyms: a low monthly price that is easy to sign up for and hard to stop. The friction on cancelling is part of how it keeps members. Knowing the exact process takes most of the pain out of it.',
       },
       {
         type: 'h2',
-        text: 'The Two Methods That Actually Work',
+        text: 'The two methods that work',
       },
       {
         type: 'p',
@@ -1018,11 +1018,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Email, the app, and phone calls do not count as valid cancellation. Members who "cancelled" by app have kept being charged - use one of the two methods above and keep proof.',
+        text: 'Email, the app, and phone calls do not count as valid cancellation. Members who "cancelled" by app have kept being charged, so use one of the two methods above and keep proof.',
       },
       {
         type: 'h2',
-        text: 'A Cancellation Letter Template',
+        text: 'A cancellation letter template',
       },
       {
         type: 'p',
@@ -1034,7 +1034,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Timing: The 10th of the Month and the Annual Fee',
+        text: 'Timing: the 10th of the month and the annual fee',
       },
       {
         type: 'p',
@@ -1054,28 +1054,28 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'If They Keep Charging You',
+        text: 'If they keep charging you',
       },
       {
         type: 'p',
-        text: 'If dues keep coming after you cancelled correctly, you have proof - the signed form or the certified-mail receipt. Dispute the charges with your bank or card issuer and attach that proof. Many auto-renewal laws require a gym to honour a written cancellation, so document everything.',
+        text: 'If dues keep coming after you cancelled correctly, you have proof: the signed form or the certified-mail receipt. Dispute the charges with your bank or card issuer and attach that proof. Many auto-renewal laws require a gym to honour a written cancellation, so document everything.',
       },
       {
         type: 'h2',
-        text: 'Catch the Next Sneaky Renewal Early',
+        text: 'Catch the next renewal early',
       },
       {
         type: 'p',
-        text: 'Gym memberships and their once-a-year fees are exactly the kind of charge that hides in plain sight - too small monthly to notice, large enough annually to matter. Keeping a live list of every recurring charge with its renewal date is how the annual fee stops being a surprise.',
+        text: 'Gym memberships and their once-a-year fees are easy to overlook: too small monthly to notice, large enough annually to matter. A live list of every recurring charge with its renewal date means the annual fee no longer catches you out.',
       },
       {
         type: 'p',
-        text: 'For the services that do have a real cancel page - which is most of them - Quick Unsubscribe takes you straight to it, so Planet Fitness stays the exception rather than the standard you brace for.',
+        text: 'Most services do have a real cancel page, and Quick Unsubscribe takes you straight to it, so Planet Fitness stays the exception.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO finds forgotten recurring charges in your inbox and reminds you before each renewal, including annual ones, as a one-time payment rather than a monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO finds forgotten recurring charges in your inbox and reminds you before each renewal, including annual ones, for a one-time payment.',
       },
     ],
   },
@@ -1085,14 +1085,14 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel a ChatGPT Subscription on Web, iPhone, or Android',
     metaTitle: 'How to Cancel a ChatGPT Subscription',
     description:
-      'Cancel a ChatGPT subscription on the platform you actually subscribed on - chatgpt.com, Apple, or Google Play - keep access until the period ends, and know when a refund is possible.',
+      'Cancel a ChatGPT subscription on the platform you subscribed on (chatgpt.com, Apple, or Google Play), keep access until the period ends, and know when a refund is possible.',
     metaDescription:
-      'Cancel a ChatGPT subscription where you bought it - chatgpt.com, Apple, or Google Play - keep access until the period ends, and know when refunds apply.',
+      'Cancel a ChatGPT subscription where you bought it (chatgpt.com, Apple, or Google Play), keep access until the period ends, and know when refunds apply.',
     publishedAt: '2026-07-29',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'Most people who fail to cancel ChatGPT do everything right in the wrong place. OpenAI, Apple, and Google each bill separately, and only the one that took your money can stop taking it. Here is how to work out which one you are dealing with, and cancel there.',
+      'Most people who fail to cancel ChatGPT are cancelling in the wrong place. OpenAI, Apple, and Google each bill separately, and only the one that took your money can stop taking it. Here is how to work out which one bills you, and cancel there.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -1101,7 +1101,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How do I know whether my ChatGPT Plus is billed by OpenAI, Apple, or Google?',
         answer:
-          'Check where you first subscribed, then confirm from the receipt in your inbox - it names the merchant. Web signups are billed by OpenAI and cancelled at Settings, Billing on chatgpt.com. iOS signups are billed by Apple and cancelled in Settings, your name, Subscriptions. Android signups are billed by Google and cancelled in the Play Store.',
+          'Check where you first subscribed, then confirm from the receipt in your inbox, which names the merchant. Web signups are billed by OpenAI and cancelled at Settings, Billing on chatgpt.com. iOS signups are billed by Apple and cancelled in Settings, your name, Subscriptions. Android signups are billed by Google and cancelled in the Play Store.',
       },
       {
         question: 'Does deleting the ChatGPT app cancel my subscription?',
@@ -1129,15 +1129,15 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'You Must Cancel Where You Subscribed',
+        text: 'Cancel where you subscribed',
       },
       {
         type: 'p',
-        text: 'This single rule explains almost every failed ChatGPT cancellation. If you subscribed inside the ChatGPT iOS app, the subscription lives under your Apple Account, not your OpenAI account - Apple is the merchant, Apple takes the payment, and only Apple can stop it. The same is true of a subscription started through Google Play. OpenAI states it plainly in the other direction too: a subscription created on chatgpt.com must be cancelled on chatgpt.com.',
+        text: 'This rule explains almost every failed ChatGPT cancellation. If you subscribed inside the ChatGPT iOS app, the subscription lives under your Apple Account, not your OpenAI account: Apple is the merchant, Apple takes the payment, and only Apple can stop it. The same is true of a subscription started through Google Play. OpenAI also says that a subscription created on chatgpt.com must be cancelled on chatgpt.com.',
       },
       {
         type: 'p',
-        text: 'The practical consequence is that clicking around in ChatGPT settings looking for a cancel button you cannot find is not a bug. It means your billing is somewhere else.',
+        text: 'So if you cannot find a cancel button in ChatGPT settings, your billing is somewhere else.',
       },
       {
         type: 'table',
@@ -1170,19 +1170,19 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How to Tell Which One You Are On',
+        text: 'How to tell which one you are on',
       },
       {
         type: 'ul',
         items: [
           'Search your email for a receipt. A receipt from Apple or an invoice from Apple means Apple billing; a Google Play order confirmation means Google billing; a receipt from OpenAI or Stripe means direct billing',
-          'Check your card or bank statement - the merchant name on the charge tells you the same thing',
+          'Check your card or bank statement. The merchant name on the charge tells you the same thing',
           'Open Settings → Subscriptions on iPhone, or Subscriptions in the Play Store on Android. If ChatGPT is listed there, that is where it is billed',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel ChatGPT on the Web (chatgpt.com)',
+        text: 'Cancel ChatGPT on the web (chatgpt.com)',
       },
       {
         type: 'ol',
@@ -1196,7 +1196,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel ChatGPT on iPhone (Apple Billing)',
+        text: 'Cancel ChatGPT on iPhone (Apple billing)',
       },
       {
         type: 'ol',
@@ -1211,7 +1211,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel ChatGPT on Android (Google Play Billing)',
+        text: 'Cancel ChatGPT on Android (Google Play billing)',
       },
       {
         type: 'ol',
@@ -1225,23 +1225,23 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'You can do the same thing from a computer on the Google Play website while signed in with that account - Manage, then Cancel subscription.',
+        text: 'You can do the same thing from a computer on the Google Play website while signed in with that account: Manage, then Cancel subscription.',
       },
       {
         type: 'h2',
-        text: 'Timing: Cancel 24 Hours Before the Renewal',
+        text: 'Timing: cancel 24 hours before the renewal',
       },
       {
         type: 'p',
-        text: 'Cancellation takes effect the day after your next billing date, so you keep Plus or PRO features until the end of the cycle you have already paid for. To avoid being charged for the next period, OpenAI advises cancelling at least 24 hours before your next billing date. Cancelling on the morning of the renewal is cutting it too fine.',
+        text: 'Cancellation takes effect the day after your next billing date, so you keep Plus or PRO features until the end of the cycle you have already paid for. To avoid being charged for the next period, OpenAI advises cancelling at least 24 hours before your next billing date, so the morning of the renewal is too late to rely on.',
       },
       {
         type: 'h2',
-        text: 'Can You Get a Refund?',
+        text: 'Can you get a refund?',
       },
       {
         type: 'p',
-        text: 'Subscription fees are generally non-refundable, but there are two real exceptions worth knowing:',
+        text: 'Subscription fees are generally non-refundable, with two exceptions:',
       },
       {
         type: 'ul',
@@ -1256,24 +1256,24 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Deleting your ChatGPT account does automatically cancel a chatgpt.com subscription - but it is a destructive fix for a billing problem, and it does nothing to an Apple- or Google-billed subscription. Cancel properly first.',
+        text: 'Deleting your ChatGPT account does automatically cancel a chatgpt.com subscription, but it is a destructive fix for a billing problem, and it does nothing to an Apple- or Google-billed subscription. Cancel properly first.',
       },
       {
         type: 'h2',
-        text: 'The Wider Problem: AI Subscriptions Multiply Quietly',
+        text: 'AI subscriptions pile up',
       },
       {
         type: 'p',
-        text: 'ChatGPT is rarely the only AI tool on the card. Between assistants, image generators, transcription tools, and writing add-ons, most people who pay for one pay for three - each one signed up for during a busy week and each one renewing on a different date. They are also unusually easy to forget, because there is no physical delivery and no monthly statement to prompt a review.',
+        text: 'ChatGPT is rarely the only AI tool on the card. Between assistants, image generators, transcription tools, and writing add-ons, many people who pay for one pay for several, each signed up for during a busy week and each renewing on a different date. They are easy to forget, because nothing arrives in the post to remind you.',
       },
       {
         type: 'p',
-        text: 'A list of every recurring charge with its renewal date fixes that. Quick Unsubscribe then takes you straight to the cancel page for each service, so the decision to keep or drop a tool is a thirty-second job rather than a research project.',
+        text: 'A list of every recurring charge with its renewal date fixes that. Quick Unsubscribe then takes you straight to the cancel page for each service, so keeping or dropping a tool takes thirty seconds.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO scans your inbox to surface the AI tools and trials you have forgotten and reminds you before each renewal, as a one-time payment rather than another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO scans your inbox to find the AI tools and trials you have forgotten and reminds you before each renewal, for a one-time payment.',
       },
     ],
   },
@@ -1283,14 +1283,14 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Hulu in 2026: Web, App, and the Disney Bundle',
     metaTitle: 'How to Cancel Hulu in 2026',
     description:
-      'Cancel Hulu on the web or app, through the Disney bundle, or via Apple, Google, Amazon, Spotify, or your cable provider - and keep watching until your paid period ends.',
+      'Cancel Hulu on the web or app, through the Disney bundle, or via Apple, Google, Amazon, Spotify, or your cable provider, and keep watching until your paid period ends.',
     metaDescription:
-      'Cancel Hulu on the web or app, through the Disney bundle, or via Apple, Google, Amazon, or your cable provider - and keep watching until the period ends.',
+      'Cancel Hulu on the web or app, through the Disney bundle, or via Apple, Google, Amazon, or your cable provider, and keep watching until the period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Hulu is quick once you know who bills you. The one wrinkle in 2026 is that Hulu is being folded into Disney+, so many accounts are now part of a bundle and cancelling one part may not cancel the other.',
+      'Cancelling Hulu is quick once you know who bills you. In 2026 Hulu is being folded into Disney+, so many accounts are now part of a bundle, and cancelling one part may not cancel the other.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -1299,7 +1299,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: "Why can't I cancel Hulu from my Hulu account?",
         answer:
-          'Because a third party is billing you. Hulu subscriptions bought through Apple, Google Play, Amazon, Spotify, a Disney bundle, or a cable provider have to be cancelled with that platform - Hulu cannot stop those charges. Check the payment method on your account page or find the Hulu receipt in your inbox to see who the merchant is.',
+          'Because a third party is billing you. Hulu subscriptions bought through Apple, Google Play, Amazon, Spotify, a Disney bundle, or a cable provider have to be cancelled with that platform, and Hulu cannot stop those charges. Check the payment method on your account page or find the Hulu receipt in your inbox to see who the merchant is.',
       },
       {
         question: 'What happens to the Disney bundle if I cancel Hulu?',
@@ -1321,15 +1321,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel Hulu directly, go to hulu.com/account, open "Cancel Your Subscription", and confirm. If you subscribed through Apple, Google Play, Amazon, Spotify, a Disney bundle, or a cable provider, you must cancel there instead - Hulu cannot stop those charges. You keep access until the end of your current billing period.',
+        text: 'TL;DR: To cancel Hulu directly, go to hulu.com/account, open "Cancel Your Subscription", and confirm. If you subscribed through Apple, Google Play, Amazon, Spotify, a Disney bundle, or a cable provider, you must cancel there instead, because Hulu cannot stop those charges. You keep access until the end of your current billing period.',
       },
       {
         type: 'p',
-        text: 'Hulu is one of the streaming services most often bundled with something else, which is why the cancellation path depends on where the subscription was created. This guide covers the direct route, the most common third-party billing routes, and the Disney bundle situation in 2026.',
+        text: 'Hulu is often bundled with something else, so the cancellation path depends on where the subscription was created. This guide covers the direct route, the most common third-party billing routes, and the Disney bundle in 2026.',
       },
       {
         type: 'h2',
-        text: 'Cancel Hulu on the Web',
+        text: 'Cancel Hulu on the web',
         badge: 'Recommended',
       },
       {
@@ -1338,12 +1338,12 @@ export const cancelGuides: BlogPost[] = [
           'Go to hulu.com and sign in',
           'Hover over your profile name in the top-right and select "Account"',
           'Under "Your Subscription", select "Cancel Your Subscription"',
-          'Follow the prompts to confirm - you will see the date your access ends',
+          'Follow the prompts to confirm. You will see the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel in the Hulu App',
+        text: 'Cancel in the Hulu app',
       },
       {
         type: 'p',
@@ -1351,7 +1351,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, Amazon, Spotify, or Cable",
+        text: "If you're billed through Apple, Google, Amazon, Spotify, or cable",
       },
       {
         type: 'p',
@@ -1377,19 +1377,19 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Not sure who bills you? Open your Hulu Account page and check the payment method shown, or search your inbox for the Hulu receipt - it names the billing platform.',
+        text: 'Not sure who bills you? Open your Hulu Account page and check the payment method shown, or search your inbox for the Hulu receipt, which names the billing platform.',
       },
       {
         type: 'h2',
-        text: 'The Disney Bundle Wrinkle',
+        text: 'The Disney bundle',
       },
       {
         type: 'p',
-        text: 'In 2026 Hulu is being merged into the Disney+ app, and the Disney bundle is being restructured. If you are on a Disney+, Hulu, and ESPN+ bundle, cancelling Hulu may not cancel Disney+ or ESPN+ - each part bills separately depending on how the bundle was set up. Check your Account page to see exactly which plans are active before you confirm, so you do not keep paying for the parts you meant to drop.',
+        text: 'In 2026 Hulu is being merged into the Disney+ app, and the Disney bundle is being restructured. If you are on a Disney+, Hulu, and ESPN+ bundle, cancelling Hulu may not cancel Disney+ or ESPN+, since each part may bill separately depending on how the bundle was set up. Check your Account page to see which plans are active before you confirm, so you do not keep paying for the parts you meant to drop.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Hulu',
+        text: 'What happens after you cancel Hulu',
       },
       {
         type: 'ul',
@@ -1402,11 +1402,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Streaming Creep Adds Up',
+        text: 'Streaming costs add up',
       },
       {
         type: 'p',
-        text: 'Hulu is rarely the only streaming charge on a card. A single live list of every subscription, its cost, and its renewal date is the simplest way to stop streaming costs from drifting upward - and a reminder before each renewal turns every charge into a decision instead of a surprise.',
+        text: 'Hulu is rarely the only streaming charge on a card. A live list of every subscription, its cost, and its renewal date keeps streaming costs from drifting upward, and a reminder before each renewal gives you the chance to decide before you pay.',
       },
       {
         type: 'p',
@@ -1415,7 +1415,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -1425,9 +1425,9 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel YouTube Premium in 2026 (Web, iPhone, Android)',
     metaTitle: 'How to Cancel YouTube Premium in 2026',
     description:
-      'Cancel YouTube Premium or YouTube Music Premium on the web or through Apple and Google Play billing - and keep your playlists and downloads until the paid period ends.',
+      'Cancel YouTube Premium or YouTube Music Premium on the web or through Apple and Google Play billing, and keep your playlists and downloads until the paid period ends.',
     metaDescription:
-      'Cancel YouTube Premium or YouTube Music on the web or through Apple and Google Play billing - and keep playlists and downloads until the period ends.',
+      'Cancel YouTube Premium or YouTube Music on the web or through Apple and Google Play billing, and keep playlists and downloads until the period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 4,
@@ -1446,7 +1446,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Do I lose YouTube Music when I cancel YouTube Premium?',
         answer:
-          'Yes - YouTube Music Premium is part of the Premium membership, so ad-free and background music go with it. If music is the part you actually use, check whether you are also paying for Spotify or Apple Music; overlapping music subscriptions are one of the most common duplicates people find.',
+          'Yes. YouTube Music Premium is part of the Premium membership, so ad-free and background music go with it. If music is the part you use, check whether you are also paying for Spotify or Apple Music; overlapping music subscriptions are among the most common duplicates people find.',
       },
       {
         question: 'When does YouTube Premium actually stop?',
@@ -1484,7 +1484,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel on the Web (Verified from YouTube Help)',
+        text: 'Cancel on the web (verified from YouTube Help)',
       },
       {
         type: 'ol',
@@ -1499,7 +1499,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel on iPhone (Apple Billing)',
+        text: 'Cancel on iPhone (Apple billing)',
       },
       {
         type: 'p',
@@ -1516,7 +1516,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel on Android (Google Play Billing)',
+        text: 'Cancel on Android (Google Play billing)',
       },
       {
         type: 'p',
@@ -1533,7 +1533,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel YouTube Premium',
+        text: 'What happens after you cancel YouTube Premium',
       },
       {
         type: 'ul',
@@ -1546,11 +1546,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Watch for Overlapping Music Subscriptions',
+        text: 'Watch for overlapping music subscriptions',
       },
       {
         type: 'p',
-        text: 'YouTube Music Premium is often held alongside Spotify, Apple Music, or Amazon Music. A single list of every recurring charge and its renewal date is how you spot the overlap you would otherwise pay for indefinitely.',
+        text: 'People often pay for YouTube Music Premium alongside Spotify, Apple Music, or Amazon Music. A single list of every recurring charge and its renewal date shows you the overlap.',
       },
       {
         type: 'p',
@@ -1559,7 +1559,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO scans your inbox to surface the subscriptions you have forgotten and reminds you before each renewal, as a one-time payment rather than another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO scans your inbox to find the subscriptions you have forgotten and reminds you before each renewal, for a one-time payment.',
       },
     ],
   },
@@ -1568,12 +1568,12 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'streaming'],
     title: 'Cancel Apple TV+ and Apple One in 2026',
     description:
-      'Cancel Apple TV+ or Apple One on iPhone, Mac, the web, or Windows - and know what happens to your other Apple subscriptions when you leave Apple One.',
+      'Cancel Apple TV+ or Apple One on iPhone, Mac, the web, or Windows, and know what happens to your other Apple subscriptions when you leave Apple One.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Apple TV+ is straightforward. Cancelling Apple One requires a little more care, because it bundles several services together and leaving it cancels every included subscription unless you switch to individual plans first.',
+      'Cancelling Apple TV+ is straightforward. Apple One needs more care: it bundles several services, and leaving it cancels every included subscription unless you switch to individual plans first.',
     faqQuestions: [
       'How do I cancel a subscription on my iPhone?',
       'How do renewal reminders work?',
@@ -1582,7 +1582,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'What happens if I cancel Apple One instead of Apple TV+?',
         answer:
-          'Cancelling Apple One ends every service in it - Apple Music, Apple TV+, Apple Arcade, iCloud+ and Fitness+. If you want to keep any of them, switch those to individual plans first, then cancel the bundle. Watch iCloud+ in particular, since dropping back to free storage can break device backups.',
+          'Cancelling Apple One ends every service in it: Apple Music, Apple TV+, Apple Arcade, iCloud+ and Fitness+. If you want to keep any of them, switch those to individual plans first, then cancel the bundle. Watch iCloud+ in particular, since dropping back to free storage can break device backups.',
       },
       {
         question: 'There is no Cancel Subscription button for Apple TV+ - why?',
@@ -1608,11 +1608,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Apple subscriptions are managed centrally through your Apple Account, which makes cancellation consistent across devices. The one decision point is whether you are on a standalone Apple TV+ plan or an Apple One bundle.',
+        text: 'Apple subscriptions are managed centrally through your Apple Account, so cancelling works the same across devices. What you need to know first is whether you are on a standalone Apple TV+ plan or an Apple One bundle.',
       },
       {
         type: 'h2',
-        text: 'Cancel on iPhone or iPad (Verified from Apple Support)',
+        text: 'Cancel on iPhone or iPad (verified from Apple Support)',
       },
       {
         type: 'ol',
@@ -1626,7 +1626,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel on Mac, Windows, or the Web',
+        text: 'Cancel on Mac, Windows, or the web',
       },
       {
         type: 'table',
@@ -1649,7 +1649,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Apple One Bundle Decision',
+        text: 'The Apple One bundle decision',
       },
       {
         type: 'p',
@@ -1661,7 +1661,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Apple TV+',
+        text: 'What happens after you cancel Apple TV+',
       },
       {
         type: 'ul',
@@ -1674,11 +1674,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Track the Rest of Your Apple Subscriptions',
+        text: 'Track the rest of your Apple subscriptions',
       },
       {
         type: 'p',
-        text: 'Apple TV+ is often one of several Apple subscriptions - iCloud+, Apple Music, Arcade, Fitness+. A tracker that lists every recurring charge in one place stops the bundle from quietly renewing while you only meant to keep one part.',
+        text: 'Apple TV+ is often one of several Apple subscriptions, alongside iCloud+, Apple Music, Arcade and Fitness+. A tracker that lists every recurring charge in one place stops the bundle from renewing when you only meant to keep one part of it.',
       },
       {
         type: 'p',
@@ -1687,7 +1687,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -1696,12 +1696,12 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'streaming'],
     title: 'Cancel Max (Formerly HBO Max) in 2026',
     description:
-      'Cancel Max on the web or app, or through Apple, Google, Amazon, Roku, YouTube TV, or your cable provider - and keep watching until your paid period ends.',
+      'Cancel Max on the web or app, or through Apple, Google, Amazon, Roku, YouTube TV, or your cable provider, and keep watching until your paid period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Max is the streaming service formerly known as HBO Max. The cancellation process is the same as most streaming services: easy if you are billed directly, and routed through your billing provider if you are not.',
+      'Max is the streaming service formerly known as HBO Max. It cancels like most streaming services: easily if Max bills you directly, and through your billing provider if not.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -1710,12 +1710,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'How do I find out who bills my Max subscription?',
         answer:
-          'Check the payment method on your Max Account page, or search your inbox for the Max receipt - the merchant name tells you where to cancel. Subscriptions bought through Apple, Google Play, Amazon, Roku, YouTube TV, or a cable provider have to be cancelled with that provider.',
+          'Check the payment method on your Max Account page, or search your inbox for the Max receipt; the merchant name tells you where to cancel. Subscriptions bought through Apple, Google Play, Amazon, Roku, YouTube TV, or a cable provider have to be cancelled with that provider.',
       },
       {
         question: 'Do I keep Max until the end of the month?',
         answer:
-          'Yes. Cancelling stops the renewal, not the current period - you keep watching until the date you have already paid through. There is no partial refund, so an early cancellation costs nothing.',
+          'Yes. Cancelling stops the renewal, and you keep watching until the date you have already paid through. There is no partial refund, so an early cancellation costs nothing.',
       },
       {
         question: 'Can I cancel Max from the app?',
@@ -1736,11 +1736,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Max carries the same billing-platform rule as every major streamer: whoever took the first payment has to be the one to stop future payments. This guide covers the direct Max route and the most common third-party billing paths.',
+        text: 'Max follows the same rule as every major streamer: whoever took the first payment is the one who can stop future payments. This guide covers the direct Max route and the most common third-party billing paths.',
       },
       {
         type: 'h2',
-        text: 'Cancel Max on the Web',
+        text: 'Cancel Max on the web',
         badge: 'Recommended',
       },
       {
@@ -1750,12 +1750,12 @@ export const cancelGuides: BlogPost[] = [
           'Click your profile icon and select "My Account"',
           'Choose "Manage Subscription"',
           'Select "Cancel Subscription" and follow the prompts',
-          'Confirm - you will see the date your access ends',
+          'Confirm. You will see the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel in the Max App',
+        text: 'Cancel in the Max app',
       },
       {
         type: 'p',
@@ -1763,7 +1763,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, Amazon, Roku, YouTube TV, or Cable",
+        text: "If you're billed through Apple, Google, Amazon, Roku, YouTube TV, or cable",
       },
       {
         type: 'p',
@@ -1790,11 +1790,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Not sure who bills you? Check the payment method shown on your Max Account page, or search your inbox for the Max receipt - the merchant name tells you where to cancel.',
+        text: 'Not sure who bills you? Check the payment method shown on your Max Account page, or search your inbox for the Max receipt. The merchant name tells you where to cancel.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Max',
+        text: 'What happens after you cancel Max',
       },
       {
         type: 'ul',
@@ -1807,11 +1807,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Streaming Subscriptions Multiply Quickly',
+        text: 'Streaming subscriptions multiply',
       },
       {
         type: 'p',
-        text: 'Max is rarely the only streamer on a card. A single live list of every subscription, its cost, and its renewal date is how you catch the overlap - and a reminder before each renewal turns every charge into a decision.',
+        text: 'Max is rarely the only streamer on a card. A live list of every subscription, its cost, and its renewal date shows you the overlap, and a reminder before each renewal lets you decide before you pay.',
       },
       {
         type: 'p',
@@ -1820,7 +1820,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -1830,12 +1830,12 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Paramount+ in 2026 (Web, App, and Third-Party Billing)',
     metaTitle: 'How to Cancel Paramount+ in 2026',
     description:
-      'Cancel Paramount+ on the web or app, or through Apple, Google, Amazon, Roku, or your cable provider - and keep watching until your paid period ends.',
+      'Cancel Paramount+ on the web or app, or through Apple, Google, Amazon, Roku, or your cable provider, and keep watching until your paid period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Paramount+ is straightforward to cancel directly, but like most streamers it is often billed through a third party. The cancel button is on the platform that took your money.',
+      'Paramount+ is easy to cancel directly, but like most streamers it is often billed through a third party, and then the cancel button is on the platform that took your money.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -1849,12 +1849,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Does cancelling Paramount+ delete my account?',
         answer:
-          'No. Cancelling ends the subscription, not the account - your profile and watchlist remain, and resubscribing later picks up where you left off. Access itself runs to the end of the current billing period.',
+          'No. Cancelling ends the subscription but keeps the account: your profile and watchlist remain, and resubscribing later picks up where you left off. Access runs to the end of the current billing period.',
       },
       {
         question: 'Can I cancel a Paramount+ free trial without being charged?',
         answer:
-          'Yes, provided you cancel before the trial ends. You keep access for the remainder of the trial either way, so cancelling as soon as you have decided is the safest approach - a trial that reaches its end date converts automatically.',
+          'Yes, provided you cancel before the trial ends. You keep access for the rest of the trial either way, so cancel as soon as you have decided. A trial that reaches its end date converts automatically.',
       },
     ],
     relatedSlugs: [
@@ -1870,11 +1870,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Paramount+ subscriptions are managed in the account settings when billed directly, but many people sign up through an app store, Amazon, or a cable bundle. The rule is the same as every other streamer: cancel where you pay.',
+        text: 'Paramount+ subscriptions are managed in the account settings when billed directly, but many people sign up through an app store, Amazon, or a cable bundle. As with every other streamer, cancel where you pay.',
       },
       {
         type: 'h2',
-        text: 'Cancel Paramount+ on the Web',
+        text: 'Cancel Paramount+ on the web',
         badge: 'Recommended',
       },
       {
@@ -1884,12 +1884,12 @@ export const cancelGuides: BlogPost[] = [
           'Click your profile icon and select "Account"',
           'Go to "Subscription & Billing"',
           'Click "Cancel Subscription" and follow the prompts',
-          'Confirm - you will see the date your access ends',
+          'Confirm. You will see the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel in the Paramount+ App',
+        text: 'Cancel in the Paramount+ app',
       },
       {
         type: 'p',
@@ -1897,7 +1897,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, Amazon, Roku, or Cable",
+        text: "If you're billed through Apple, Google, Amazon, Roku, or cable",
       },
       {
         type: 'p',
@@ -1923,11 +1923,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Not sure who bills you? Check your Paramount+ Account page for the payment method, or search your inbox for the Paramount+ receipt - the merchant name tells you where to cancel.',
+        text: 'Not sure who bills you? Check your Paramount+ Account page for the payment method, or search your inbox for the Paramount+ receipt. The merchant name tells you where to cancel.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Paramount+',
+        text: 'What happens after you cancel Paramount+',
       },
       {
         type: 'ul',
@@ -1940,20 +1940,20 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Do Not Lose Track of the Next One',
+        text: 'Do not lose track of the next one',
       },
       {
         type: 'p',
-        text: 'Paramount+ is one of many streaming services that quietly auto-renew. A single live list of every subscription and its renewal date is the simplest way to stay in control.',
+        text: 'Paramount+ is one of many streaming services that auto-renew without asking. A live list of every subscription and its renewal date keeps them in view.',
       },
       {
         type: 'p',
-        text: 'Quick Unsubscribe takes you straight to the cancel page for each service in your list, so a streaming audit does not turn into an afternoon of hunting through account menus.',
+        text: 'Quick Unsubscribe takes you straight to the cancel page for each service in your list, so a streaming audit does not mean an afternoon in account menus.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -1963,12 +1963,12 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Peacock in 2026: Web, App, and Third-Party Billing',
     metaTitle: 'How to Cancel Peacock in 2026',
     description:
-      'Cancel Peacock on the web or app, or through Apple, Google, Amazon, Roku, or your cable provider - and keep watching until your paid period ends.',
+      'Cancel Peacock on the web or app, or through Apple, Google, Amazon, Roku, or your cable provider, and keep watching until your paid period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Peacock cancels like most streaming services: directly on the web, or through whichever app store or provider handles your billing. The trick is knowing which one you are dealing with.',
+      'Peacock cancels like most streaming services: directly on the web, or through whichever app store or provider handles your billing. First work out which one bills you.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -1977,7 +1977,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Where do I cancel Peacock if Apple or Roku bills me?',
         answer:
-          "In that platform's own subscription settings - Apple Subscriptions, Google Play, Amazon, Roku, or your cable provider. Peacock cannot stop a charge it does not make. The payment method on your Peacock account page, or the receipt in your inbox, identifies the merchant.",
+          "In that platform's own subscription settings: Apple Subscriptions, Google Play, Amazon, Roku, or your cable provider. Peacock cannot stop a charge it does not make. The payment method on your Peacock account page, or the receipt in your inbox, identifies the merchant.",
       },
       {
         question: 'What happens to my Peacock watchlist after cancelling?',
@@ -2003,11 +2003,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Peacock subscriptions are often started through a TV, a mobile app, or a cable bundle. Each path puts the billing in a different place, so cancellation has to match the original signup.',
+        text: 'Peacock subscriptions are often started through a TV, a mobile app, or a cable bundle. Each puts the billing in a different place, so you cancel wherever you originally signed up.',
       },
       {
         type: 'h2',
-        text: 'Cancel Peacock on the Web',
+        text: 'Cancel Peacock on the web',
         badge: 'Recommended',
       },
       {
@@ -2017,12 +2017,12 @@ export const cancelGuides: BlogPost[] = [
           'Click your profile icon and select "Account"',
           'Go to "Plans & Payments"',
           'Select "Cancel Plan" or "Change or Cancel Plan"',
-          'Follow the prompts to confirm - you will see the date your access ends',
+          'Follow the prompts to confirm. You will see the date your access ends',
         ],
       },
       {
         type: 'h2',
-        text: 'Cancel in the Peacock App',
+        text: 'Cancel in the Peacock app',
       },
       {
         type: 'p',
@@ -2030,7 +2030,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: "If You're Billed Through Apple, Google, Amazon, Roku, or Cable",
+        text: "If you're billed through Apple, Google, Amazon, Roku, or cable",
       },
       {
         type: 'p',
@@ -2056,11 +2056,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Not sure who bills you? Check the payment method in your Peacock Account page, or search your inbox for the Peacock receipt - the merchant name tells you where to cancel.',
+        text: 'Not sure who bills you? Check the payment method in your Peacock Account page, or search your inbox for the Peacock receipt. The merchant name tells you where to cancel.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Peacock',
+        text: 'What happens after you cancel Peacock',
       },
       {
         type: 'ul',
@@ -2073,20 +2073,20 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Streaming Audits Work Best in One Sitting',
+        text: 'Do the streaming audit in one sitting',
       },
       {
         type: 'p',
-        text: 'Peacock is one of several streaming services that can quietly stack up. A single live list of every subscription and its renewal date is how you catch the ones you have stopped watching.',
+        text: 'Streaming services like Peacock stack up without anyone noticing. A live list of every subscription and its renewal date shows you the ones you have stopped watching.',
       },
       {
         type: 'p',
-        text: 'Quick Unsubscribe takes you straight to the cancel page for each service in your list, so an audit that would take hours takes minutes.',
+        text: 'Quick Unsubscribe takes you straight to the cancel page for each service in your list, so the audit takes minutes.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2101,7 +2101,7 @@ export const cancelGuides: BlogPost[] = [
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Audible is easy, but the membership model has a few catches. Your purchased audiobooks stay yours, but unused credits usually do not survive cancellation. Here is how to do it properly.',
+      'Cancelling Audible is easy, but credits complicate it. Your purchased audiobooks stay yours, while unused credits usually do not survive cancellation. Here is how to do it properly.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -2110,12 +2110,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'What happens to my Audible credits when I cancel?',
         answer:
-          'They typically expire with the membership, so spend them before you cancel. Purchased audiobooks are different - those stay in your library permanently and remain playable in the Audible app or on the website after the membership ends.',
+          'They typically expire with the membership, so spend them before you cancel. Purchased audiobooks stay in your library permanently and remain playable in the Audible app or on the website after the membership ends.',
       },
       {
         question: 'Can I pause Audible instead of cancelling?',
         answer:
-          'Yes, and it is worth considering if you have simply built up a backlog. Pausing keeps the account and your library intact while stopping the monthly credit and charge for a set period. If you have no intention of coming back, cancel - a pause resumes billing on its own.',
+          'Yes, and it makes sense if you have built up a backlog. Pausing keeps the account and your library intact while stopping the monthly credit and charge for a set period. If you have no intention of coming back, cancel, because a pause resumes billing on its own.',
       },
       {
         question: 'Do I keep my Audible library after cancelling?',
@@ -2132,15 +2132,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel Audible, sign in at audible.com, go to Account Details → Membership, and click "Cancel membership". Use any unused credits first - they typically expire when you cancel. Purchased audiobooks remain in your library forever. If you subscribed through Apple or Google Play, cancel in those subscriptions instead.',
+        text: 'TL;DR: To cancel Audible, sign in at audible.com, go to Account Details → Membership, and click "Cancel membership". Use any unused credits first, because they typically expire when you cancel. Purchased audiobooks remain in your library forever. If you subscribed through Apple or Google Play, cancel in those subscriptions instead.',
       },
       {
         type: 'p',
-        text: 'Audible is owned by Amazon, so the account and billing system is the same one you use for Prime. The cancellation itself takes a few clicks, but the credit system means timing matters more than with most subscriptions.',
+        text: 'Audible is owned by Amazon, so it uses the same account and billing system as Prime. Cancelling takes a few clicks, but because of credits, timing matters more than with most subscriptions.',
       },
       {
         type: 'h2',
-        text: 'Cancel Audible on the Web',
+        text: 'Cancel Audible on the web',
       },
       {
         type: 'ol',
@@ -2154,19 +2154,19 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel Through the Audible App',
+        text: 'Cancel through the Audible app',
       },
       {
         type: 'p',
-        text: 'The Audible app generally redirects you to the website or Amazon to manage membership. If you subscribed inside the iOS or Android app, the subscription may be billed by Apple or Google Play instead - in that case, cancel in Settings → Subscriptions or the Play Store.',
+        text: 'The Audible app generally redirects you to the website or Amazon to manage membership. If you subscribed inside the iOS or Android app, the subscription may be billed by Apple or Google Play instead. In that case, cancel in Settings → Subscriptions or the Play Store.',
       },
       {
         type: 'h2',
-        text: 'Use Your Credits Before You Cancel',
+        text: 'Use your credits before you cancel',
       },
       {
         type: 'p',
-        text: 'This is the most important Audible-specific step. Unused membership credits typically expire when you cancel. Log in, check your credit balance, and spend every credit on books you want before you confirm the cancellation. Once the membership ends, those credits are gone.',
+        text: 'Unused membership credits typically expire when you cancel, so this step matters most. Log in, check your credit balance, and spend every credit on books you want before you confirm the cancellation. Once the membership ends, those credits are gone.',
       },
       {
         type: 'callout',
@@ -2174,15 +2174,15 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Pause Instead of Cancel',
+        text: 'Pause instead of cancel',
       },
       {
         type: 'p',
-        text: 'Audible sometimes offers a "pause membership" option instead of cancelling. This stops your monthly charge and credit for one to three months while keeping your account and benefits ready to resume. It is worth considering if you only need a short break.',
+        text: 'Audible sometimes offers a "pause membership" option instead of cancelling. It stops your monthly charge and credit for one to three months while keeping your account and benefits ready to resume, which suits you if you only need a short break.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Audible',
+        text: 'What happens after you cancel Audible',
       },
       {
         type: 'table',
@@ -2191,8 +2191,8 @@ export const cancelGuides: BlogPost[] = [
           rowHeaders: true,
           headers: ['What', 'After you cancel'],
           rows: [
-            ['Audiobooks you bought', 'Yours permanently - they stay in your library'],
-            ['Unused credits', 'Typically forfeited - spend them before you confirm'],
+            ['Audiobooks you bought', 'Yours permanently. They stay in your library'],
+            ['Unused credits', 'Typically forfeited. Spend them before you confirm'],
             ['The Audible Plus catalog', 'Access until the end of the current billing period'],
             ['Your library if you rejoin', 'Still there'],
           ],
@@ -2200,7 +2200,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Check for Other Amazon Subscriptions',
+        text: 'Check for other Amazon subscriptions',
       },
       {
         type: 'p',
@@ -2213,7 +2213,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2223,12 +2223,12 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel Xbox Game Pass in 2026 (Console, PC, and Cloud)',
     metaTitle: 'How to Cancel Xbox Game Pass in 2026',
     description:
-      'Cancel Xbox Game Pass, Game Pass Ultimate, or PC Game Pass from your Microsoft account - and keep playing until your paid period ends.',
+      'Cancel Xbox Game Pass, Game Pass Ultimate, or PC Game Pass from your Microsoft account, and keep playing until your paid period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Xbox Game Pass is tied to your Microsoft account, so cancellation happens through Microsoft services, not the console itself. The same steps work for Game Pass Ultimate, Console, and PC plans.',
+      'Xbox Game Pass is tied to your Microsoft account, so you cancel it through Microsoft services, not on the console itself. The same steps work for Game Pass Ultimate, Console, and PC plans.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -2263,7 +2263,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Xbox Game Pass subscriptions are Microsoft subscriptions first and Xbox subscriptions second. That means the cancel switch lives in your Microsoft account, not on the Xbox dashboard, and the same page also handles Microsoft 365 and other services.',
+        text: 'Xbox Game Pass subscriptions are Microsoft subscriptions first and Xbox subscriptions second. The cancel switch is in your Microsoft account, not on the Xbox dashboard, and the same page also handles Microsoft 365 and other services.',
       },
       {
         type: 'table',
@@ -2277,14 +2277,14 @@ export const cancelGuides: BlogPost[] = [
             ['Windows PC', 'Xbox or Microsoft Store app → account settings → Game Pass'],
             [
               'A retailer code or bundle',
-              'Ask whoever sold it - Microsoft may not be able to cancel it',
+              'Ask whoever sold it. Microsoft may not be able to cancel it',
             ],
           ],
         },
       },
       {
         type: 'h2',
-        text: 'Cancel Xbox Game Pass on the Web',
+        text: 'Cancel Xbox Game Pass on the web',
         badge: 'Recommended',
       },
       {
@@ -2299,11 +2299,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel on Xbox Console',
+        text: 'Cancel on Xbox console',
       },
       {
         type: 'p',
-        text: 'On the console, go to Settings → Account → Subscriptions, select Game Pass, and turn off recurring billing. This is just a front end for the same Microsoft account page, so either method works.',
+        text: 'On the console, go to Settings → Account → Subscriptions, select Game Pass, and turn off recurring billing. This leads to the same Microsoft account settings, so either method works.',
       },
       {
         type: 'h2',
@@ -2315,7 +2315,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'If You Bought Through a Retailer or Bundle',
+        text: 'If you bought through a retailer or bundle',
       },
       {
         type: 'p',
@@ -2327,7 +2327,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Game Pass',
+        text: 'What happens after you cancel Game Pass',
       },
       {
         type: 'ul',
@@ -2340,11 +2340,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Do Not Forget the Other Gaming Subscriptions',
+        text: 'Check your other gaming subscriptions',
       },
       {
         type: 'p',
-        text: 'Game Pass is often stacked with Xbox Live Gold, PlayStation Plus, Nintendo Switch Online, EA Play, or cloud gaming services. A single list of every gaming subscription and its renewal date stops the overlap.',
+        text: 'Many people pay for Game Pass alongside PlayStation Plus, Nintendo Switch Online, EA Play, or a cloud gaming service. A single list of every gaming subscription and its renewal date shows you the overlap.',
       },
       {
         type: 'p',
@@ -2353,7 +2353,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2362,7 +2362,7 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'software'],
     title: 'Cancel LinkedIn Premium in 2026',
     description:
-      'Cancel LinkedIn Premium on the web or through Apple and Google Play billing - and keep Premium features until your paid period ends.',
+      'Cancel LinkedIn Premium on the web or through Apple and Google Play billing, and keep Premium features until your paid period ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 4,
@@ -2376,12 +2376,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Should I downgrade LinkedIn Premium instead of cancelling?',
         answer:
-          'Downgrading is worth a look if you use one specific feature - LinkedIn offers cheaper tiers aimed at job seekers, sales, and recruiters, and moving down a tier keeps some benefits at a lower price. If you are not using any of them, cancel; a cheaper subscription you do not use is still a subscription.',
+          'Downgrading makes sense if you use one specific feature. LinkedIn offers cheaper tiers aimed at job seekers, sales, and recruiters, and moving down a tier keeps some benefits at a lower price. If you are not using any of them, cancel; a cheaper subscription you do not use is still wasted money.',
       },
       {
         question: 'What happens to my InMail credits and profile views when Premium ends?',
         answer:
-          'Premium features stop at the end of the billing period: unused InMail credits lapse, and the extended "who viewed your profile" history reverts to the free view. Your profile, connections, and messages are unaffected - only the Premium layer goes.',
+          'Premium features stop at the end of the billing period: unused InMail credits lapse, and the extended "who viewed your profile" history reverts to the free view. Your profile, connections, and messages are unaffected.',
       },
       {
         question: 'Why does the cancel option not appear in the LinkedIn app?',
@@ -2402,11 +2402,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'LinkedIn Premium cancellation is usually smooth, but the page location moves occasionally and mobile subscriptions are handled by the app store. This guide covers both paths.',
+        text: 'LinkedIn Premium is usually easy to cancel, but LinkedIn moves the settings page now and then, and mobile subscriptions are handled by the app store. This guide covers both paths.',
       },
       {
         type: 'h2',
-        text: 'Cancel LinkedIn Premium on the Web',
+        text: 'Cancel LinkedIn Premium on the web',
         badge: 'Recommended',
       },
       {
@@ -2448,7 +2448,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Downgrade Instead of Cancel',
+        text: 'Downgrade instead of cancel',
       },
       {
         type: 'p',
@@ -2456,7 +2456,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel LinkedIn Premium',
+        text: 'What happens after you cancel LinkedIn Premium',
       },
       {
         type: 'ul',
@@ -2469,7 +2469,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Free Trials Convert Automatically',
+        text: 'Free trials convert automatically',
       },
       {
         type: 'p',
@@ -2482,7 +2482,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2492,9 +2492,9 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel a Gym Membership in 2026 (Major Chains Explained)',
     metaTitle: 'How to Cancel a Gym Membership in 2026',
     description:
-      "How to cancel gym memberships at LA Fitness, 24 Hour Fitness, Gold's Gym, Equinox, Crunch, Anytime Fitness, and other major chains - online, in person, or by certified mail.",
+      "How to cancel gym memberships at LA Fitness, 24 Hour Fitness, Gold's Gym, Equinox, Crunch, Anytime Fitness, and other major chains: online, in person, or by certified mail.",
     metaDescription:
-      "Cancel gym memberships at LA Fitness, 24 Hour Fitness, Gold's Gym, Equinox, Crunch, and Anytime Fitness - online, in person, or by certified mail.",
+      "Cancel gym memberships at LA Fitness, 24 Hour Fitness, Gold's Gym, Equinox, Crunch, and Anytime Fitness online, in person, or by certified mail.",
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 7,
@@ -2508,12 +2508,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: "Why won't my gym accept a cancellation by phone or email?",
         answer:
-          'Because most gym contracts specify the method, and phone calls and emails usually do not satisfy it - which is exactly why they are the easiest routes to offer you. Read your own contract for the required method, then use it and keep proof: a signed form, a certified-mail receipt, or a written confirmation.',
+          'Because most gym contracts specify the method, and phone calls and emails usually do not satisfy it, even though they are the routes the gym most readily offers. Read your own contract for the required method, then use it and keep proof: a signed form, a certified-mail receipt, or a written confirmation.',
       },
       {
         question: 'When in the month should I cancel a gym membership?',
         answer:
-          'Far enough ahead of your billing date to clear the notice period in your contract, which is often 30 days. Check the annual or maintenance fee separately - it is charged on its own schedule, and a cancellation timed only around monthly dues can still be followed by it.',
+          'Far enough ahead of your billing date to clear the notice period in your contract, which is often 30 days. Check the annual or maintenance fee separately: it is charged on its own schedule, and a cancellation timed only around monthly dues can still be followed by it.',
       },
       {
         question: 'What can I do if my gym keeps charging me after I cancelled?',
@@ -2530,15 +2530,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: "TL;DR: Gym cancellation rules vary by chain. Check your contract first - some require 30 days notice, some require in-person cancellation, and some allow online cancellation through your member portal. Cancel before your next billing date to avoid another month's dues, and watch for annual fees that often hit in the first quarter.",
+        text: "TL;DR: Gym cancellation rules vary by chain. Check your contract first: some require 30 days notice, some require in-person cancellation, and some allow online cancellation through your member portal. Cancel before your next billing date to avoid another month's dues, and watch for annual fees that often hit in the first quarter.",
       },
       {
         type: 'p',
-        text: 'Gyms are notorious for making cancellation harder than signup. The good news is that most major chains follow one of a few patterns. Knowing which pattern your gym uses saves you from another month of dues and the frustration of being told you did it wrong.',
+        text: 'Gyms are known for making cancellation harder than signup, but most major chains follow one of a few patterns. If you know which one your gym uses, you can avoid another month of dues and being told you did it wrong.',
       },
       {
         type: 'h2',
-        text: 'What Your Contract Actually Says',
+        text: 'What your contract says',
       },
       {
         type: 'p',
@@ -2547,16 +2547,16 @@ export const cancelGuides: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          'Cancellation method - online, in person, by mail, or by certified letter',
-          'Notice period - 30 days is common',
-          'Billing date - cancelling after this date usually triggers one more charge',
-          'Annual fee date - a once-a-year charge that can hit even if you recently cancelled',
-          'Commitment length - some promotional rates lock you in for a year or more',
+          'Cancellation method: online, in person, by mail, or by certified letter',
+          'Notice period: 30 days is common',
+          'Billing date: cancelling after this date usually triggers one more charge',
+          'Annual fee date: a once-a-year charge that can hit even if you recently cancelled',
+          'Commitment length: some promotional rates lock you in for a year or more',
         ],
       },
       {
         type: 'h2',
-        text: 'Major Chain Cancellation Paths',
+        text: 'Cancellation paths at the major chains',
       },
       {
         type: 'p',
@@ -2565,7 +2565,7 @@ export const cancelGuides: BlogPost[] = [
       {
         type: 'table',
         table: {
-          caption: 'Typical cancellation method by gym chain - always check your own contract',
+          caption: 'Typical cancellation method by gym chain (always check your own contract)',
           rowHeaders: true,
           headers: ['Chain', 'Typical cancellation method'],
           rows: [
@@ -2579,7 +2579,7 @@ export const cancelGuides: BlogPost[] = [
             ],
             [
               "Gold's Gym",
-              'Varies widely by franchise - many require in-person cancellation at the location where you joined',
+              'Varies widely by franchise. Many require in-person cancellation at the location where you joined',
             ],
             [
               'Equinox',
@@ -2591,7 +2591,7 @@ export const cancelGuides: BlogPost[] = [
             ],
             [
               'Anytime Fitness',
-              'Franchise-owned, so policies vary - contact your home club directly',
+              'Franchise-owned, so policies vary. Contact your home club directly',
             ],
             [
               'YMCA',
@@ -2602,11 +2602,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Phone calls and emails usually do not count as official cancellation. Get proof - a signed form, a certified-mail receipt, or a cancellation confirmation email - and keep it until the charges stop.',
+        text: 'Phone calls and emails usually do not count as official cancellation. Get proof (a signed form, a certified-mail receipt, or a cancellation confirmation email) and keep it until the charges stop.',
       },
       {
         type: 'h2',
-        text: 'A Cancellation Letter Template',
+        text: 'A cancellation letter template',
       },
       {
         type: 'p',
@@ -2618,7 +2618,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Timing: Billing Date and Annual Fee',
+        text: 'Timing: billing date and annual fee',
       },
       {
         type: 'diagram',
@@ -2626,7 +2626,7 @@ export const cancelGuides: BlogPost[] = [
           kind: 'timeline',
           alt: 'Two deadlines decide what a gym membership costs you on the way out: the notice period, commonly 30 days, and the annual fee, which usually posts between January and March.',
           caption:
-            'Notice periods and fee dates vary by chain and by location - check your own contract.',
+            'Notice periods and fee dates vary by chain and by location, so check your own contract.',
           data: {
             events: [
               {
@@ -2657,34 +2657,34 @@ export const cancelGuides: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          "Cancel before your next monthly billing date to avoid another month's dues - many gyms do not prorate",
+          "Cancel before your next monthly billing date to avoid another month's dues, since many gyms do not prorate",
           'The annual fee often posts once a year, commonly between January and March. If yours is due soon, cancel before it hits or you may pay for a full year you are leaving',
         ],
       },
       {
         type: 'h2',
-        text: 'If They Keep Charging You',
+        text: 'If they keep charging you',
       },
       {
         type: 'p',
-        text: 'If dues keep coming after you cancelled correctly, dispute the charges with your bank or card issuer and attach your proof. State auto-renewal laws often require gyms to honour a written cancellation, so documentation is everything.',
+        text: 'If dues keep coming after you cancelled correctly, dispute the charges with your bank or card issuer and attach your proof. State auto-renewal laws often require gyms to honour a written cancellation, so keep every document.',
       },
       {
         type: 'h2',
-        text: 'Track the Renewal, Not Just the Cancellation',
+        text: 'Track the renewal as well as the cancellation',
       },
       {
         type: 'p',
-        text: 'Gym memberships and their once-a-year fees hide in plain sight. A tracker that lists every recurring charge with its renewal date stops the annual fee from being a surprise.',
+        text: 'Gym memberships and their once-a-year fees are easy to overlook. A tracker that lists every recurring charge with its renewal date means the annual fee stops catching you out.',
       },
       {
         type: 'p',
-        text: 'For services with a real cancel page, Quick Unsubscribe takes you straight to it, so the gym stays the exception rather than the norm.',
+        text: 'For services with a real cancel page, Quick Unsubscribe takes you straight to it, so the gym stays the exception.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO finds forgotten recurring charges in your inbox and reminds you before each renewal, including annual ones, as a one-time payment rather than a monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO finds forgotten recurring charges in your inbox and reminds you before each renewal, including annual ones, for a one-time payment.',
       },
     ],
   },
@@ -2708,12 +2708,12 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'What happens to my OneDrive files when Microsoft 365 ends?',
         answer:
-          'Storage drops to the 5 GB free allowance. Anything above that becomes read-only and is eventually at risk, so download the excess to local storage or move it to another provider before the subscription ends rather than during the grace period.',
+          'Storage drops to the 5 GB free allowance. Anything above that becomes read-only and is eventually at risk, so download the excess to local storage or move it to another provider before the subscription ends, not during the grace period.',
       },
       {
         question: 'Can I still use Word and Excel after cancelling Microsoft 365?',
         answer:
-          'Not the subscription desktop apps in full. They move to a reduced, read-only mode, and you keep your documents but lose editing. The free web versions of Word, Excel, and PowerPoint remain available, and a one-time Office licence is the alternative if you want to keep editing offline.',
+          'Not the subscription desktop apps in full. They move to a reduced, read-only mode: you keep your documents but lose editing. The free web versions of Word, Excel, and PowerPoint remain available, and a one-time Office licence is the alternative if you want to keep editing offline.',
       },
       {
         question: 'Can I get a refund on an annual Microsoft 365 plan?',
@@ -2730,11 +2730,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Microsoft 365 subscriptions are managed centrally in your Microsoft account, alongside Xbox Game Pass and other services. Cancelling turns off recurring billing; it does not delete your account or immediately remove access.',
+        text: 'Microsoft 365 subscriptions are managed in your Microsoft account, alongside Xbox Game Pass and other services. Cancelling turns off recurring billing. Your account stays, and you keep access until the paid period ends.',
       },
       {
         type: 'h2',
-        text: 'Cancel Microsoft 365 on the Web',
+        text: 'Cancel Microsoft 365 on the web',
         badge: 'Recommended',
       },
       {
@@ -2749,7 +2749,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel Through an App Store',
+        text: 'Cancel through an app store',
       },
       {
         type: 'p',
@@ -2775,11 +2775,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Storage Catch: OneDrive',
+        text: 'OneDrive storage drops to 5 GB',
       },
       {
         type: 'p',
-        text: 'The biggest practical issue when leaving Microsoft 365 is storage. Your OneDrive allowance drops from 1 TB to the free 5 GB when the subscription ends. If you are over 5 GB, Microsoft gives you a grace period - typically several months - during which you can view and download files, but you cannot add new files. After that, files may be deleted.',
+        text: 'Storage is the biggest practical issue when leaving Microsoft 365. Your OneDrive allowance drops from 1 TB to the free 5 GB when the subscription ends. If you are over 5 GB, Microsoft gives you a grace period, typically several months, during which you can view and download files but not add new ones. After that, files may be deleted.',
       },
       {
         type: 'callout',
@@ -2787,7 +2787,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens to Office Apps',
+        text: 'What happens to Office apps',
       },
       {
         type: 'p',
@@ -2803,7 +2803,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Microsoft 365',
+        text: 'What happens after you cancel Microsoft 365',
       },
       {
         type: 'ul',
@@ -2816,11 +2816,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Track Your Software Subscriptions',
+        text: 'Track your software subscriptions',
       },
       {
         type: 'p',
-        text: 'Microsoft 365 is often one of several software subscriptions - Adobe, Dropbox, Canva, cloud storage. A single list of every renewal date stops the annual ones from auto-charging before you review them.',
+        text: 'Microsoft 365 is often one of several software subscriptions, along with Adobe, Dropbox, Canva and cloud storage. A single list of every renewal date stops the annual ones from charging before you review them.',
       },
       {
         type: 'p',
@@ -2829,7 +2829,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2838,12 +2838,12 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'software'],
     title: 'Cancel Canva PRO in 2026',
     description:
-      'Cancel Canva PRO on the web or through Apple and Google Play billing - and know what happens to your designs and brand kits when you leave.',
+      'Cancel Canva PRO on the web or through Apple and Google Play billing, and know what happens to your designs and brand kits when you leave.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 4,
     intro:
-      'Canva PRO cancels in a few clicks from your Canva account settings, unless you subscribed through a mobile app. The main thing to watch is what happens to premium content and shared designs when the subscription ends.',
+      'Canva PRO cancels in a few clicks from your Canva account settings, unless you subscribed through a mobile app. Check what happens to premium content and shared designs when the subscription ends.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -2857,7 +2857,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Can I cancel Canva and keep my brand kit?',
         answer:
-          'Brand Kit is a PRO feature, so it stops working on the free plan. Export your logos, colour codes, and fonts before the period ends - the underlying files are yours, but the Canva-side kit is not accessible without PRO.',
+          'Brand Kit is a PRO feature, so it stops working on the free plan. Export your logos, colour codes, and fonts before the period ends. The underlying files are yours, but you cannot open the Canva-side kit without PRO.',
       },
       {
         question: "Why can't I cancel Canva from the app?",
@@ -2878,11 +2878,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Canva keeps cancellation simple for web subscriptions, but app-store subscriptions follow the same rule as every other app-store purchase: Apple or Google manages the billing, so the cancel switch is in their settings.',
+        text: 'Canva keeps cancellation simple for web subscriptions. App-store subscriptions follow the same rule as any other app-store purchase: Apple or Google manages the billing, so the cancel switch is in their settings.',
       },
       {
         type: 'h2',
-        text: 'Cancel Canva on the Web',
+        text: 'Cancel Canva on the web',
         badge: 'Recommended',
       },
       {
@@ -2920,7 +2920,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens to Your Designs',
+        text: 'What happens to your designs',
       },
       {
         type: 'p',
@@ -2928,7 +2928,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Canva PRO',
+        text: 'What happens after you cancel Canva PRO',
       },
       {
         type: 'ul',
@@ -2941,7 +2941,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Track Your Design Subscriptions',
+        text: 'Track your design subscriptions',
       },
       {
         type: 'p',
@@ -2954,7 +2954,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -2963,14 +2963,14 @@ export const cancelGuides: BlogPost[] = [
     topics: ['cancel', 'software'],
     title: 'Cancel Dropbox in 2026 (And Keep Your Files)',
     description:
-      'Cancel Dropbox Plus, Family, Professional, or Business from your account settings - and know what happens to your storage and files when the subscription ends.',
+      'Cancel Dropbox Plus, Family, Professional, or Business from your account settings, and know what happens to your storage and files when the subscription ends.',
     metaDescription:
-      'Cancel Dropbox Plus, Family, Professional, or Business from account settings - and know what happens to your storage and files when the subscription ends.',
+      'Cancel Dropbox Plus, Family, Professional, or Business from account settings, and know what happens to your storage and files when the plan ends.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Cancelling Dropbox is straightforward, but the storage drop is the catch. When the subscription ends, your account reverts to the free 2 GB Dropbox Basic plan. Anything over that limit needs to be moved or deleted.',
+      'Cancelling Dropbox is straightforward, but your storage shrinks. When the subscription ends, your account reverts to the free 2 GB Dropbox Basic plan, and anything over that limit needs to be moved or deleted.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -3005,11 +3005,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Dropbox subscriptions are managed through the account settings on the web. Business plans are slightly different - the admin cancels or downgrades the team plan - but personal plans follow the same path.',
+        text: 'Dropbox subscriptions are managed through the account settings on the web. Business plans work differently, because the admin cancels or downgrades the team plan, but personal plans follow the same path.',
       },
       {
         type: 'h2',
-        text: 'Cancel Dropbox on the Web',
+        text: 'Cancel Dropbox on the web',
         badge: 'Recommended',
       },
       {
@@ -3032,11 +3032,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Storage Catch',
+        text: 'Storage drops to 2 GB',
       },
       {
         type: 'p',
-        text: 'When your paid Dropbox plan ends, your account becomes Dropbox Basic with 2 GB of storage. If you are using more than 2 GB, Dropbox will not delete your files immediately, but syncing stops and you cannot add new files until you are under the limit. You have time to download or move files, but the sooner you do it the better.',
+        text: 'When your paid Dropbox plan ends, your account becomes Dropbox Basic with 2 GB of storage. If you are using more than 2 GB, Dropbox will not delete your files immediately, but syncing stops and you cannot add new files until you are under the limit. You have time to download or move files, but do it soon.',
       },
       {
         type: 'callout',
@@ -3044,7 +3044,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel Dropbox',
+        text: 'What happens after you cancel Dropbox',
       },
       {
         type: 'table',
@@ -3070,7 +3070,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Track Your Cloud Storage Subscriptions',
+        text: 'Track your cloud storage subscriptions',
       },
       {
         type: 'p',
@@ -3083,7 +3083,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },
@@ -3093,14 +3093,14 @@ export const cancelGuides: BlogPost[] = [
     title: 'Cancel SiriusXM in 2026 (And Get Past the Retention Call)',
     metaTitle: 'How to Cancel SiriusXM in 2026',
     description:
-      'Cancel SiriusXM online, by chat, or by phone - and know how to handle the retention offers and car trial subscriptions that make leaving harder than it should be.',
+      'Cancel SiriusXM online, by chat, or by phone, and know how to handle the retention offers and car trial subscriptions that make leaving harder than it should be.',
     metaDescription:
-      'Cancel SiriusXM online, by chat, or by phone - and handle the retention offers and car trial subscriptions that make leaving harder than it should be.',
+      'Cancel SiriusXM online, by chat, or by phone, and handle the retention offers and car trial subscriptions that make leaving harder than it should be.',
     publishedAt: '2026-09-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'SiriusXM is one of the few major services that still pushes cancellation to a phone call or chat. The good news is that online cancellation has become available for many plans. The bad news is that if it is not, you will need to sit through retention offers before they let you go.',
+      'SiriusXM is one of the few major services that still pushes cancellation to a phone call or chat. Online cancellation is now available for many plans, but if yours is not one of them, you will have to sit through retention offers before they let you go.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do renewal reminders work?',
@@ -3109,7 +3109,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Can I cancel SiriusXM online?',
         answer:
-          'Sometimes. Try Manage Your Plan in your account at siriusxm.com first - if the option is there, it is the quickest route. If online cancellation is not offered on your plan, you are left with chat or a phone call to the number on your billing statement.',
+          'Sometimes. Try Manage Your Plan in your account at siriusxm.com first; if the option is there, it is the quickest route. If online cancellation is not offered on your plan, you are left with chat or a phone call to the number on your billing statement.',
       },
       {
         question: 'How do I get past the SiriusXM retention offers?',
@@ -3119,7 +3119,7 @@ export const cancelGuides: BlogPost[] = [
       {
         question: 'Does the free trial in my new car renew automatically?',
         answer:
-          "Yes - car trials convert to a paid plan by default when they end, which is why so many people discover SiriusXM on a statement months later. Cancel before the trial's end date, or set a reminder for it the day you take delivery.",
+          "Yes. Car trials convert to a paid plan by default when they end, which is why so many people discover SiriusXM on a statement months later. Cancel before the trial's end date, or set a reminder for it the day you take delivery.",
       },
     ],
     relatedSlugs: [
@@ -3131,15 +3131,15 @@ export const cancelGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel SiriusXM, first try your online account at siriusxm.com under Manage Your Plan. If online cancellation is not offered, start a chat or call SiriusXM customer service at the number on your billing statement. Be prepared to decline retention offers. Car trials often convert to paid plans automatically - cancel before the trial ends.',
+        text: 'TL;DR: To cancel SiriusXM, first try your online account at siriusxm.com under Manage Your Plan. If online cancellation is not offered, start a chat or call SiriusXM customer service at the number on your billing statement. Be prepared to decline retention offers. Car trials often convert to paid plans automatically, so cancel before the trial ends.',
       },
       {
         type: 'p',
-        text: 'SiriusXM makes leaving deliberately harder than signing up. Some subscribers can now cancel online, but many still need to go through chat or phone. Either way, the process works if you stay polite, firm, and unwilling to accept a discount you do not want.',
+        text: 'SiriusXM makes leaving harder than signing up. Some subscribers can now cancel online, but many still have to go through chat or phone. Either way, it works if you stay polite, firm, and turn down any discount you do not want.',
       },
       {
         type: 'h2',
-        text: 'Try Online Cancellation First',
+        text: 'Try online cancellation first',
       },
       {
         type: 'p',
@@ -3156,21 +3156,21 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Cancel by Chat or Phone',
+        text: 'Cancel by chat or phone',
       },
       {
         type: 'p',
-        text: 'If online cancellation is not available, you will need to contact SiriusXM directly. Use chat if it is offered - it is easier to stay firm in writing than on the phone. If you call, the customer service number is printed on your billing statement or available on the SiriusXM website.',
+        text: 'If online cancellation is not available, you will need to contact SiriusXM directly. Use chat if it is offered, because it is easier to stay firm in writing than on the phone. If you call, the customer service number is printed on your billing statement or available on the SiriusXM website.',
       },
       {
         type: 'table',
         table: {
-          caption: 'Ways to cancel SiriusXM - have your account number, radio ID, or email to hand',
+          caption: 'Ways to cancel SiriusXM (have your account number, radio ID, or email to hand)',
           rowHeaders: true,
           headers: ['Method', 'How to use it'],
           rows: [
             ['Online', 'siriusxm.com → Account → Manage Your Plan → Cancel Service'],
-            ['Chat', 'From your account or the help page - easier to stay firm in writing'],
+            ['Chat', 'From your account or the help page. Easier to stay firm in writing'],
             ['Phone', 'The number on your billing statement, or the SiriusXM support line'],
           ],
         },
@@ -3181,7 +3181,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Car Trials Convert Automatically',
+        text: 'Car trials convert automatically',
       },
       {
         type: 'p',
@@ -3189,7 +3189,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel SiriusXM',
+        text: 'What happens after you cancel SiriusXM',
       },
       {
         type: 'ul',
@@ -3202,7 +3202,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'If They Keep Charging You',
+        text: 'If they keep charging you',
       },
       {
         type: 'p',
@@ -3210,11 +3210,11 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Track Subscriptions That Resist Cancellation',
+        text: 'Track subscriptions that resist cancellation',
       },
       {
         type: 'p',
-        text: 'SiriusXM is the kind of subscription people forget they have, especially when it started as a car trial. A tracker that lists every recurring charge with its renewal date catches these before they auto-renew.',
+        text: 'People often forget they have SiriusXM, especially when it started as a car trial. A tracker that lists every recurring charge with its renewal date catches these before they auto-renew.',
       },
       {
         type: 'p',
@@ -3223,7 +3223,7 @@ export const cancelGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription tracking - no bank access required. PRO adds automatic email discovery and renewal reminders as a one-time payment, not another monthly fee.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO adds automatic email discovery and renewal reminders for a one-time payment.',
       },
     ],
   },

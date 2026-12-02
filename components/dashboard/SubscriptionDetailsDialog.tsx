@@ -331,7 +331,7 @@ function SubscriptionActions({
             </Button>
             <Button onClick={onAddBilling} className="gap-2" size="sm">
               <Plus className="size-4" />
-              Billing Period
+              Billing
             </Button>
           </div>
         )}

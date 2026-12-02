@@ -8,12 +8,12 @@ export const platformGuides: BlogPost[] = [
     title: 'Cancel Subscriptions You Forgot You Had: The Full Playbook',
     metaTitle: 'How to Cancel Forgotten Subscriptions',
     description:
-      'How to cancel subscriptions you forgot you had - find every recurring charge and shut it down before the next payment hits your account.',
+      'How to cancel subscriptions you forgot you had: find every recurring charge and stop it before the next payment hits your account.',
     publishedAt: '2026-05-16',
     updatedAt: '2026-09-02',
     readingTimeMin: 5,
     intro:
-      'Forgotten subscriptions can drain hundreds of euros a year. Here is how to find every active subscription and cancel the ones you no longer want. The cancelling is the easy part - the work is tracking down charges that are spread across app stores, PayPal, your bank and the services themselves.',
+      'Forgotten subscriptions can cost hundreds of euros a year. Cancelling them is quick once you know they exist. Most of the work is tracking down charges spread across app stores, PayPal, your bank and the services themselves, and this guide covers both.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'How do I find all my subscriptions?',
@@ -22,17 +22,17 @@ export const platformGuides: BlogPost[] = [
       {
         question: 'Do I get a refund if I cancel mid-billing-cycle?',
         answer:
-          'Usually not. Cancelling stops the next charge; it rarely reverses the one already taken. You normally keep access until the end of the period you have paid for, so there is no benefit to waiting - cancel as soon as you have decided and use the remaining time.',
+          'Usually not. Cancelling stops the next charge; it rarely reverses the one already taken. You normally keep access until the end of the period you have paid for, so there is no benefit to waiting. Cancel as soon as you have decided and use the remaining time.',
       },
       {
         question: 'Where do I cancel a subscription I cannot find in any app store?',
         answer:
-          'In the service\'s own account settings. Apple, Google Play, PayPal and Amazon each show only what they bill; browser signups, Stripe or Paddle checkouts and direct debits are handled by the company itself. If the cancel page is buried, search for "[service name] cancel subscription" - EU consumer rules require cancelling to be as easy as signing up.',
+          'In the service\'s own account settings. Apple, Google Play, PayPal and Amazon each show only what they bill; browser signups, Stripe or Paddle checkouts and direct debits are handled by the company itself. If the cancel page is buried, search for "[service name] cancel subscription". EU consumer rules require cancelling to be as easy as signing up.',
       },
       {
         question: 'What should I do before I cancel?',
         answer:
-          'Download anything you want to keep, since access usually ends with the billing period. Check whether a pause option exists if you might come back. Then screenshot the cancellation confirmation - it is the only evidence you have if the charges continue and you need to dispute them.',
+          'Download anything you want to keep, since access usually ends with the billing period. Check whether a pause option exists if you might come back. Then screenshot the cancellation confirmation, because it is your only evidence if the charges continue and you need to dispute them.',
       },
     ],
     relatedSlugs: [
@@ -45,11 +45,11 @@ export const platformGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To cancel a forgotten subscription, search your inbox for "receipt", "invoice", and "billing" to identify what you are paying for. Then check Apple Subscriptions, Google Play, and PayPal automatic payments. For each subscription to cancel, go to its account settings - EU consumer protection law requires cancellation to be as easy as sign-up.',
+        text: 'TL;DR: To cancel a forgotten subscription, search your inbox for "receipt", "invoice", and "billing" to identify what you are paying for. Then check Apple Subscriptions, Google Play, and PayPal automatic payments. Cancel each one from its account settings. EU consumer protection law requires cancellation to be as easy as sign-up.',
       },
       {
         type: 'p',
-        text: 'The average person is paying for three to five subscriptions they have completely forgotten about. Streaming services from a free trial, a fitness app from January, an old news site - they keep charging until you notice. This guide walks you through finding every active subscription and cancelling the ones you no longer want.',
+        text: 'Most people pay for at least one subscription they have forgotten about: a streaming service left over from a free trial, a fitness app from January, an old news site. Each keeps charging until you notice. This guide walks you through finding every active subscription and cancelling the ones you no longer want.',
       },
       {
         type: 'diagram',
@@ -85,15 +85,15 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Step 1: Search Your Email Inbox',
+        text: 'Step 1: Search your email inbox',
       },
       {
         type: 'p',
-        text: 'Most subscriptions send a receipt or renewal notice every billing cycle. Open your inbox and search for terms like "receipt", "invoice", "billing", "renewal", "subscription", and "charged". Check your spam folder too - some billing emails land there.',
+        text: 'Most subscriptions send a receipt or renewal notice every billing cycle. Open your inbox and search for terms like "receipt", "invoice", "billing", "renewal", "subscription", and "charged". Check your spam folder too, since some billing emails land there.',
       },
       {
         type: 'p',
-        text: 'This manual method works, but it takes time. A faster alternative is to automatically find your subscriptions with a tool like Suprascribe, which connects to your Gmail, Outlook, or iCloud and surfaces every subscription-related email in minutes - without storing any email content.',
+        text: 'This manual method works, but it takes time. A faster alternative is to automatically find your subscriptions with a tool like Suprascribe, which connects to your Gmail, Outlook, or iCloud and finds every subscription-related email in minutes without storing any email content.',
         links: [
           {
             text: 'automatically find your subscriptions',
@@ -103,23 +103,23 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Step 2: Review Your Bank and Card Statements',
+        text: 'Step 2: Review your bank and card statements',
       },
       {
         type: 'p',
-        text: 'Go back at least three months on your bank and credit card statements. Look for small recurring charges - €2.99, €9.99, €14.99 are common subscription prices. Note the merchant name for anything you do not recognise.',
+        text: 'Go back at least three months on your bank and credit card statements. Look for small recurring charges: €2.99, €9.99 and €14.99 are common subscription prices. Note the merchant name for anything you do not recognise.',
       },
       {
         type: 'callout',
-        text: 'Tip: Sort your bank statement by merchant name rather than date. Recurring charges will appear grouped together and are easy to spot.',
+        text: 'Tip: Sort your bank statement by merchant name rather than date. Recurring charges then sit together and are easy to spot.',
       },
       {
         type: 'h2',
-        text: 'Step 3: Check App Stores and PayPal',
+        text: 'Step 3: Check app stores and PayPal',
       },
       {
         type: 'p',
-        text: 'Many subscriptions are billed through the Apple App Store, Google Play, or PayPal rather than directly to your card. Check each platform separately:',
+        text: 'Many subscriptions are billed through the Apple App Store, Google Play, or PayPal instead of directly to your card. Check each platform separately:',
       },
       {
         type: 'table',
@@ -158,16 +158,16 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Step 4: Cancel What You No Longer Need',
+        text: 'Step 4: Cancel what you no longer need',
       },
       {
         type: 'p',
-        text: 'Once you have a full list, go service by service. Most subscriptions can be cancelled from the account settings of the respective service. If you struggle to find the cancellation page, search for "[service name] cancel subscription" - consumer protection rules in the EU require services to make cancellation as easy as signing up.',
+        text: 'Once you have a full list, go service by service. Most subscriptions can be cancelled from the account settings of the service itself. If you cannot find the cancellation page, search for "[service name] cancel subscription". Consumer protection rules in the EU require services to make cancellation as easy as signing up.',
       },
       {
         type: 'ul',
         items: [
-          'Cancel before the next billing date, not after - you typically will not get a refund for a charge that already happened',
+          'Cancel before the next billing date, because you typically will not get a refund for a charge that already happened',
           'Download any content you want to keep before cancelling',
           'Check for a pause option if you might want to come back',
           'Screenshot the cancellation confirmation in case of a dispute',
@@ -175,20 +175,20 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Step 5: Keep Track Going Forward',
+        text: 'Step 5: Keep track going forward',
       },
       {
         type: 'p',
-        text: 'Subscriptions accumulate slowly. The best way to stay in control is to keep a live list - every service, its cost, and its renewal date. Suprascribe provides a free dashboard for exactly this: add subscriptions manually or let the email scanner keep it updated automatically.',
+        text: 'Subscriptions pile up slowly. A live list of every service, its cost, and its renewal date keeps them in view. Suprascribe gives you a free dashboard for this: add subscriptions manually, or let the email scanner keep the list updated.',
       },
       {
         type: 'p',
-        text: 'Suprascribe keeps that list for you. Quick Unsubscribe then takes you straight to the cancel page for each service on it, so the hardest part of cancelling - finding the button - is already done.',
+        text: 'Suprascribe keeps that list for you. Quick Unsubscribe then takes you straight to the cancel page for each service on it, so you do not have to hunt for the button.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free to use for manual subscription management. No bank access required. The email auto-discovery that finds forgotten subscriptions is a one-time PRO upgrade.',
+        text: 'Suprascribe is free for manual subscription management and needs no bank access. The email auto-discovery that finds forgotten subscriptions is a one-time PRO upgrade.',
       },
     ],
   },
@@ -199,12 +199,12 @@ export const platformGuides: BlogPost[] = [
     title: 'How to Automatically Find All Your Subscriptions (2026)',
     metaTitle: 'How to Find All Your Subscriptions',
     description:
-      'How to automatically find all your subscriptions by scanning your inbox - plus the three manual methods, compared on time, coverage, and cost.',
+      'How to automatically find all your subscriptions by scanning your inbox, plus the three manual methods, compared on time, coverage, and cost.',
     publishedAt: '2026-04-28',
     updatedAt: '2026-09-02',
     readingTimeMin: 9,
     intro:
-      'The fastest way to find every subscription you are paying for is to let a scanner read the receipts already sitting in your inbox. Here is how automatic discovery works, and how it compares to doing it by hand. No bank connection is involved - every subscription you have ever started sent you a receipt, so the record you need is already in your email.',
+      'The fastest way to find every subscription you pay for is to let a scanner read the receipts already in your inbox. Every subscription you have started sent you a receipt, so the record you need is already there and no bank connection is involved. Here is how automatic discovery works and how it compares to doing it by hand.',
     faqQuestions: [
       'How does auto-discovery work? Does it read all my emails?',
       'Is my data safe and private?',
@@ -227,15 +227,15 @@ export const platformGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: To automatically find all your subscriptions, connect Gmail, Outlook, or iCloud to a subscription tracker that scans your inbox for billing emails - it takes a few minutes and needs no bank access. Every subscription you have ever started sent you a receipt, so your inbox is already a complete record; a scanner just reads it faster than you can. If you would rather not connect an inbox, the manual fallbacks are a keyword search of your email, a three-to-six-month bank statement review, and an audit of Apple Subscriptions, Google Play, and PayPal automatic payments.',
+        text: 'TL;DR: To automatically find all your subscriptions, connect Gmail, Outlook, or iCloud to a subscription tracker that scans your inbox for billing emails. It takes a few minutes and needs no bank access. Every subscription you have started sent you a receipt, so your inbox already holds the full record, and a scanner reads it faster than you can. If you would rather not connect an inbox, the manual fallbacks are a keyword search of your email, a three-to-six-month bank statement review, and an audit of Apple Subscriptions, Google Play, and PayPal automatic payments.',
       },
       {
         type: 'p',
-        text: 'Almost nobody can name every subscription they pay for. The ones you remember are the ones you use - the streaming service you opened last night, the music app on your phone. The ones that cost you money are the ones you do not: a trial that converted eleven months ago, an annual plan that renews on a date you have never once thought about, a storage upgrade billed under a company name you would not recognise on a statement.',
+        text: 'Almost nobody can name every subscription they pay for. You remember the ones you use, like the streaming service you opened last night or the music app on your phone. The ones you forget are where the money goes: a trial that converted eleven months ago, an annual plan that renews on a date you have never thought about, a storage upgrade billed under a company name you would not recognise on a statement.',
       },
       {
         type: 'p',
-        text: 'There are four ways to close that gap. One of them is automatic and takes minutes. The other three are manual and take between twenty minutes and a couple of hours, with different blind spots each. This guide covers all four, starting with the automatic one, and is honest about where each falls short.',
+        text: 'There are four ways to find them. One is automatic and takes minutes. The other three are manual, take between twenty minutes and a couple of hours, and each has its own blind spots. This guide covers all four, starting with the automatic one, including where each falls short.',
       },
       {
         type: 'h2',
@@ -263,7 +263,7 @@ export const platformGuides: BlogPost[] = [
             [
               'Bank statement review',
               '30-60 min',
-              'Charges hitting that one card - misses app-store and PayPal billing',
+              'Charges hitting that one card. Misses app-store and PayPal billing',
               'Free',
               'Yes',
             ],
@@ -279,7 +279,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The two email-based methods are the only ones that see everything, because email is the one channel every subscription uses regardless of how it bills you. The difference between them is purely how long you spend. Everything below explains the automatic route first, then the three manual ones as fallbacks or as a way to double-check.',
+        text: 'Only the two email-based methods see everything, because every subscription sends email no matter how it bills you. They differ only in how long you spend. The automatic route comes first below, then the three manual ones as fallbacks or as a double-check.',
       },
       {
         type: 'h2',
@@ -287,16 +287,16 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Automatic discovery means connecting your inbox to a tool that reads the billing emails for you and extracts the service name, amount, and renewal date into a list. Suprascribe does this for Gmail, Outlook, and iCloud, and for any other provider over IMAP. Here is the whole process:',
+        text: 'Automatic discovery means connecting your inbox to a tool that reads the billing emails for you and pulls the service name, amount, and renewal date into a list. Suprascribe does this for Gmail, Outlook, and iCloud, and for any other provider over IMAP. The whole process:',
         links: [{ text: 'Suprascribe does this for Gmail', href: '/gmail-subscription-tracker' }],
       },
       {
         type: 'ol',
         items: [
-          'Create a free account - no credit card, no bank details.',
+          'Create a free account. No credit card or bank details needed.',
           "Connect your inbox. Gmail and Outlook use OAuth, so you click through your provider's own consent screen and never hand over a password. iCloud and other providers use IMAP with an app-specific password you generate and can revoke.",
           'Start the scan. It runs against your billing and receipt history rather than your whole mailbox, and finishes in a few minutes.',
-          'Review the results. You get a list of detected services with amounts and billing cycles - confirm the ones that are right, delete anything misread, and add anything you know about that never sent an email.',
+          'Review the results. You get a list of detected services with amounts and billing cycles. Confirm the ones that are right, delete anything misread, and add anything you know about that never sent an email.',
           'Cancel what you do not want, and set renewal reminders on what you keep.',
         ],
       },
@@ -313,7 +313,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The part people find surprising is step 4. A scan typically surfaces two or three services the person had genuinely forgotten - not services they were unsure about, services they had no memory of at all. Those are the ones that have been quietly billing for the longest.',
+        text: 'Step 4 is where people usually get a surprise. A scan often turns up services the person had no memory of at all, and those are usually the ones that have been billing the longest.',
       },
       {
         type: 'image',
@@ -339,24 +339,24 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How automatic subscription discovery actually works',
+        text: 'How automatic subscription discovery works',
       },
       {
         type: 'p',
-        text: 'It is worth understanding the mechanism, because "connect your email" sounds more invasive than what actually happens. The scan runs in four stages:',
+        text: '"Connect your email" sounds more invasive than what happens. The scan runs in four stages:',
       },
       {
         type: 'ol',
         items: [
-          'Scoped access. OAuth grants read-only access to mail. No send permission, no access to contacts, calendar, or files, and you can revoke it from your Google or Microsoft account settings at any time without involving the tool.',
-          'Pattern matching. The scanner queries for messages that look like billing - senders like billing@ and noreply@, subjects containing receipt, invoice, renewal, payment confirmation, and your subscription. Messages that do not match are never opened.',
+          'Scoped access. OAuth grants read-only access to mail, with no permission to send and no access to contacts, calendar, or files. You can revoke it from your Google or Microsoft account settings at any time without involving the tool.',
+          'Pattern matching. The scanner looks for messages that look like billing: senders like billing@ and noreply@, and subjects containing receipt, invoice, renewal, payment confirmation, and your subscription. Messages that do not match are never opened.',
           'Extraction. For messages that do match, the subject, sender, and body are read once so the service name, amount, currency, and billing cycle can be pulled out.',
-          'Discard. The extracted fields are saved to your account. The email content itself is not stored - the scan is ephemeral, and once it finishes there is no copy of your mail anywhere.',
+          'Discard. The extracted fields are saved to your account. The email content itself is not stored, so once the scan finishes there is no copy of your mail anywhere.',
         ],
       },
       {
         type: 'p',
-        text: 'That last point is the one to check before you trust any tool with an inbox. "We scan your email" and "we store your email" are very different products. Suprascribe is open source, so the scanning code is public and you can read exactly what it does rather than taking a privacy policy at its word.',
+        text: 'Check that last point before you trust any tool with an inbox, because a tool that scans your email and one that stores it are very different. Suprascribe is open source, so the scanning code is public and you can read what it does instead of relying on a privacy policy.',
         links: [{ text: 'open source', href: '/open-source-subscription-tracker' }],
       },
       {
@@ -365,22 +365,22 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Bank statements feel like the authoritative source, but they have a structural blind spot: a large share of consumer subscriptions are billed by an intermediary, so the line item on your statement says "APPLE.COM/BILL" or "PAYPAL" and tells you nothing about which service it was. Email has no such problem, because the service itself sends the receipt. Specifically, scanning finds:',
+        text: 'Bank statements feel like the authoritative source, but they have a blind spot. Many consumer subscriptions are billed by an intermediary, so the line on your statement says "APPLE.COM/BILL" or "PAYPAL" and does not tell you which service it was. Email does not have this problem, because the service itself sends the receipt. Scanning finds:',
       },
       {
         type: 'ul',
         items: [
-          'Free trials that converted to paid - the conversion notice is an email, and often the only warning you ever got',
-          'Annual plans, which appear on a statement once every twelve months and are trivially missed in a three-month review',
+          'Free trials that converted to paid. The conversion notice is an email, and often the only warning you got',
+          'Annual plans, which appear on a statement once every twelve months and are easy to miss in a three-month review',
           'App Store and Google Play billing, where the merchant name is Apple or Google rather than the actual service',
           'Anything charged to a card you no longer check, or to a second account',
           'Services billed under an unfamiliar parent-company or payment-processor name',
-          'Subscriptions that changed price - the increase notice is in your inbox even if the old amount is what you remember',
+          'Subscriptions that changed price, because the increase notice is in your inbox even if you remember the old amount',
         ],
       },
       {
         type: 'p',
-        text: 'The reverse blind spot exists too, and it is worth being straight about: a subscription that has never emailed you - a legacy plan, or something set up as a direct debit years ago - will not show up in an email scan. That is what the statement review below is for.',
+        text: 'Email scanning has its own blind spot: a subscription that has never emailed you, such as a legacy plan or a direct debit set up years ago, will not show up. That is what the statement review below is for.',
         links: [
           {
             text: 'statement review below',
@@ -394,11 +394,11 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Most automatic subscription finders - Rocket Money, PocketGuard, and similar - work by connecting your bank account through Plaid. To find a €9.99 charge, they take a copy of your entire transaction history: your salary, your rent, your medical payments, every purchase you have made.',
+        text: 'Most automatic subscription finders, including Rocket Money and PocketGuard, connect to your bank account through Plaid. To find a €9.99 charge, they take a copy of your entire transaction history: your salary, your rent, your medical payments, every purchase you have made.',
       },
       {
         type: 'p',
-        text: 'Scanning receipts reaches the same answer from a much narrower slice of data. The scanner sees billing emails and nothing else, and the sensitive material - your actual financial accounts - is never touched. If a tool that scans email is breached, the exposure is a list of service names and prices. If a tool holding a Plaid connection is breached, the exposure is your complete financial life.',
+        text: 'Scanning receipts gets the same answer from far less data. The scanner sees billing emails and nothing else, and never touches your financial accounts. If a tool that scans email is breached, the exposure is a list of service names and prices. If a tool holding a Plaid connection is breached, the exposure is your complete financial history.',
       },
       {
         type: 'diagram',
@@ -429,7 +429,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: "There is a practical benefit as well as a privacy one. Bank linking only sees the accounts you connect, so subscriptions on a partner's card, a work card, or an old account are invisible. An inbox tends to collect receipts across all of them.",
+        text: "Email also covers more accounts. Bank linking only sees the accounts you connect, so subscriptions on a partner's card, a work card, or an old account are invisible. An inbox tends to collect receipts from all of them.",
         links: [
           {
             text: 'Bank linking only sees the accounts you connect',
@@ -443,21 +443,21 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'This is the same data source as automatic scanning, worked by hand. It costs nothing and works with any provider, and it is the right choice if you would prefer not to connect an inbox to anything.',
+        text: 'This uses the same source as automatic scanning, worked by hand. It costs nothing, works with any provider, and suits you if you would prefer not to connect an inbox to anything.',
       },
       {
         type: 'ol',
         items: [
           'Search your mail for each of these separately: "receipt", "invoice", "your subscription", "renewal", "billing", "payment confirmation", "thank you for subscribing", and "your trial ends".',
-          'Repeat each search in Spam and Promotions. Gmail in particular files a lot of billing mail under Promotions, and it is the folder people never look in.',
-          'Search for "subscription" restricted to senders containing "noreply" and "billing" - this catches receipts whose wording you did not guess.',
+          'Repeat each search in Spam and Promotions. Gmail files a lot of billing mail under Promotions, and people rarely look in that folder.',
+          'Search for "subscription" restricted to senders containing "noreply" and "billing". This catches receipts whose wording you did not guess.',
           'Widen the date range to at least eighteen months so annual renewals fall inside it.',
           'Write each service into a list as you find it, with the amount and the billing date. Do not trust yourself to remember one you saw two searches ago.',
         ],
       },
       {
         type: 'p',
-        text: 'Budget thirty to ninety minutes depending on how old the mailbox is. The weakness is coverage rather than effort: you find the receipts whose phrasing you thought to search for, and a service that words its emails unusually stays hidden no matter how long you spend.',
+        text: 'Budget thirty to ninety minutes depending on how old the mailbox is. Effort is not the limit here. You only find the receipts whose wording you thought to search for, and a service that phrases its emails unusually stays hidden however long you spend.',
       },
       {
         type: 'h2',
@@ -465,21 +465,21 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Use this to catch anything that does not email you, and to confirm that what you found is actually still being charged.',
+        text: 'Use this to catch anything that does not email you, and to confirm that what you found is still being charged.',
       },
       {
         type: 'ol',
         items: [
-          'Download six to twelve months of statements for every card and account, not three - a three-month window cannot see an annual renewal.',
-          'Sort by merchant name rather than date. Recurring charges group together and become obvious; sorted by date they are scattered among ordinary spending.',
-          'Look for amounts that repeat exactly, month after month. Subscription pricing clusters at round numbers - 4.99, 9.99, 14.99, 19.99.',
-          'Search any merchant name you do not recognise. Billing entities frequently differ from the brand name you signed up with.',
+          'Download six to twelve months of statements for every card and account. A three-month window cannot see an annual renewal.',
+          'Sort by merchant name rather than date. Recurring charges then group together; sorted by date they are scattered among ordinary spending.',
+          'Look for amounts that repeat exactly, month after month. Subscription prices cluster at round numbers: 4.99, 9.99, 14.99, 19.99.',
+          'Search any merchant name you do not recognise. The billing name is often different from the brand you signed up with.',
           'Check your PayPal and any stored-card accounts separately, since those charges appear on your statement as a single opaque merchant.',
         ],
       },
       {
         type: 'callout',
-        text: 'Watch for charges that changed amount. A price increase makes the same subscription look like two different ones when you scan a statement quickly, and makes it easy to conclude you already accounted for it.',
+        text: 'Watch for charges that changed amount. After a price increase the same subscription can look like two different ones when you scan a statement quickly, and you may think you already counted it.',
       },
       {
         type: 'h2',
@@ -487,7 +487,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'A meaningful share of subscriptions never appear under their own name anywhere except inside the platform that bills them. These take ten minutes total and are worth doing even if you used one of the methods above:',
+        text: 'Many subscriptions never appear under their own name anywhere except inside the platform that bills them. Checking these takes ten minutes in total and is worth doing even if you used one of the methods above:',
       },
       {
         type: 'ul',
@@ -505,7 +505,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Note that these screens only show subscriptions still active on that account. Something you were billed for last month and that has since lapsed will not appear, which is why they complement rather than replace an email or statement review.',
+        text: 'These screens only show subscriptions still active on that account. Something you were billed for last month that has since lapsed will not appear, so use them alongside an email or statement review.',
       },
       {
         type: 'h2',
@@ -513,16 +513,16 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Finding your subscriptions once solves this month. It does not solve next year, because the list grows again the moment you start a trial and forget it - which is exactly how the current list got built. Whatever method you used, the output needs to live somewhere that stays up to date rather than in a note you never open.',
+        text: 'Finding your subscriptions once covers this month. The list starts growing again the next time you start a trial and forget it, which is how the current list got built. Whatever method you used, keep the result somewhere that stays up to date, not in a note you never open.',
       },
       {
         type: 'p',
-        text: 'A tracker handles this in two ways: it holds the list with costs, billing cycles, and renewal dates so you can see the monthly total at a glance, and it re-scans your inbox periodically so anything new gets added without you doing another audit. Renewal reminders then arrive before a charge rather than after it, which is the difference between deciding to keep a subscription and simply being billed for one.',
+        text: 'A tracker holds the list with costs, billing cycles, and renewal dates so you can see the monthly total at a glance, and it re-scans your inbox periodically so new subscriptions get added without another audit. Renewal reminders arrive before a charge, so you decide whether to keep a subscription before you pay for it again.',
         links: [{ text: 'A tracker', href: '/free-subscription-tracker' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking, with no bank access at any tier. Automatic email discovery - the part that finds the subscriptions you have forgotten - is a one-time PRO purchase rather than another monthly subscription.',
+        text: 'Suprascribe is free for manual subscription tracking, with no bank access at any tier. Automatic email discovery, which finds the subscriptions you have forgotten, is a one-time PRO purchase.',
       },
     ],
   },
@@ -532,14 +532,14 @@ export const platformGuides: BlogPost[] = [
     title: 'Cancel Subscriptions on iPhone: Find Every One in Settings',
     metaTitle: 'How to Cancel Subscriptions on iPhone',
     description:
-      'How to cancel subscriptions on iPhone - every App Store subscription in Settings, plus the ones Apple never shows you because they are billed outside the App Store entirely.',
+      'How to cancel subscriptions on iPhone: every App Store subscription in Settings, plus the ones Apple never shows you because they are billed outside the App Store.',
     metaDescription:
-      'Cancel every App Store subscription from iPhone Settings - plus the recurring charges Apple never shows you because they are billed outside the App Store.',
+      'Cancel every App Store subscription from iPhone Settings, and find the recurring charges Apple never shows because they are billed outside the App Store.',
     publishedAt: '2026-07-29',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'Your iPhone has a single screen listing every subscription Apple bills you for. It is genuinely good - and it is also only half the picture, because anything charged directly to your card never appears there at all.',
+      'Your iPhone has a single screen listing every subscription Apple bills you for. It works well, but it only covers half the picture, because anything charged directly to your card never appears there.',
     faqQuestions: [
       'How do I cancel a subscription on my iPhone?',
       'How do I find all my subscriptions?',
@@ -570,11 +570,11 @@ export const platformGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Settings → [your name] → Subscriptions → tap the subscription → "Cancel Subscription". If there is no Cancel button, it is already cancelled. Cancel free trials at least 24 hours before they end. And remember: this screen only shows subscriptions billed through Apple - anything charged straight to your card is invisible here.',
+        text: 'TL;DR: Settings → [your name] → Subscriptions → tap the subscription → "Cancel Subscription". If there is no Cancel button, it is already cancelled. Cancel free trials at least 24 hours before they end. This screen only shows subscriptions billed through Apple, so anything charged straight to your card is invisible here.',
       },
       {
         type: 'h2',
-        text: 'How to Cancel a Subscription on iPhone',
+        text: 'How to cancel a subscription on iPhone',
       },
       {
         type: 'ol',
@@ -583,17 +583,17 @@ export const platformGuides: BlogPost[] = [
           'Tap your name at the top of the screen',
           'Tap "Subscriptions"',
           'Tap the subscription you want to end',
-          'Tap "Cancel Subscription" - you may need to scroll down to reach it',
+          'Tap "Cancel Subscription" (you may need to scroll down to reach it)',
           'Confirm. Some bundles show "Cancel All Services" instead',
         ],
       },
       {
         type: 'p',
-        text: 'One naming note that trips people up on older guides: from iOS 18 Apple renamed "Apple ID" to "Apple Account" throughout Settings. The path itself did not change - it is still your name at the top of Settings, then Subscriptions - but the label you are looking for may not match what an older article describes.',
+        text: 'A naming note, because it trips people up on older guides: from iOS 18 Apple renamed "Apple ID" to "Apple Account" throughout Settings. The path is the same (your name at the top of Settings, then Subscriptions), but the label may not match what an older article describes.',
       },
       {
         type: 'h2',
-        text: 'When There Is No Cancel Button',
+        text: 'When there is no Cancel button',
       },
       {
         type: 'p',
@@ -601,7 +601,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'When the Subscription Is Not in the List at All',
+        text: 'When the subscription is not in the list at all',
       },
       {
         type: 'p',
@@ -609,27 +609,27 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The first is that it is on a different Apple Account. Plenty of people have an old personal account and a newer one, or share a device history with a family member. Search your email for the words "receipt from Apple" or "invoice from Apple" - the receipt shows which Apple Account was charged. Sign in with that one to cancel. If you need the subscription moved to a different Apple Account, only Apple Support can do it.',
+        text: 'The first is that it is on a different Apple Account. Plenty of people have an old personal account and a newer one, or share a device history with a family member. Search your email for "receipt from Apple" or "invoice from Apple". The receipt shows which Apple Account was charged, so sign in with that one to cancel. If you need the subscription moved to a different Apple Account, only Apple Support can do it.',
       },
       {
         type: 'p',
-        text: 'The second is that Apple was never the merchant. That is the bigger problem, and it is the subject of the rest of this guide.',
+        text: 'The second is that Apple was never the merchant. That case is more common, and the rest of this guide covers it.',
       },
       {
         type: 'h2',
-        text: 'Free Trials: The 24-Hour Rule',
+        text: 'Free trials: the 24-hour rule',
       },
       {
         type: 'p',
-        text: 'If you started a free or discounted trial and do not want it to convert, cancel at least 24 hours before the trial ends. Cancelling inside that final day is unreliable - the renewal may already be in flight. You keep access for the rest of the trial period either way, so there is no benefit to waiting.',
+        text: 'If you started a free or discounted trial and do not want it to convert, cancel at least 24 hours before the trial ends. Cancelling inside that final day is unreliable because the renewal may already be in flight. You keep access for the rest of the trial period either way, so there is no benefit to waiting.',
       },
       {
         type: 'h2',
-        text: 'What the Subscriptions Screen Does Not Show You',
+        text: 'What the Subscriptions screen does not show you',
       },
       {
         type: 'p',
-        text: 'Settings → Subscriptions lists only what is billed through Apple - purchases made inside an app on your device. It is a complete list of a subset. Everything below is billed directly by the company and will never appear on that screen:',
+        text: 'Settings → Subscriptions lists only what is billed through Apple, meaning purchases made inside an app on your device. Everything below is billed directly by the company and will never appear on that screen:',
       },
       {
         type: 'table',
@@ -648,11 +648,11 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'For most people this second category is larger than the App Store one, and it is where the genuinely forgotten charges live - precisely because there is no equivalent screen to scroll through. Apple gives you a tidy list of the subscriptions you were always going to remember.',
+        text: 'For most people this second group is larger than the App Store one, and it is where the forgotten charges are, because there is no equivalent screen to scroll through. The subscriptions Apple lists are mostly ones you would have remembered anyway.',
       },
       {
         type: 'h2',
-        text: 'How to Find the Rest',
+        text: 'How to find the rest',
       },
       {
         type: 'ol',
@@ -671,20 +671,20 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'A Universal List Instead of Four Partial Ones',
+        text: 'One list instead of four partial ones',
       },
       {
         type: 'p',
-        text: 'Suprascribe works from your inbox rather than an app store, which is the one place every subscription leaves a trace - App Store receipts, Google Play receipts, Stripe invoices, and direct company billing all arrive as email. That gives you a single list across all of them instead of four partial ones you have to remember to check.',
+        text: 'Suprascribe works from your inbox instead of an app store. App Store receipts, Google Play receipts, Stripe invoices, and direct company billing all arrive as email, so you get a single list across all of them instead of four partial ones you have to remember to check.',
       },
       {
         type: 'p',
-        text: 'Quick Unsubscribe then takes you straight to each service’s own cancel page. That matters most for the non-App-Store half, where there is no central screen to work from and finding the cancel button is the actual obstacle.',
+        text: 'Quick Unsubscribe then takes you straight to each service’s own cancel page. That helps most with subscriptions billed outside the App Store, where there is no central screen and finding the cancel button is the hard bit.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual tracking on iPhone and everywhere else - no bank access required, and it installs as an app straight from the browser. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment, not another monthly charge.',
+        text: 'Suprascribe is free for manual tracking on iPhone and everywhere else, with no bank access required, and it installs as an app straight from the browser. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment.',
       },
     ],
   },
@@ -694,14 +694,14 @@ export const platformGuides: BlogPost[] = [
     title: 'Cancel Subscriptions on Android: Google Play and Everything It Misses',
     metaTitle: 'How to Cancel Subscriptions on Android',
     description:
-      'How to cancel subscriptions on Android - cancel, pause, or restore any Google Play subscription from the app or the web, and find the recurring charges Google Play never lists.',
+      'How to cancel subscriptions on Android: cancel, pause, or restore any Google Play subscription from the app or the web, and find the recurring charges Google Play never lists.',
     metaDescription:
-      'Cancel, pause, or restore any Google Play subscription from the app or the web - and find the recurring Android charges Google Play never lists for you.',
+      'Cancel, pause, or restore any Google Play subscription from the app or the web, and find the recurring Android charges Google Play never lists for you.',
     publishedAt: '2026-07-29',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'Google Play gives Android users something iPhone does not: the option to pause a subscription instead of killing it. It also shares the same blind spot - it only knows about the subscriptions Google itself bills.',
+      'Google Play lets Android users pause a subscription instead of cancelling it, which iPhone does not. It has the same blind spot as Apple, though: it only knows about the subscriptions Google itself bills.',
     faqQuestions: [
       'How do I cancel a subscription on Android?',
       'How do I find all my subscriptions?',
@@ -715,7 +715,7 @@ export const platformGuides: BlogPost[] = [
       {
         question: 'Can I pause a Google Play subscription instead of cancelling it?',
         answer:
-          'Yes, and it is a genuine Android advantage over iPhone. In Google Play, open the subscription, tap Manage, then Pause payments, and set a period from one week to three months depending on the app. Your account, history and settings stay intact, and you can tap Resume to come back early.',
+          'Yes, and iPhone has no equivalent. In Google Play, open the subscription, tap Manage, then Pause payments, and set a period from one week to three months depending on the app. Your account, history and settings stay intact, and you can tap Resume to come back early.',
       },
       {
         question: 'What happens to my access after I cancel on Google Play?',
@@ -732,11 +732,11 @@ export const platformGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Play Store → Subscriptions → select the subscription → "Cancel subscription". On a computer, go to subscriptions on play.google.com → "Manage" → "Cancel subscription" → pick a reason → "Continue". Uninstalling the app does not cancel anything. And Play only lists Play-billed subscriptions - direct card charges never show up there.',
+        text: 'TL;DR: Play Store → Subscriptions → select the subscription → "Cancel subscription". On a computer, go to subscriptions on play.google.com → "Manage" → "Cancel subscription" → pick a reason → "Continue". Uninstalling the app does not cancel anything. Play only lists Play-billed subscriptions, so direct card charges never show up there.',
       },
       {
         type: 'h2',
-        text: 'How to Cancel a Subscription on Android',
+        text: 'How to cancel a subscription on Android',
       },
       {
         type: 'ol',
@@ -750,7 +750,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How to Cancel from a Computer',
+        text: 'How to cancel from a computer',
       },
       {
         type: 'ol',
@@ -764,23 +764,23 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Google states it directly: "When you uninstall the app, your subscription won’t cancel." Deleting an app removes it from your phone and nothing else. This is the single most common reason people keep getting charged for something they thought they had dealt with.',
+        text: 'Google states it directly: "When you uninstall the app, your subscription won’t cancel." Deleting an app removes it from your phone and nothing else, and it is the most common reason people keep getting charged for something they thought they had dealt with.',
       },
       {
         type: 'h2',
-        text: 'What Happens After You Cancel on Android',
+        text: 'What happens after you cancel on Android',
       },
       {
         type: 'p',
-        text: 'You keep access for the time you have already paid for. Google’s own example: buy a one-year subscription on 1 January for $10 and cancel on 1 July, and you keep access until 31 December, with no charge the following January. There is no advantage to delaying the cancellation until the end of the term - cancel as soon as you have decided, and use what is left.',
+        text: 'You keep access for the time you have already paid for. Google’s own example: buy a one-year subscription on 1 January for $10 and cancel on 1 July, and you keep access until 31 December, with no charge the following January. Delaying the cancellation gains you nothing, so cancel as soon as you have decided and use what is left.',
       },
       {
         type: 'h2',
-        text: 'Pause Instead of Cancel',
+        text: 'Pause instead of cancel',
       },
       {
         type: 'p',
-        text: 'This is a genuine Android advantage over iPhone, and it is under-used. If you want a break from a service rather than a permanent exit, you can pause payments and keep your account, history, and settings intact:',
+        text: 'iPhone has no equivalent of this, and few Android users know about it. If you want a break from a service without leaving for good, you can pause payments and keep your account, history, and settings intact:',
       },
       {
         type: 'ol',
@@ -788,7 +788,7 @@ export const platformGuides: BlogPost[] = [
           'Go to subscriptions in Google Play',
           'Select the subscription you want to pause',
           'Tap "Manage", then "Pause payments"',
-          'Set how long to pause - anywhere from one week to three months, depending on the app',
+          'Set how long to pause, from one week to three months depending on the app',
           'Tap "Confirm"',
         ],
       },
@@ -798,11 +798,11 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'When You Cannot Find the Subscription',
+        text: 'When you cannot find the subscription',
       },
       {
         type: 'p',
-        text: 'If a subscription is missing from the list, the usual cause is that it belongs to a different Google Account - sign in with the account that actually holds it and check again. The other cause is that Google never billed it in the first place, which is covered below.',
+        text: 'If a subscription is missing from the list, it usually belongs to a different Google Account. Sign in with the account that holds it and check again. Otherwise Google never billed it, which is covered below.',
       },
       {
         type: 'h2',
@@ -810,11 +810,11 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Past subscription periods generally cannot be refunded, though Google’s refund policies carve out exceptions. An unused prepaid plan is the clearest case where a refund may be available. As with everything else here, this applies only to purchases Google processed - a subscription billed directly by the company is that company’s refund policy, not Google’s.',
+        text: 'Past subscription periods generally cannot be refunded, though Google’s refund policies allow exceptions. An unused prepaid plan is the clearest case where a refund may be available. This applies only to purchases Google processed. A subscription billed directly by the company falls under that company’s refund policy.',
       },
       {
         type: 'h2',
-        text: 'What Google Play Does Not Show You',
+        text: 'What Google Play does not show you',
       },
       {
         type: 'p',
@@ -837,24 +837,24 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'This is the same structural gap Apple has. Between them, the two stores can show you two partial lists and no combined view - and the charges that get forgotten are almost always the ones outside both.',
+        text: 'Apple has the same gap. The two stores give you two partial lists and no combined view, and the charges people forget are almost always the ones outside both.',
       },
       {
         type: 'h2',
-        text: 'A Universal List Instead of Two Partial Ones',
+        text: 'One list instead of two partial ones',
       },
       {
         type: 'p',
-        text: 'Suprascribe works from your inbox rather than an app store, so Google Play receipts, App Store receipts, Stripe invoices, and direct company billing all land in the same list. It also means the same list works if you switch phones or use both platforms, because it was never tied to a store account in the first place.',
+        text: 'Suprascribe works from your inbox instead of an app store, so Google Play receipts, App Store receipts, Stripe invoices, and direct company billing all land in the same list. The list also survives a switch of phone, or using both platforms, because it was never tied to a store account.',
       },
       {
         type: 'p',
-        text: 'Quick Unsubscribe then takes you straight to each service’s own cancel page - which matters most for the merchant-billed charges, where there is no Play Store screen to fall back on.',
+        text: 'Quick Unsubscribe then takes you straight to each service’s own cancel page. That helps most with merchant-billed charges, where there is no Play Store screen to fall back on.',
         links: [{ text: 'Quick Unsubscribe', href: '/free-subscription-manager' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual tracking with no bank access required, and installs as an app on Android straight from the browser. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment - not another subscription to manage alongside the rest.',
+        text: 'Suprascribe is free for manual tracking with no bank access required, and installs as an app on Android straight from the browser. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment.',
       },
     ],
   },
@@ -864,12 +864,12 @@ export const platformGuides: BlogPost[] = [
     title: 'How to Track Subscriptions on iPhone and Android in 2026',
     metaTitle: 'Track Subscriptions on iPhone & Android',
     description:
-      'Track subscriptions on your phone without app store limits or bank linking - the best cross-platform tools and built-in options for iPhone and Android.',
+      'Track subscriptions on your phone without app store limits or bank linking: the best cross-platform tools and built-in options for iPhone and Android.',
     publishedAt: '2026-08-18',
     updatedAt: '2026-09-02',
     readingTimeMin: 7,
     intro:
-      'Your phone already has a subscription list buried in Settings or the Play Store, but it only shows a fraction of what you pay for. Here is how to track every subscription on iPhone and Android, not just the ones Apple or Google bill.',
+      'Your phone already has a subscription list in Settings or the Play Store, but it only shows a fraction of what you pay for. Here is how to track every subscription on iPhone and Android, including the ones Apple and Google do not bill.',
     faqQuestions: [
       'How do I cancel a subscription on my iPhone?',
       'How do I cancel a subscription on Android?',
@@ -879,12 +879,12 @@ export const platformGuides: BlogPost[] = [
       {
         question: "Why don't my phone's subscription settings show everything I pay for?",
         answer:
-          'Because each store only lists what it bills. Settings on iPhone shows App Store purchases; Play Store shows Google Play purchases. Browser signups, Stripe and Paddle checkouts, streaming billed straight to your card, PayPal automatic payments and direct debits appear in neither - and for most people that second group is the larger one.',
+          'Because each store only lists what it bills. Settings on iPhone shows App Store purchases; Play Store shows Google Play purchases. Browser signups, Stripe and Paddle checkouts, streaming billed straight to your card, PayPal automatic payments and direct debits appear in neither, and for most people that second group is the larger one.',
       },
       {
         question: 'Can I track subscriptions on my phone without installing an app?',
         answer:
-          'Yes. A web-based tracker installs as a PWA straight from the browser - on iPhone tap Share then Add to Home Screen, on Android use the Chrome install prompt. It gets an app icon and its own window, updates automatically, and is not tied to a store account, so the same list works if you switch between iPhone and Android.',
+          'Yes. A web-based tracker installs as a PWA straight from the browser: on iPhone tap Share then Add to Home Screen, on Android use the Chrome install prompt. It gets an app icon and its own window, updates automatically, and is not tied to a store account, so the same list works if you switch between iPhone and Android.',
       },
     ],
     relatedSlugs: [
@@ -903,15 +903,15 @@ export const platformGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: iPhone users can check Settings → [your name] → Subscriptions. Android users can check Play Store → Profile → Payments & subscriptions → Subscriptions. Both lists are incomplete - they only show App Store or Google Play billing. To track everything, including direct merchant charges and PayPal, use a cross-platform tracker like Suprascribe that scans your inbox.',
+        text: 'TL;DR: iPhone users can check Settings → [your name] → Subscriptions. Android users can check Play Store → Profile → Payments & subscriptions → Subscriptions. Both lists are incomplete because they only show App Store or Google Play billing. To track everything, including direct merchant charges and PayPal, use a cross-platform tracker like Suprascribe that scans your inbox.',
       },
       {
         type: 'p',
-        text: 'Tracking subscriptions on a phone should be easy. The platforms make it half-easy: they give you a clean list of the subscriptions they bill themselves, and they hide everything else. If you want a complete picture, you need to look beyond the built-in screens.',
+        text: 'Both phone platforms give you a clean list of the subscriptions they bill themselves and show nothing else. For a complete picture you have to look beyond the built-in screens.',
       },
       {
         type: 'h2',
-        text: 'What Your Phone Already Shows You',
+        text: 'What your phone already shows you',
       },
       {
         type: 'h3',
@@ -919,7 +919,7 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'On iPhone, open Settings, tap your name at the top, then tap Subscriptions. This lists every subscription billed through your Apple Account. You can cancel, change plans, or see renewal dates here. It is the best place to start - but it only covers App Store purchases.',
+        text: 'On iPhone, open Settings, tap your name at the top, then tap Subscriptions. This lists every subscription billed through your Apple Account, and you can cancel, change plans, or see renewal dates from here. Start here, but remember it only covers App Store purchases.',
       },
       {
         type: 'h3',
@@ -931,11 +931,11 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'Deleting an app does not cancel its subscription. This is the most common and expensive misconception on both platforms. The subscription lives in your Apple or Google account, not on your phone.',
+        text: 'Deleting an app does not cancel its subscription, on either platform. Plenty of people assume it does and keep paying. The subscription lives in your Apple or Google account, not on your phone.',
       },
       {
         type: 'h2',
-        text: 'What Your Phone Hides',
+        text: 'What your phone hides',
       },
       {
         type: 'p',
@@ -958,15 +958,15 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'That is why a phone-only audit usually misses the subscriptions that cost the most - the ones you signed up for and forgot.',
+        text: 'So a phone-only audit usually misses the subscriptions that cost the most: the ones you signed up for and forgot.',
       },
       {
         type: 'h2',
-        text: 'The Best Cross-Platform Trackers',
+        text: 'The best cross-platform trackers',
       },
       {
         type: 'p',
-        text: 'If you use both iPhone and Android, or you want one list that works everywhere, a web-based tracker is the better choice. The best options for phone users are:',
+        text: 'If you use both iPhone and Android, or want one list that works everywhere, use a web-based tracker. The main options for phone users:',
       },
       {
         type: 'ul',
@@ -979,49 +979,49 @@ export const platformGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Suprascribe is the only one that gives you automatic discovery on both platforms without asking for your bank login. It installs from the browser like a native app and works whether your next phone is an iPhone or Android.',
+        text: 'Of these, Suprascribe is the only one with automatic discovery on both platforms that does not ask for your bank login. It installs from the browser like a native app and works whether your next phone is an iPhone or Android.',
         links: [{ text: 'Suprascribe', href: '/free-subscription-tracker' }],
       },
       {
         type: 'h2',
-        text: 'How to Set Up a Universal Tracker',
+        text: 'How to set up a universal tracker',
       },
       {
         type: 'ol',
         items: [
           'Open the tracker in your phone browser',
-          'Add it to your home screen - on iPhone, tap Share then Add to Home Screen; on Android, use the install prompt in Chrome',
+          'Add it to your home screen. On iPhone, tap Share then Add to Home Screen; on Android, use the install prompt in Chrome',
           'Connect the email account where your receipts arrive, or add subscriptions manually',
           'Review the list, set renewal reminders, and cancel anything unused',
         ],
       },
       {
         type: 'p',
-        text: 'Once installed as a PWA, the tracker opens in its own window with an app icon and updates automatically. You get the convenience of an app without the store restrictions or commission fees.',
+        text: 'Once installed as a PWA, the tracker opens in its own window with an app icon and updates automatically. It behaves like an app without store restrictions or commission fees.',
       },
       {
         type: 'h2',
-        text: 'Why Web-Based Beats Store-Locked',
+        text: 'Why web-based beats store-locked',
       },
       {
         type: 'p',
-        text: 'A tracker tied to the App Store or Google Play only knows what that store knows. A web-based tracker works from your inbox, which is the one place every subscription leaves a trace regardless of platform. It also moves with you when you switch phones.',
+        text: 'A tracker tied to the App Store or Google Play only knows what that store knows. A web-based tracker works from your inbox, where every subscription leaves a trace regardless of platform, and it moves with you when you switch phones.',
       },
       {
         type: 'p',
-        text: 'Store-locked apps also tend to push subscriptions through the store, which adds a commission that gets passed on to you. Staying web-first is part of why Suprascribe can keep PRO as a one-time payment instead of a recurring subscription.',
+        text: 'Store-locked apps also tend to bill through the store, which adds a commission that gets passed on to you. Staying web-first is part of why Suprascribe can keep PRO as a one-time payment.',
       },
       {
         type: 'h2',
-        text: 'Keep the Phone Lists as a Backup',
+        text: 'Keep the phone lists as a backup',
       },
       {
         type: 'p',
-        text: 'The built-in iPhone and Android subscription screens are still useful. Check them quarterly, especially after a free trial. But treat them as one source among several, not the full picture. Pair them with a universal tracker and an occasional bank-statement scan and you will catch almost everything.',
+        text: 'The built-in iPhone and Android subscription screens are still useful. Check them quarterly, especially after a free trial, as one source among several. Pair them with a universal tracker and an occasional bank-statement scan and you will catch almost everything.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe works on iPhone, Android, and desktop from the same account. The free tier is unlimited for manual tracking, and PRO scans your inbox to find forgotten subscriptions as a one-time payment - no monthly fee, no bank access.',
+        text: 'Suprascribe works on iPhone, Android, and desktop from the same account. The free tier is unlimited for manual tracking, and PRO scans your inbox to find forgotten subscriptions for a one-time payment, with no monthly fee and no bank access.',
         links: [{ text: 'free tier', href: '/login?tab=signup' }],
       },
     ],
