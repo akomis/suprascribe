@@ -7,6 +7,11 @@ import { DayButton, DayPicker, getDefaultClassNames } from 'react-day-picker'
 import { cn } from '@/lib/utils'
 import { Button, buttonVariants } from '@/components/ui/button'
 
+// With a year dropdown and no explicit bound, react-day-picker ends navigation at
+// Dec 31 of the current year - which blocks multi-year plans and renewals that land
+// next year. Give callers a generous forward window unless they set their own.
+const DEFAULT_YEARS_AHEAD = 20
+
 function Calendar({
   className,
   classNames,
@@ -15,14 +20,24 @@ function Calendar({
   buttonVariant = 'ghost',
   formatters,
   components,
+  endMonth,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>['variant']
 }) {
   const defaultClassNames = getDefaultClassNames()
+  const resolvedEndMonth = React.useMemo(
+    () =>
+      endMonth ??
+      (props.toYear || props.toMonth
+        ? undefined
+        : new Date(new Date().getFullYear() + DEFAULT_YEARS_AHEAD, 11, 1)),
+    [endMonth, props.toYear, props.toMonth],
+  )
 
   return (
     <DayPicker
+      endMonth={resolvedEndMonth}
       showOutsideDays={showOutsideDays}
       className={cn(
         'bg-background group/calendar p-2 md:p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent',

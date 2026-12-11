@@ -14,7 +14,7 @@ import { ShinyText } from '@/components/landing/ShinyText'
 import { UpgradeButton } from '@/components/UpgradeButton'
 import { FeatureDefinition } from '@/lib/config/features'
 import { formatDiscountLabel, getDiscountStatus, type DiscountStatus } from '@/lib/config/discount'
-import { getProDiscountPercent, type PriceByCurrency } from '@/lib/config/pricing'
+import { type PriceByCurrency } from '@/lib/config/pricing'
 import { usePricingCurrency } from '@/lib/hooks/usePricingCurrency'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
@@ -95,7 +95,7 @@ export function TierCard({
 
   const fullCents = priceCents[currency]
   const discountActive = Boolean(status?.active && discountPriceCents)
-  const discountLabel = status ? formatDiscountLabel(status, getProDiscountPercent(currency)) : null
+  const discountLabel = status ? formatDiscountLabel(status) : null
   const displayPrice = format(discountActive ? discountPriceCents![currency] : fullCents)
   const struckPrice = discountActive ? format(fullCents) : null
 

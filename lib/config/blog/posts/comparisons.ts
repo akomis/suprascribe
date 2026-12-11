@@ -6,12 +6,12 @@ export const comparisonGuides: BlogPost[] = [
     topics: ['tools', 'money'],
     title: 'The best free subscription manager in 2026',
     description:
-      'What the best free subscription manager in 2026 looks like - and why the strongest options do not require a bank connection or a recurring fee.',
+      'What the best free subscription manager in 2026 looks like, and why the strongest options need no bank connection and no recurring fee.',
     publishedAt: '2026-05-01',
     updatedAt: '2026-09-02',
     readingTimeMin: 7,
     intro:
-      'Not all free subscription managers are equal. Some cap features, some require bank access, some charge a monthly fee to manage your monthly fees. Here is how to pick the right one.',
+      'Free subscription managers differ a lot. Some cap features, some require bank access, and some charge a monthly fee to manage your monthly fees. Here is how to pick one.',
     faqQuestions: [
       'What is the best free app to track subscriptions?',
       'Is Suprascribe really free?',
@@ -21,12 +21,12 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'What are the limits on most "free" subscription managers?',
         answer:
-          "Usually a cap on how many subscriptions you can add - Bobby charges $0.99 to lift its limit, and ReSubs reserves unlimited tracking for Premium - or a paywall on the features that make the tool useful, like renewal reminders, automatic discovery, and sorting. Subby is unlimited but ad-supported, YNAB's free tier is only a 34-day trial, and PocketGuard retired its free plan in 2026. A genuinely free tier should handle an unlimited number of subscriptions with the core features intact.",
+          "Usually a cap on how many subscriptions you can add (Bobby charges $0.99 to lift its limit, and ReSubs reserves unlimited tracking for Premium), or a paywall on the features that make the tool useful, like renewal reminders, automatic discovery, and sorting. Subby is unlimited but ad-supported, YNAB's free tier is only a 34-day trial, and PocketGuard retired its free plan in 2026. A free tier worth using handles an unlimited number of subscriptions with the core features intact.",
       },
       {
         question: 'Why does a subscription manager charge a monthly fee at all?',
         answer:
-          'Because it is the standard SaaS model, not because the product costs that much to run. It is also the obvious contradiction in the category: paying EUR 5-15 a month to manage the other things you pay EUR 5-15 a month for. A one-time upgrade does the same job without adding a line to the renewal calendar you are trying to shrink.',
+          'Because monthly billing is the standard SaaS model. Running the product does not cost that much. It also creates an obvious contradiction: paying EUR 5-15 a month to manage the other things you pay EUR 5-15 a month for. A one-time upgrade does the same job without adding a line to the renewal calendar you are trying to shrink.',
       },
     ],
     relatedSlugs: [
@@ -44,19 +44,19 @@ export const comparisonGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: The best free subscription manager in 2026 should impose no cap on the free tier, require no bank account access, and offer automatic discovery through email scanning. Suprascribe meets all three criteria: unlimited free tracking, email-based discovery via Gmail and Outlook, and a one-time PRO upgrade with no recurring fees.',
+        text: 'TL;DR: The best free subscription manager in 2026 has no cap on the free tier, needs no bank account access, and offers automatic discovery through email scanning. Suprascribe meets all three: unlimited free tracking, email-based discovery via Gmail and Outlook, and a one-time PRO upgrade with no recurring fees.',
       },
       {
         type: 'p',
-        text: 'The irony of paying for a subscription manager has not been lost on the people who build them. Several of the most popular tools in this space cost €5–€15 per month - to manage the other things you pay €5–€15 per month for. Here is what actually matters when evaluating a free subscription manager.',
+        text: 'Several of the most popular subscription managers cost €5 to €15 per month, to manage the other things you pay €5 to €15 per month for. These are the things to check when choosing a free one.',
       },
       {
         type: 'h2',
-        text: 'What "Free" Actually Means',
+        text: 'What "free" means in practice',
       },
       {
         type: 'p',
-        text: 'Most apps that advertise a free tier limit it in ways that make it impractical: a cap of 5 or 10 subscriptions, no renewal reminders, no automatic discovery, or a paywall on basic features like sorting and filtering. A genuinely free subscription manager should handle an unlimited number of subscriptions with the core features intact.',
+        text: 'Most apps that advertise a free tier limit it in ways that make it impractical: a cap of 5 or 10 subscriptions, no renewal reminders, no automatic discovery, or a paywall on basic features like sorting and filtering. A useful free subscription manager handles an unlimited number of subscriptions with the core features intact.',
       },
       {
         type: 'table',
@@ -78,7 +78,7 @@ export const comparisonGuides: BlogPost[] = [
             [
               'YNAB',
               '34-day trial only',
-              'None - you spot recurring charges yourself',
+              'None. You spot recurring charges yourself',
               'Optional; manual and file import also supported',
             ],
           ],
@@ -86,16 +86,16 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: "Suprascribe's Basic tier is free forever with no subscription cap and no credit card required. Manual management, multi-currency support, and full history are all included at no cost.",
+        text: "Suprascribe's Basic tier is free forever with no subscription cap and no credit card required. It includes manual management, multi-currency support, and full history.",
       },
       {
         type: 'h2',
-        text: 'Key Features to Evaluate',
+        text: 'Features to check',
       },
       {
         type: 'ul',
         items: [
-          'Unlimited subscriptions on the free tier - not capped at 5 or 10',
+          'Unlimited subscriptions on the free tier, not a cap of 5 or 10',
           'No bank account connection required to get started',
           'Automatic discovery option (email scanning, not bank scraping)',
           'Multi-currency support if you pay in more than one currency',
@@ -105,7 +105,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Bank-Linked vs. Email-Based Discovery',
+        text: 'Bank-linked vs. email-based discovery',
       },
       {
         type: 'p',
@@ -113,15 +113,15 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Email scanning is more targeted: it accesses only what it needs (subscription emails) and never sees your broader financial picture. For most users, the results are equivalent - subscriptions always generate email receipts - and the privacy trade-off strongly favours email scanning.',
+        text: 'Email scanning reads only what it needs (subscription emails) and never sees the rest of your finances. For most users the results are about the same, since subscriptions almost always send email receipts, and email scanning exposes far less of your data.',
       },
       {
         type: 'h2',
-        text: 'What the Best Alternatives Do Well',
+        text: 'What the alternatives do well',
       },
       {
         type: 'p',
-        text: 'The bank-linked apps are not popular by accident. Rocket Money includes subscription detection on its free tier and adds real value through bill negotiation and a cancellation concierge that handles the providers most people dread calling. PocketGuard offers a fuller budgeting experience across iOS, Android and web, with spending insights and a lifetime purchase option for users who want to avoid another monthly charge. Both deliver automatic discovery without requiring you to touch an inbox.',
+        text: 'The bank-linked apps are popular for good reasons. Rocket Money includes subscription detection on its free tier and adds bill negotiation and a cancellation concierge that handles the providers most people dread calling. PocketGuard is a fuller budgeting app across iOS, Android and web, with spending insights and a lifetime purchase option for users who want to avoid another monthly charge. Both find subscriptions automatically without you connecting an inbox.',
         links: [
           { text: 'Rocket Money', href: '/compare/rocket-money' },
           { text: 'PocketGuard', href: '/compare/pocketguard' },
@@ -129,7 +129,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'On the no-bank side, Bobby remains one of the nicest manual trackers for Apple users, with polished design, Apple Watch support and a cheap one-time unlock. Subby offers a genuinely unlimited free tier that is hard to argue with, and ReSubs brings Gmail import and AI extraction to a clean mobile app. Each of these tools makes a different trade-off, and each solves a real use case well.',
+        text: 'Among the trackers that need no bank access, Bobby is one of the nicest manual options for Apple users, with polished design, Apple Watch support and a cheap one-time unlock. Subby has an unlimited free tier, and ReSubs brings Gmail import and AI extraction to a clean mobile app. Each makes a different trade-off and suits a different kind of user.',
         links: [
           { text: 'Bobby', href: '/compare/bobby' },
           { text: 'Subby', href: '/compare/subby' },
@@ -138,23 +138,23 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Case for a One-Time Upgrade',
+        text: 'Why a one-time upgrade is the better deal',
       },
       {
         type: 'p',
-        text: 'If you want premium features - automatic inbox scanning, renewal reminders, a spending calendar, search and filtering - a one-time purchase is a significantly better deal than a monthly subscription. Paying €15 once to manage subscriptions is a fundamentally different proposition from paying €5/month indefinitely.',
+        text: 'If you want premium features such as automatic inbox scanning, renewal reminders, a spending calendar, and search and filtering, a one-time purchase costs far less over time than a monthly subscription. Paying €15 once works out cheaper than €5 a month within three months, and the gap keeps growing.',
       },
       {
         type: 'p',
-        text: 'Suprascribe PRO is a one-time payment for lifetime access to all premium features. No recurring charges, ever.',
+        text: 'Suprascribe PRO is a one-time payment for lifetime access to all premium features, with no recurring charges.',
       },
       {
         type: 'h2',
-        text: 'Our Recommendation',
+        text: 'Our recommendation',
       },
       {
         type: 'p',
-        text: 'For 2026, Suprascribe stands out as the best free subscription manager for three reasons: the free tier has no subscription cap, no bank access is required at any tier, and the PRO upgrade is a one-time payment rather than yet another recurring charge. It is also open source, so the privacy claims are verifiable.',
+        text: 'For 2026, Suprascribe is the best free subscription manager for three reasons: the free tier has no subscription cap, no tier requires bank access, and the PRO upgrade is a one-time payment. It is also open source, so you can verify the privacy claims yourself.',
       },
     ],
   },
@@ -165,14 +165,14 @@ export const comparisonGuides: BlogPost[] = [
     title: 'The best subscription tracker apps in 2026 (honestly compared)',
     metaTitle: 'The Best Subscription Tracker Apps 2026',
     description:
-      'A straight comparison of the best subscription tracker apps in 2026 - which need bank access, which charge monthly, and which are actually free. Picks for privacy, automation, and budgeting.',
+      'A straight comparison of the best subscription tracker apps in 2026: which need bank access, which charge monthly, and which are free. Picks for privacy, automation, and budgeting.',
     metaDescription:
       'The best subscription tracker apps in 2026 compared: which need bank access, which charge monthly, and which are free. Picks for privacy and automation.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 11,
     intro:
-      'Every "best subscription tracker" list is written by one of the apps on it. Here is the honest version: what each tool is genuinely good at, what it costs, and the trade-off nobody mentions - whether it demands access to your bank account.',
+      'Most "best subscription tracker" lists are written by one of the apps on them, and this one is too, so it tries to be fair: what each tool is good at, what it costs, and whether it needs access to your bank account.',
     faqQuestions: [
       'What is the best free app to track subscriptions?',
       'Is there a subscription tracker that does not require bank access?',
@@ -181,17 +181,17 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'What is the difference between bank-linked and email-based trackers?',
         answer:
-          'Bank-linked apps such as Rocket Money, PocketGuard and Unsubby connect through Plaid and read your full transaction history to spot recurring charges. Email-based trackers read billing receipts instead, which name the service, amount and cycle directly. The results are broadly the same; the access required is not - and a bank feed shows "APPLE.COM/BILL" where a receipt names the actual service.',
+          'Bank-linked apps such as Rocket Money, PocketGuard and Unsubby connect through Plaid and read your full transaction history to spot recurring charges. Email-based trackers read billing receipts instead, which name the service, amount and cycle directly. The results are broadly the same but the access required is very different, and a bank feed shows "APPLE.COM/BILL" where a receipt names the actual service.',
       },
       {
         question: 'Which subscription tracker works without linking a bank account?',
         answer:
-          'Suprascribe (email scanning, unlimited free tier, one-time PRO), Bobby (Apple-only, manual, capped free tier) and Subby (mobile, manual, unlimited but ad-supported). Of those, only Suprascribe finds subscriptions automatically - Bobby and Subby require you to type in every one, which means they only ever contain the subscriptions you already remembered.',
+          'Suprascribe (email scanning, unlimited free tier, one-time PRO), Bobby (Apple-only, manual, capped free tier) and Subby (mobile, manual, unlimited but ad-supported). Of those, only Suprascribe finds subscriptions automatically. Bobby and Subby require you to type in every one, so they only ever contain the subscriptions you already remembered.',
       },
       {
         question: 'Is a lifetime or one-time purchase better than a monthly plan?',
         answer:
-          "For a tracker, yes. PocketGuard's lifetime option is around $150 and YNAB is roughly $109 a year with no lifetime tier, so a recurring plan overtakes a one-time purchase quickly. The stronger argument is structural: a tracker billed monthly is itself a subscription you now have to justify at every renewal.",
+          "For a tracker, yes. PocketGuard's lifetime option is around $150 and YNAB is roughly $109 a year with no lifetime tier, so a recurring plan overtakes a one-time purchase quickly. And a tracker billed monthly is itself a subscription you have to justify at every renewal.",
       },
     ],
     relatedSlugs: [
@@ -215,7 +215,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Subscription trackers split into three camps, and which camp you want decides everything. Bank-linked apps connect to your accounts via Plaid and detect charges automatically - powerful, but they read your entire transaction history and usually charge monthly. Email-based tools automatically find your subscriptions from your inbox without touching your bank. Manual trackers make you type each one in, trading effort for total privacy.',
+        text: 'Subscription trackers fall into three groups, and which one suits you decides most of the choice. Bank-linked apps connect to your accounts via Plaid and detect charges automatically, but they read your entire transaction history and usually charge monthly. Email-based tools automatically find your subscriptions from your inbox without touching your bank. Manual trackers make you type each one in, which takes effort but shares nothing.',
         links: [
           {
             text: 'automatically find your subscriptions',
@@ -225,11 +225,11 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How We Compared Them',
+        text: 'How we compared them',
       },
       {
         type: 'p',
-        text: 'For each app the three questions that actually matter: Does it require bank account access? Is it a one-time cost or a recurring fee? And how much work is it to get a complete list? Everything else - charts, calendars, categories - is secondary to those.',
+        text: 'For each app we asked three questions: does it require bank account access, is it a one-time cost or a recurring fee, and how much work does it take to get a complete list? Charts, calendars and categories matter less than those three.',
       },
       {
         type: 'table',
@@ -255,7 +255,7 @@ export const comparisonGuides: BlogPost[] = [
             ],
             [
               'YNAB',
-              'Nothing automatic - transactions only',
+              'Nothing automatic. Transactions only',
               '34-day trial only',
               '$14.99/mo or $109/yr',
               'Optional',
@@ -274,18 +274,18 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: '1. Suprascribe - Best for automatic discovery without bank access',
+        text: '1. Suprascribe: best for automatic discovery without bank access',
       },
       {
         type: 'p',
-        text: 'Suprascribe finds subscriptions by scanning your Gmail, Outlook, or iCloud inbox for receipts and renewal notices - the same automatic result as a bank-linked app, but it never touches your financial accounts. The free tier is genuinely unlimited (no cap on subscriptions, no credit card), and the PRO upgrade that adds email auto-discovery, renewal reminders, and a calendar view is a one-time payment rather than a subscription. It is also open source, so the privacy claims are verifiable.',
+        text: 'Suprascribe finds subscriptions by scanning your Gmail, Outlook, or iCloud inbox for receipts and renewal notices. You get the same automatic list as a bank-linked app, and it never touches your financial accounts. The free tier is unlimited (no cap on subscriptions, no credit card), and the PRO upgrade that adds email auto-discovery, renewal reminders, and a calendar view is a one-time payment. It is also open source, so you can check the privacy claims yourself.',
       },
       {
         type: 'ul',
         items: [
           'Best for: people who want auto-discovery but refuse to link a bank account',
-          'Bank access: never - email scanning or manual entry only',
-          'Cost: free unlimited tier; PRO is a one-time purchase, not recurring',
+          'Bank access: never. Email scanning or manual entry only',
+          'Cost: free unlimited tier; PRO is a one-time purchase',
           'Watch out for: auto-discovery needs an email connection (or add subscriptions manually)',
         ],
       },
@@ -302,11 +302,11 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: '2. Rocket Money - Best bank-linked option with bill negotiation',
+        text: '2. Rocket Money: best bank-linked option with bill negotiation',
       },
       {
         type: 'p',
-        text: 'Rocket Money detects subscriptions automatically from your bank feed and will even negotiate bills or cancel on your behalf. It genuinely works. The trade-offs are the reason people look for alternatives: it needs full transaction-history access via Plaid, it is a broad finance app rather than a focused tracker, and the premium tier is a recurring monthly fee.',
+        text: 'Rocket Money detects subscriptions automatically from your bank feed and will negotiate bills or cancel on your behalf, and it works well. People look for alternatives because it needs full transaction-history access via Plaid, it is a broad finance app more than a focused tracker, and the premium tier is a recurring monthly fee.',
       },
       {
         type: 'ul',
@@ -323,25 +323,25 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Rocket Money is one of the most capable bank-linked finance apps available. Its subscription detection is genuinely useful and included on the free tier, which lowers the barrier to getting a first audit done. Where it really stands out is the breadth of the product beyond tracking: bill negotiation, cancellation concierge services and broad budgeting features give users a single place to manage much of their financial life.',
+        text: 'Rocket Money is one of the most capable bank-linked finance apps available. Its subscription detection is included on the free tier, which makes a first audit easy to start. It also does much more than tracking: bill negotiation, a cancellation concierge and broad budgeting features give users one place to manage much of their money.',
       },
       {
         type: 'p',
-        text: 'For people who want a full-service money app and are comfortable linking their accounts, Rocket Money offers a lot of value. The cancellation concierge in particular saves time on services that otherwise require phone calls or chat queues to leave.',
+        text: 'For people who want a full-service money app and are comfortable linking their accounts, Rocket Money is good value. The cancellation concierge saves time on services that otherwise make you phone or wait in a chat queue to leave.',
         links: [{ text: 'Rocket Money', href: '/compare/rocket-money' }],
       },
       {
         type: 'h2',
-        text: '3. PocketGuard - Best all-in-one budgeting with tracking built in',
+        text: '3. PocketGuard: best all-in-one budgeting with tracking built in',
       },
       {
         type: 'p',
-        text: 'PocketGuard is a full budgeting app on iOS, Android, and web that auto-detects subscriptions from linked accounts. It is the most feature-rich of the bank-linked tools and offers a lifetime option alongside its subscription plans. But subscription tracking is a side feature of a bigger product, and like Rocket Money it needs Plaid or Finicity access to your accounts.',
+        text: 'PocketGuard is a full budgeting app on iOS, Android, and web that auto-detects subscriptions from linked accounts. It has the most features of the bank-linked tools and offers a lifetime option alongside its subscription plans. Subscription tracking is a side feature of a bigger product, though, and like Rocket Money it needs Plaid or Finicity access to your accounts.',
       },
       {
         type: 'ul',
         items: [
-          'Best for: people who want a complete budgeting app, not just a tracker',
+          'Best for: people who want a complete budgeting app as well as a tracker',
           'Bank access: required',
           'Cost: monthly or annual, with a lifetime option (~$150)',
           'Watch out for: subscription tracking is secondary to budgeting',
@@ -353,20 +353,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'PocketGuard is the most feature-rich of the bank-linked options. It is available on iOS, Android and web, auto-detects subscriptions from connected accounts, and wraps everything in a full budgeting experience with spending insights and bill negotiation. The lifetime purchase option is also a real differentiator for users who would rather pay once than commit to another monthly subscription.',
+        text: 'PocketGuard has the most features of the bank-linked options. It runs on iOS, Android and web, auto-detects subscriptions from connected accounts, and includes full budgeting with spending insights and bill negotiation. The lifetime purchase option suits users who would rather pay once than take on another monthly subscription.',
       },
       {
         type: 'p',
-        text: 'If you want a broad financial dashboard and do not mind bank linking, PocketGuard covers a lot of ground. Subscription tracking sits naturally inside a bigger picture of income, bills and spending goals, which is exactly what some users are looking for.',
+        text: 'If you want a broad financial dashboard and do not mind bank linking, PocketGuard covers a lot of ground. Subscription tracking sits inside a bigger view of income, bills and spending goals, which is what some users want.',
         links: [{ text: 'PocketGuard', href: '/compare/pocketguard' }],
       },
       {
         type: 'h2',
-        text: '4. YNAB - Best for serious budgeters (overkill for tracking alone)',
+        text: '4. YNAB: best for serious budgeters (overkill for tracking alone)',
       },
       {
         type: 'p',
-        text: 'YNAB is a powerful budgeting system with a devoted community. If you want to manage every dollar, it is excellent. But if your only goal is tracking subscriptions, you are paying about $109 a year and learning a whole methodology to use a fraction of the tool.',
+        text: 'YNAB is a powerful budgeting system with a devoted community, and excellent if you want to manage every dollar. If your only goal is tracking subscriptions, though, you are paying about $109 a year and learning a whole methodology to use a fraction of the tool.',
       },
       {
         type: 'ul',
@@ -383,20 +383,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'YNAB is the strongest choice for people who want a complete budgeting system rather than a narrow tracker. Its zero-based, give-every-dollar-a-job methodology has helped a large community change how they think about money, and the company backs that methodology with excellent educational content. The reporting is detailed and flexible, and the app is available on the web plus all major mobile platforms.',
+        text: 'YNAB suits people who want a complete budgeting system more than a narrow tracker. Its zero-based method, where every dollar gets a job, has changed how a large community thinks about money, and the company backs it with excellent educational content. Reporting is detailed and flexible, and the app runs on the web plus all major mobile platforms.',
       },
       {
         type: 'p',
-        text: 'If you are serious about budgeting and want subscriptions to sit inside a bigger financial plan, YNAB is hard to beat. It is overkill for tracking alone, but that is because it was built for a much larger job.',
+        text: 'If you are serious about budgeting and want subscriptions to sit inside a bigger financial plan, YNAB is hard to beat. It is overkill for tracking alone because it was built for a much larger job.',
         links: [{ text: 'YNAB', href: '/compare/ynab' }],
       },
       {
         type: 'h2',
-        text: '5. Bobby - Best simple manual tracker on iPhone',
+        text: '5. Bobby: best simple manual tracker on iPhone',
       },
       {
         type: 'p',
-        text: 'Bobby is a long-running, beautifully designed Apple tracker with Apple Watch support and a cheap one-time unlock - $2.99 for the All-in-one Pack, or $0.99 just to lift the subscription limit. It is fully manual and Apple-only, so it is ideal if you live in the Apple ecosystem and do not mind entering subscriptions yourself - but the free tier is capped until you pay.',
+        text: 'Bobby is a long-running, well-designed Apple tracker with Apple Watch support and a cheap one-time unlock: $2.99 for the All-in-one Pack, or $0.99 just to lift the subscription limit. It is fully manual and Apple-only, so it suits people who live in the Apple ecosystem and do not mind entering subscriptions themselves. The free tier is capped until you pay.',
       },
       {
         type: 'ul',
@@ -413,20 +413,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Bobby has been a benchmark for Apple-only subscription tracking for good reason. The design is polished and consistent across iPhone, iPad, Mac and Vision, and the Apple Watch support means renewal information is glanceable in a way most trackers cannot match. The spend overview charts are clear without being overwhelming, and the one-time unlock pricing is refreshingly honest.',
+        text: 'Bobby has long been the reference point for Apple-only subscription tracking. The design is polished and consistent across iPhone, iPad, Mac and Vision, and with Apple Watch support you can check renewals at a glance, which most trackers cannot match. The spend overview charts are clear, and the one-time unlock is fairly priced.',
       },
       {
         type: 'p',
-        text: 'If your devices are all Apple and you prefer entering subscriptions yourself, Bobby delivers one of the nicest manual-tracking experiences available. It proves that a simple tool done beautifully can compete with much larger finance apps.',
+        text: 'If your devices are all Apple and you prefer entering subscriptions yourself, Bobby is one of the nicest manual trackers available.',
         links: [{ text: 'Bobby', href: '/compare/bobby' }],
       },
       {
         type: 'h2',
-        text: '6. Subby - Best free, no-frills manual tracker',
+        text: '6. Subby: best free, no-frills manual tracker',
       },
       {
         type: 'p',
-        text: 'Subby offers a genuinely unlimited free tier (ad-supported) with a clean, simple interface. It is honest and cheap. The limits: it is mobile-only and fully manual, so you do the work of finding and entering every subscription.',
+        text: 'Subby offers an unlimited free tier (ad-supported) with a clean, simple interface, and it is cheap. Its limits: it is mobile-only and fully manual, so you do the work of finding and entering every subscription.',
       },
       {
         type: 'ul',
@@ -443,20 +443,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Subby is one of the most honest free trackers available. The interface is simple and uncluttered, the unlimited free tier is genuinely unlimited rather than a teaser, and the small one-time purchase to remove ads is priced fairly. It is a great fit for anyone who wants full manual control over their subscription list without signing up for yet another recurring service.',
+        text: 'Subby is one of the most straightforward free trackers available. The interface is simple, the free tier really is unlimited, and the small one-time purchase to remove ads is fairly priced. It suits anyone who wants full manual control over their subscription list without signing up for another recurring service.',
       },
       {
         type: 'p',
-        text: 'For a lightweight, no-surprises mobile tracker, Subby does exactly what it promises. It is particularly appealing to Android users who want a clean app that stays free as long as they are willing to tolerate a few ads.',
+        text: 'For a lightweight mobile tracker, Subby does what it promises. Android users who want a clean app that stays free, and can live with a few ads, will probably like it most.',
         links: [{ text: 'Subby', href: '/compare/subby' }],
       },
       {
         type: 'h2',
-        text: '7. Unsubby - Best for hands-off cancellation letters',
+        text: '7. Unsubby: best for hands-off cancellation letters',
       },
       {
         type: 'p',
-        text: 'Unsubby pairs subscription detection with a service that mails cancellation letters to providers on your behalf - useful for the services that make leaving deliberately hard. But it detects subscriptions through a Plaid bank connection, and after a 7-day trial My Unsubby premium is $27.99 every 4 weeks, covering up to five cancellations in that window.',
+        text: 'Unsubby pairs subscription detection with a service that mails cancellation letters to providers on your behalf, which helps with services that make leaving hard on purpose. It detects subscriptions through a Plaid bank connection, though, and after a 7-day trial My Unsubby premium is $27.99 every 4 weeks, covering up to five cancellations in that window.',
       },
       {
         type: 'ul',
@@ -473,20 +473,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Unsubby solves a real problem that most trackers leave to the user: actually getting out of a subscription. Its cancellation-letter service supports more than 1,500 services, which is invaluable for providers that make leaving deliberately difficult. The Plaid-based auto-detection gives users a starting list without manual entry, and the budget planner with spending insights and billing notifications helps keep the picture current.',
+        text: 'Unsubby handles the part most trackers leave to you: getting out of a subscription. Its cancellation-letter service supports more than 1,500 services, which helps most with providers that make leaving difficult on purpose. The Plaid-based auto-detection gives users a starting list without manual entry, and the budget planner with spending insights and billing notifications helps keep that list current.',
       },
       {
         type: 'p',
-        text: 'With over 27,000 Trustpilot reviews, Unsubby has clearly built trust with a large audience that values hands-off cancellation help. If your main pain point is the hassle of cancelling rather than the discovery of subscriptions, its approach makes a lot of sense.',
+        text: 'With over 27,000 Trustpilot reviews, Unsubby has a large audience that values hands-off cancellation help. If cancelling is your main problem, more than finding subscriptions, its approach makes sense.',
         links: [{ text: 'Unsubby', href: '/compare/unsubby' }],
       },
       {
         type: 'h2',
-        text: 'How to Choose',
+        text: 'How to choose',
       },
       {
         type: 'p',
-        text: 'Start with the bank-access question, because it eliminates half the field instantly. If you are comfortable linking your bank and want budgeting too, Rocket Money or PocketGuard are the strongest. If you want the automatic list without exposing your transaction history, an email-based tracker like Suprascribe gives you the same outcome with far less access. If you want maximum privacy and do not mind manual entry, Bobby (iPhone) or Subby (Android) are clean choices.',
+        text: 'Start with the bank-access question, because it rules out half the field. If you are comfortable linking your bank and want budgeting too, Rocket Money or PocketGuard are the strongest. If you want the automatic list without exposing your transaction history, an email-based tracker like Suprascribe gets you there with far less access. If you want maximum privacy and do not mind manual entry, Bobby (iPhone) or Subby (Android) are clean choices.',
       },
       {
         type: 'callout',
@@ -500,14 +500,14 @@ export const comparisonGuides: BlogPost[] = [
     title: 'A free subscription tracker spreadsheet (and when to ditch it)',
     metaTitle: 'Free Subscription Tracker Spreadsheet',
     description:
-      'A ready-to-copy subscription tracker spreadsheet template for Google Sheets or Excel - the exact columns to use, how to total annual cost, and the point where an app saves you the upkeep.',
+      'A ready-to-copy subscription tracker spreadsheet template for Google Sheets or Excel: the exact columns to use, how to total annual cost, and the point where an app saves you the upkeep.',
     metaDescription:
       'A ready-to-copy subscription tracker spreadsheet for Google Sheets or Excel: the exact columns, how to total annual cost, and when an app is less upkeep.',
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 6,
     intro:
-      'A spreadsheet is the most private way to track subscriptions - nothing is linked, nothing is shared. Here is a template you can rebuild in two minutes, the columns that actually matter, and an honest look at where a spreadsheet stops being enough.',
+      'A spreadsheet is the most private way to track subscriptions, because nothing is linked or shared. Here is a template you can rebuild in two minutes, the columns to use, and where a spreadsheet stops being enough.',
     faqQuestions: [
       'How do I find all my subscriptions?',
       'Is there a subscription tracker that does not require bank access?',
@@ -526,7 +526,7 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'When is a spreadsheet no longer enough?',
         answer:
-          'When the cost of the subscriptions you have forgotten exceeds the effort of switching. A sheet holds data well but cannot do the three things that actually stop wasted money: remind you before a renewal, discover charges you never knew to type in, and stay current without a manual edit for every signup and price rise. The discovery gap is the expensive one - by definition a spreadsheet never contains the subscriptions you forgot.',
+          'When the subscriptions you have forgotten cost more than the effort of switching. A sheet holds data well, but it cannot remind you before a renewal, discover charges you never knew to type in, or stay current without a manual edit for every signup and price rise. The discovery gap costs the most, since a spreadsheet never contains the subscriptions you forgot.',
       },
     ],
     relatedSlugs: [
@@ -545,15 +545,15 @@ export const comparisonGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Build a subscription tracker in Google Sheets or Excel with these columns: Service, Cost, Billing Cycle, Renewal Date, Category, Payment Method, and Annual Cost. Use a formula to normalize every cost to a yearly figure, then sum it. A spreadsheet is free and private but has no reminders - which is the one thing that actually stops forgotten charges.',
+        text: 'TL;DR: Build a subscription tracker in Google Sheets or Excel with these columns: Service, Cost, Billing Cycle, Renewal Date, Category, Payment Method, and Annual Cost. Use a formula to normalize every cost to a yearly figure, then sum it. A spreadsheet is free and private but has no reminders, and reminders are what stop forgotten charges.',
       },
       {
         type: 'p',
-        text: 'Plenty of people track subscriptions in a spreadsheet, and for good reason: it costs nothing, links to nothing, and you control every field. The trick is setting up the right columns so the sheet answers the only two questions that matter - how much am I really spending a year, and what renews next?',
+        text: 'Plenty of people track subscriptions in a spreadsheet, and for good reason: it costs nothing, links to nothing, and you control every field. Set up the right columns and the sheet answers two questions: how much you spend a year, and what renews next.',
       },
       {
         type: 'h2',
-        text: 'The Columns to Use',
+        text: 'The columns to use',
       },
       {
         type: 'p',
@@ -570,19 +570,19 @@ export const comparisonGuides: BlogPost[] = [
             ['Cost', 'The amount charged each cycle'],
             ['Billing Cycle', 'Monthly, annual, quarterly, or weekly'],
             ['Renewal Date', 'The next date it charges'],
-            ['Category', 'Streaming, software, fitness, news - so you can spot overlap'],
-            ['Payment Method', 'Card, PayPal, App Store - so you know where to cancel'],
+            ['Category', 'Streaming, software, fitness, news, so you can spot overlap'],
+            ['Payment Method', 'Card, PayPal, App Store, so you know where to cancel'],
             ['Annual Cost', 'A calculated column normalising everything to a yearly figure'],
           ],
         },
       },
       {
         type: 'h2',
-        text: 'The One Formula That Matters',
+        text: 'The Annual Cost formula',
       },
       {
         type: 'p',
-        text: 'The Annual Cost column is what turns a list into insight. Normalize every subscription to a yearly number so a $15/month service and a $120/year service are directly comparable. In Google Sheets or Excel, with Cost in column B and Billing Cycle in column C, put this in the Annual Cost column:',
+        text: 'The Annual Cost column puts every subscription on a yearly number, so a $15/month service and a $120/year service can be compared directly. In Google Sheets or Excel, with Cost in column B and Billing Cycle in column C, put this in the Annual Cost column:',
       },
       {
         type: 'callout',
@@ -590,7 +590,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Then total the Annual Cost column with =SUM(...) at the bottom. That single number - your true yearly subscription spend - is almost always higher than people expect, because monthly charges hide how much they add up to over a year. If you want the total before you build the sheet, our free subscription cost calculator does the same normalisation in the browser - no signup, nothing stored.',
+        text: 'Then total the Annual Cost column with =SUM(...) at the bottom. That number, your yearly subscription spend, is almost always higher than people expect, because monthly charges hide how much they add up to over a year. If you want the total before you build the sheet, our free subscription cost calculator does the same calculation in the browser, with no signup and nothing stored.',
         links: [
           {
             text: 'free subscription cost calculator',
@@ -600,39 +600,39 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Make Renewals Visible',
+        text: 'Make renewals visible',
       },
       {
         type: 'p',
-        text: 'Add conditional formatting on the Renewal Date column to highlight anything due in the next seven days. It is the closest a spreadsheet gets to a reminder - but you only see it when you happen to open the sheet, which is the catch.',
+        text: 'Add conditional formatting on the Renewal Date column to highlight anything due in the next seven days. That is as close as a spreadsheet gets to a reminder, but you only see it when you happen to open the sheet.',
       },
       {
         type: 'h2',
-        text: 'Where a Spreadsheet Falls Short',
+        text: 'Where a spreadsheet falls short',
       },
       {
         type: 'p',
-        text: 'A spreadsheet is excellent at holding data and terrible at three things that actually stop wasted money:',
+        text: 'A spreadsheet holds data well, but it has three gaps that let money slip away:',
       },
       {
         type: 'ul',
         items: [
-          'No reminders - it cannot ping you before a renewal; you have to remember to look',
-          'No discovery - it only contains what you manually found and typed, so anything you forgot stays invisible',
-          'Upkeep - every new signup, price rise, or cancellation is a manual edit, and sheets drift out of date fast',
+          'No reminders. It cannot ping you before a renewal; you have to remember to look',
+          'No discovery. It only contains what you found and typed, so anything you forgot stays invisible',
+          'Upkeep. Every new signup, price rise, or cancellation is a manual edit, and sheets drift out of date fast',
         ],
       },
       {
         type: 'p',
-        text: 'The discovery gap is the big one. The subscriptions costing you the most are the ones you forgot about - and a spreadsheet, by definition, never contains those.',
+        text: 'Discovery is the biggest gap. The subscriptions costing you the most are often the ones you forgot about, and a spreadsheet never contains those.',
       },
       {
         type: 'h2',
-        text: 'When to Move From Sheet to App',
+        text: 'When to move from a sheet to an app',
       },
       {
         type: 'p',
-        text: 'If you like the control of a spreadsheet but want the parts it cannot do - automatic discovery of forgotten subscriptions and reminders before each renewal - a dedicated tracker is the upgrade. Suprascribe keeps the spreadsheet virtues that matter: it needs no bank access, and the free tier lets you add unlimited subscriptions by hand just like a sheet. The difference is that it can also scan your inbox to find the ones you would never have added, and it actually reminds you before a charge lands.',
+        text: 'If you like the control of a spreadsheet but want the things it cannot do, namely automatic discovery of forgotten subscriptions and reminders before each renewal, move to a dedicated tracker. Suprascribe keeps what is good about a sheet: it needs no bank access, and the free tier lets you add unlimited subscriptions by hand. It can also scan your inbox to find the ones you would never have added, and it reminds you before a charge lands.',
       },
       {
         type: 'image',
@@ -640,14 +640,14 @@ export const comparisonGuides: BlogPost[] = [
           src: '/blog/subscription-dashboard-dark.png',
           alt: 'Subscription dashboard with a monthly-spend donut chart and active subscriptions with costs',
           caption:
-            'The same columns a sheet holds, except the monthly total, the annualised cost and the days-until-renewal are computed rather than typed.',
+            'The same columns a sheet holds, but the monthly total, the annual cost and the days until renewal are calculated for you.',
           width: 819,
           height: 828,
         },
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for unlimited manual tracking - a spreadsheet with reminders and a real dashboard, no bank access required. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment.',
+        text: 'Suprascribe is free for unlimited manual tracking: a spreadsheet with reminders and a proper dashboard, with no bank access required. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment.',
       },
     ],
   },
@@ -657,14 +657,14 @@ export const comparisonGuides: BlogPost[] = [
     title: "How to track your company's software subscriptions in 2026",
     metaTitle: 'Track Company Software Subscriptions',
     description:
-      "A practical way to track your company's software subscriptions - surface shadow IT, kill duplicate tools, and catch renewals, using an open source tool with no bank access and a one-time cost instead of a per-seat SaaS bill.",
+      "A practical way to track your company's software subscriptions: find shadow IT, cut duplicate tools, and catch renewals, using an open source tool with no bank access and a one-time cost instead of a per-seat SaaS bill.",
     metaDescription:
-      "Track your company's software subscriptions: surface shadow IT, cut duplicate tools, and catch renewals - no bank access, and no per-seat SaaS bill.",
+      "Track your company's software subscriptions: find shadow IT, cut duplicate tools, and catch renewals with no bank access and no per-seat SaaS bill.",
     publishedAt: '2026-07-26',
     updatedAt: '2026-09-02',
     readingTimeMin: 7,
     intro:
-      'Every growing company ends up paying for software nobody remembers signing up for - duplicate tools, seats for people who left, annual renewals that sail through unnoticed. Here is how to get a complete picture of your company’s subscriptions without buying yet another per-seat SaaS platform to do it.',
+      'Every growing company ends up paying for software nobody remembers signing up for: duplicate tools, seats for people who left, annual renewals nobody reviewed. Here is how to get a complete picture of your company’s subscriptions without buying another per-seat SaaS platform to do it.',
     faqQuestions: ['Is Suprascribe open source?', 'Is PRO really a one-time payment?'],
     faq: [
       {
@@ -675,12 +675,12 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'What counts as SaaS waste?',
         answer:
-          'Four things. Duplicate tools - two products doing the same job in different teams. Empty seats - licences for people who left or never onboarded. Zombie subscriptions - tools from a finished project that still renew. And annual-vs-monthly: tools you are certain to keep, billed monthly at the higher rate. All four become obvious the moment everything is in one view.',
+          'Four things. Duplicate tools: two products doing the same job in different teams. Empty seats: licences for people who left or never onboarded. Zombie subscriptions: tools from a finished project that still renew. And annual-vs-monthly: tools you are certain to keep, billed monthly at the higher rate. All four are easy to spot once everything is in one view.',
       },
       {
         question: 'Why not use a SaaS spend-management platform?',
         answer:
-          'Most of them charge per seat or per tracked subscription, monthly, so you take on a recurring bill to control your recurring bills - and the tool holding your vendor and spend map is a closed-source black box. An open source tracker with a one-time cost lets your own security team audit or self-host it, and never becomes another line on the renewal calendar.',
+          'Most of them charge per seat or per tracked subscription, monthly, so you take on a recurring bill to control your recurring bills, and the tool holding your vendor and spend map is closed source. An open source tracker with a one-time cost lets your own security team audit or self-host it, and it never becomes another line on the renewal calendar.',
       },
     ],
     relatedSlugs: [
@@ -699,15 +699,15 @@ export const comparisonGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Pull every software charge from your finance exports and shared billing inboxes, consolidate them into one list with owner, cost, renewal date, and seats, then review quarterly for duplicates and unused seats. Track it in an open source tool with a one-time cost rather than a per-seat SaaS spend platform - you should not pay a recurring subscription to manage your subscriptions.',
+        text: 'TL;DR: Pull every software charge from your finance exports and shared billing inboxes, consolidate them into one list with owner, cost, renewal date, and seats, then review quarterly for duplicates and unused seats. Track it in an open source tool with a one-time cost instead of a per-seat SaaS spend platform, so the tracker is not one more recurring subscription.',
       },
       {
         type: 'p',
-        text: 'SaaS sprawl is now a normal part of running a company. Teams sign up for tools on a card, trials convert to annual plans, and departments buy overlapping products without knowing it. The result is a software bill that grows faster than headcount and a renewal calendar nobody owns. The fix is not complicated - it is a repeatable process plus one place to keep the list.',
+        text: 'Most companies now have more SaaS tools than anyone can list. Teams sign up for tools on a card, trials convert to annual plans, and departments buy overlapping products without knowing it. The software bill grows faster than headcount and nobody owns the renewal calendar. Fixing it takes a repeatable process and one place to keep the list.',
       },
       {
         type: 'h2',
-        text: 'Step 1: Find Every Software Charge',
+        text: 'Step 1: Find every software charge',
       },
       {
         type: 'p',
@@ -716,39 +716,39 @@ export const comparisonGuides: BlogPost[] = [
       {
         type: 'ul',
         items: [
-          'Accounting/finance exports (Xero, QuickBooks, your ERP) - filter for recurring software vendors',
+          'Accounting/finance exports (Xero, QuickBooks, your ERP), filtered for recurring software vendors',
           'Corporate card and expense-tool statements, including personal-card reimbursements for tools',
-          'Shared billing inboxes - receipts and renewal notices land here for most SaaS',
+          'Shared billing inboxes, where receipts and renewal notices land for most SaaS',
           'App-store and marketplace billing (Google Workspace Marketplace, Apple, cloud marketplaces)',
-          'Department leads - ask each team to list the tools they actually use',
+          'Department leads: ask each team to list the tools they use',
         ],
       },
       {
         type: 'callout',
-        text: 'The billing inbox is the highest-signal source. Almost every SaaS tool emails a receipt or renewal notice, which catches the tools that never show up cleanly on a card statement.',
+        text: 'The billing inbox is the most useful source. Almost every SaaS tool emails a receipt or renewal notice, which catches the tools that never show up clearly on a card statement.',
       },
       {
         type: 'h2',
-        text: 'Step 2: Consolidate Into One List',
+        text: 'Step 2: Consolidate into one list',
       },
       {
         type: 'p',
-        text: 'A pile of charges is not a subscription inventory. For each tool, capture the fields that drive decisions:',
+        text: 'A pile of charges does not tell you much yet. For each tool, capture the fields that drive decisions:',
       },
       {
         type: 'ul',
         items: [
           'Tool and vendor',
-          'Owner - the person or team responsible for it',
+          'Owner: the person or team responsible for it',
           'Cost and billing cycle (monthly vs annual)',
-          'Seats - how many licenses you pay for vs how many are active',
-          'Renewal date - the single most-missed field',
-          'Category - so overlap between tools becomes visible',
+          'Seats: how many licenses you pay for vs how many are active',
+          'Renewal date, the field most often missing',
+          'Category, so overlap between tools becomes visible',
         ],
       },
       {
         type: 'h2',
-        text: 'Step 3: Cut the Obvious Waste',
+        text: 'Step 3: Cut the obvious waste',
       },
       {
         type: 'p',
@@ -770,39 +770,39 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Step 4: Own the Renewal Calendar',
+        text: 'Step 4: Own the renewal calendar',
       },
       {
         type: 'p',
-        text: 'Most wasted SaaS spend is not a bad purchase - it is a renewal that auto-charged before anyone reviewed it. Every subscription needs a renewal date and a reminder a couple of weeks ahead, so each renewal is a decision instead of a surprise line on the statement.',
+        text: 'Most wasted SaaS spend comes from a renewal that auto-charged before anyone reviewed it, more than from bad purchases. Give every subscription a renewal date and a reminder a couple of weeks ahead, so someone decides on each renewal before it charges.',
       },
       {
         type: 'h2',
-        text: 'Why Open Source and One-Time Payment Matter Here',
+        text: 'Why open source and a one-time payment matter here',
       },
       {
         type: 'p',
-        text: 'The tools built for this - SaaS spend-management platforms - almost all charge per seat or per tracked subscription, monthly. You end up paying a recurring bill to control your recurring bills, and the tool that holds your vendor and spend data is a closed-source black box.',
+        text: 'SaaS spend-management platforms, the tools built for this, almost all charge per seat or per tracked subscription, monthly. You pay a recurring bill to control your recurring bills, and the tool holding your vendor and spend data is closed source.',
       },
       {
         type: 'p',
-        text: 'An open source tracker changes both problems. Because the code is public and self-hostable, your IT and security teams can verify exactly how data is handled and keep the whole inventory on infrastructure you control - which matters when the data is your company’s vendor and spend map. And a one-time cost means the tracker itself never becomes another line on the renewal calendar you are trying to shrink.',
+        text: 'An open source tracker fixes both. Because the code is public and self-hostable, your IT and security teams can verify how data is handled and keep the whole inventory on infrastructure you control, which matters when the data is your company’s vendor and spend map. And a one-time cost means the tracker never becomes another line on the renewal calendar you are trying to shrink.',
       },
       {
         type: 'ul',
         items: [
           'Open source: auditable by your own team, self-hostable, no vendor lock-in',
-          'One-time payment: no per-seat pricing, no recurring fee to manage recurring fees',
+          'One-time payment: no per-seat pricing and no recurring fee',
           'No bank access: discovers subscriptions from billing emails, not by connecting company accounts',
         ],
       },
       {
         type: 'p',
-        text: 'Suprascribe fits this exactly. It finds subscriptions by scanning a billing inbox rather than linking financial accounts, the full source is on GitHub so you can audit or self-host it, and PRO is a one-time purchase instead of a per-seat subscription. Start with a manual inventory on the free tier, then let inbox discovery keep it current.',
+        text: 'Suprascribe fits these requirements. It finds subscriptions by scanning a billing inbox instead of linking financial accounts, the full source is on GitHub so you can audit or self-host it, and PRO is a one-time purchase instead of a per-seat subscription. Start with a manual inventory on the free tier, then let inbox discovery keep it current.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe is open source and free for unlimited manual tracking - no bank access, no per-seat pricing. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment, and you can self-host the whole thing if you want full control of the data.',
+        text: 'Suprascribe is open source and free for unlimited manual tracking, with no bank access and no per-seat pricing. PRO adds inbox auto-discovery, quick unsubscribe, renewal reminders and more as a one-time payment, and you can self-host the whole thing if you want full control of the data.',
       },
     ],
   },
@@ -812,14 +812,14 @@ export const comparisonGuides: BlogPost[] = [
     title: '5 Open Source Tools to Help You Tidy Up Your Finances and Save Money',
     metaTitle: '5 Open Source Personal Finance Tools',
     description:
-      'Five open source personal finance tools you can audit or self-host - budgeting, a full ledger, subscription tracking, investments, and desktop accounting - and what each one is actually good at.',
+      'Five open source personal finance tools you can audit or self-host, covering budgeting, a full ledger, subscription tracking, investments, and desktop accounting, and what each one is good at.',
     metaDescription:
-      'Five open source personal finance tools you can audit or self-host - budgeting, ledgers, subscription tracking, investments - and what each is good at.',
+      'Five open source personal finance tools you can audit or self-host: budgeting, ledgers, subscription tracking, investments, and what each is good at.',
     publishedAt: '2026-08-20',
     updatedAt: '2026-09-02',
     readingTimeMin: 8,
     intro:
-      'Open source finance apps give you two things the mainstream ones do not: you can read the code that touches your money data, and you can run it yourself. These five cover the jobs an individual actually needs - budgeting, a ledger, recurring charges, investments, and long-term records.',
+      'With an open source finance app you can read the code that touches your money data, and you can run it yourself. Most mainstream apps allow neither. These five cover what an individual needs: budgeting, a ledger, recurring charges, investments, and long-term records.',
     faqQuestions: [
       'What is the best open source personal finance app?',
       'Can I self-host my own subscription tracker?',
@@ -830,7 +830,7 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'How many finance tools should I actually run?',
         answer:
-          'Two, for most individuals: one that answers "where is my money going" and one that answers "what is still charging me". Add a third only if you have a real portfolio to track. Running five is a hobby rather than a system, and a setup you abandon in week three saves nothing however well designed it is.',
+          'Two, for most individuals: one that answers "where is my money going" and one that answers "what is still charging me". Add a third only if you have a real portfolio to track. Five tools is more upkeep than most people keep up, and a setup you abandon in week three saves nothing however well designed it is.',
       },
     ],
     relatedSlugs: [
@@ -846,15 +846,15 @@ export const comparisonGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: Actual Budget for envelope budgeting, Firefly III for a full self-hosted ledger, Suprascribe for the recurring charges nothing else catches, Ghostfolio for investments, and GnuCash if you want a desktop app with no server at all. Every one of them is free, and every one of them lets you read the source before you hand over your financial data.',
+        text: 'TL;DR: Actual Budget for envelope budgeting, Firefly III for a full self-hosted ledger, Suprascribe for the recurring charges the others miss, Ghostfolio for investments, and GnuCash if you want a desktop app with no server at all. All five are free, and all five let you read the source before you hand over your financial data.',
       },
       {
         type: 'p',
-        text: 'Personal finance software has a trust problem. The popular apps want a connection to your bank, charge a monthly fee for the privilege, and give you no way to check what happens to the data once it arrives. Open source alternatives fix the second half of that by default and, in most cases, the first half too - you can host them yourself and the data never leaves a machine you control.',
+        text: 'Popular finance apps want a connection to your bank, charge a monthly fee, and give you no way to check what happens to your data once they have it. Open source alternatives let you read the code by default, and most of them also let you host the app yourself, so the data never leaves a machine you control.',
       },
       {
         type: 'p',
-        text: 'This list is for individuals rather than businesses. Each tool below does one job properly instead of half a dozen badly, which is why running two or three of them together works better than looking for a single app that claims to do everything.',
+        text: 'This list is for individuals, not businesses. Each tool below does one job well, which is why running two or three of them together tends to work better than looking for one app that claims to do everything.',
       },
       {
         type: 'table',
@@ -893,19 +893,19 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Why Open Source Matters More for Money Than for Anything Else',
+        text: 'Why open source matters for money apps',
       },
       {
         type: 'p',
-        text: 'Financial data is the most sensitive category most people hold. It shows where you live, what you buy, who you pay, and how much is left at the end of the month. When the code is published, that claim on the marketing page about privacy becomes something anyone can verify rather than something you have to believe.',
+        text: 'Financial data is the most sensitive data most people have. It shows where you live, what you buy, who you pay, and how much is left at the end of the month. When the code is published, anyone can check the privacy claims on the marketing page.',
       },
       {
         type: 'p',
-        text: 'The second advantage is durability. Closed finance apps get acquired and shut down - Mint is the obvious example, and it took its users’ histories with it. An open source project can be forked, self-hosted, and kept running by anyone who cares enough, and your data sits in a database or a plain text file you can export at any time.',
+        text: 'Open source projects also last. Closed finance apps get acquired and shut down: Mint is the obvious example, and it took its users’ histories with it. An open source project can be forked, self-hosted, and kept running by anyone who cares enough, and your data sits in a database or a plain text file you can export at any time.',
       },
       {
         type: 'h2',
-        text: '1. Actual Budget - Envelope Budgeting That Works Offline',
+        text: '1. Actual Budget: envelope budgeting that works offline',
       },
       {
         type: 'p',
@@ -914,20 +914,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'It is released under the MIT licence and the sync server ships as a single Docker container small enough for the cheapest VPS or a Raspberry Pi. Bank syncing is optional and handled through third-party providers - GoCardless covers EU and UK banks at no cost, while SimpleFIN handles US and Canadian banks for a small monthly fee. Importing statements manually costs nothing and keeps the bank out of it entirely.',
+        text: 'It is released under the MIT licence, and the sync server ships as a single Docker container small enough for the cheapest VPS or a Raspberry Pi. Bank syncing is optional and handled through third-party providers: GoCardless covers EU and UK banks at no cost, while SimpleFIN handles US and Canadian banks for a small monthly fee. Importing statements manually costs nothing and keeps the bank out of it entirely.',
       },
       {
         type: 'ul',
         items: [
           'Best for: people who want to plan spending forward rather than review it afterwards',
-          'Licence: MIT - permissive, no copyleft obligations if you fork it',
+          'Licence: MIT, permissive, with no copyleft obligations if you fork it',
           'Runs as: web app, desktop app, or offline PWA, with a self-hosted sync server',
-          'Weak spot: it is a budgeting tool, not a record-keeping one - it will not track investments',
+          'Weak spot: it is a budgeting tool, not a record-keeping one, and will not track investments',
         ],
       },
       {
         type: 'h2',
-        text: '2. Firefly III - The Full Personal Ledger',
+        text: '2. Firefly III: the full personal ledger',
       },
       {
         type: 'p',
@@ -936,28 +936,28 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The strength and the cost are the same thing. Double-entry means the numbers always reconcile and the reports are trustworthy, but it also means a real setup session and a habit of importing transactions. If you have tried a budgeting app and found it too shallow, this is the step up. If you have never kept accounts before, start with Actual Budget instead.',
+        text: 'Double-entry is both its strength and its cost. The numbers always reconcile and the reports are trustworthy, but you need a proper setup session and a habit of importing transactions. If you have tried a budgeting app and found it too shallow, this is the step up. If you have never kept accounts before, start with Actual Budget instead.',
       },
       {
         type: 'ul',
         items: [
           'Best for: people who want one authoritative record of every account and transaction',
-          'Licence: AGPL-3.0 - self-host freely, network-served modifications must be published',
+          'Licence: AGPL-3.0. Self-host freely; network-served modifications must be published',
           'Runs as: self-hosted web app, no official cloud version',
           'Weak spot: the steepest learning curve on this list, and there is no hosted option to fall back on',
         ],
       },
       {
         type: 'h2',
-        text: '3. Suprascribe - Automatic Subscription Tracker',
+        text: '3. Suprascribe: automatic subscription tracker',
       },
       {
         type: 'p',
-        text: 'Budgeting apps and ledgers both assume you already know what you are paying for. Subscriptions are the category where that assumption fails: they bill under merchant names that match nothing, through app stores and PayPal, on dates nobody remembers, and they keep working after you stop using the service. That is a separate job from budgeting, which is why it needs a separate tool.',
+        text: 'Budgeting apps and ledgers both assume you already know what you are paying for. With subscriptions you often do not: they bill under merchant names that match nothing, through app stores and PayPal, on dates nobody remembers, and they keep charging after you stop using the service. Finding them is a separate job from budgeting and needs its own tool.',
       },
       {
         type: 'p',
-        text: 'Suprascribe is an open source subscription tracker under the AGPL-3.0 licence, with the full source on GitHub for you to audit or self-host. It works from your inbox rather than your bank - receipts and renewal notices name the service, the amount, and the billing period, which is exactly the information a bank feed strips out. Manual tracking is free and unlimited, and PRO, which adds inbox discovery and renewal reminders, is a one-time payment rather than another monthly charge.',
+        text: 'Suprascribe is an open source subscription tracker under the AGPL-3.0 licence, with the full source on GitHub for you to audit or self-host. It works from your inbox instead of your bank: receipts and renewal notices name the service, the amount, and the billing period, which a bank feed leaves out. Manual tracking is free and unlimited, and PRO, which adds inbox discovery and renewal reminders, is a one-time payment.',
         links: [
           { text: 'open source subscription tracker', href: '/open-source-subscription-tracker' },
           { text: 'GitHub', href: 'https://github.com/akomis/suprascribe' },
@@ -967,28 +967,28 @@ export const comparisonGuides: BlogPost[] = [
         type: 'ul',
         items: [
           'Best for: finding recurring charges you have forgotten and stopping them before the next renewal',
-          'Licence: AGPL-3.0 - readable, auditable, self-hostable',
+          'Licence: AGPL-3.0. Readable, auditable, self-hostable',
           'Runs as: hosted web app and PWA, or self-hosted from source',
-          'Weak spot: it tracks subscriptions, not your whole financial picture - pair it with a budgeting tool',
+          'Weak spot: it tracks subscriptions, not your whole financial picture, so pair it with a budgeting tool',
         ],
       },
       {
         type: 'p',
-        text: 'If you would rather run everything on your own hardware, Wallos is a GPL-3.0 self-hosted subscription tracker where you enter each subscription by hand. The trade-off is the one that matters here: manual entry only finds the subscriptions you already remember, and forgotten charges are the expensive ones.',
+        text: 'If you would rather run everything on your own hardware, Wallos is a GPL-3.0 self-hosted subscription tracker where you enter each subscription by hand. Manual entry only finds the subscriptions you already remember, though, and the forgotten ones are where the money goes.',
         links: [{ text: 'Wallos', href: 'https://github.com/ellite/Wallos' }],
       },
       {
         type: 'h2',
-        text: '4. Ghostfolio - Investments and Net Worth in One Dashboard',
+        text: '4. Ghostfolio: investments and net worth in one dashboard',
       },
       {
         type: 'p',
-        text: 'Ghostfolio tracks investments across accounts and asset classes - stocks, ETFs, crypto, cash - and turns them into a single view of allocation, performance, and net worth. It is AGPL-3.0 licensed, self-hostable with Docker, and there is a paid hosted plan if you would rather not run a server.',
+        text: 'Ghostfolio tracks investments across accounts and asset classes (stocks, ETFs, crypto, cash) and shows allocation, performance, and net worth in one view. It is AGPL-3.0 licensed, self-hostable with Docker, and there is a paid hosted plan if you would rather not run a server.',
         links: [{ text: 'Ghostfolio', href: 'https://ghostfol.io' }],
       },
       {
         type: 'p',
-        text: 'This is the tidiest fit for anyone whose money is spread across a broker, a pension, and an exchange. Self-hosting keeps your holdings and net worth off a third-party service, which is the part most portfolio trackers cannot offer at any price.',
+        text: 'It suits anyone whose money is spread across a broker, a pension, and an exchange. Self-hosting keeps your holdings and net worth off a third-party service, which most portfolio trackers cannot offer at any price.',
       },
       {
         type: 'ul',
@@ -1001,11 +1001,11 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: '5. GnuCash - Desktop Double-Entry With No Server At All',
+        text: '5. GnuCash: desktop double-entry with no server at all',
       },
       {
         type: 'p',
-        text: 'GnuCash has been in development for over two decades and remains the most credible option for people who want proper accounting without hosting anything. It is a free desktop application for Windows, macOS, and Linux under the GNU GPL, with double-entry bookkeeping, bank reconciliation, multi-currency support, stock tracking, invoicing, and a large set of reports.',
+        text: 'GnuCash has been in development for over two decades and is still the most credible option for people who want proper accounting without hosting anything. It is a free desktop application for Windows, macOS, and Linux under the GNU GPL, with double-entry bookkeeping, bank reconciliation, multi-currency support, stock tracking, invoicing, and a large set of reports.',
         links: [{ text: 'GnuCash', href: 'https://www.gnucash.org' }],
       },
       {
@@ -1023,11 +1023,11 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How to Combine Them Without Creating a Second Job',
+        text: 'How to combine them without creating a second job',
       },
       {
         type: 'p',
-        text: 'Running five finance apps is a hobby, not a system. Two is usually the right number for an individual: one tool that answers "where is my money going" and one that answers "what is still charging me". Add a third only when you have a real portfolio to track.',
+        text: 'Five finance apps is more upkeep than most people will keep up. Two is usually the right number for an individual: one tool that answers "where is my money going" and one that answers "what is still charging me". Add a third only when you have a real portfolio to track.',
       },
       {
         type: 'ul',
@@ -1039,27 +1039,27 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The order matters more than the stack. Start with the tool that recovers money in the first session, then add the one that requires a habit - a system you abandon in week three saves nothing, however well designed it is.',
+        text: 'Start with the tool that recovers money in the first session, then add the one that needs a habit. A system you abandon in week three saves nothing, however well designed it is.',
         links: [
           { text: 'recovers money in the first session', href: '/blog/how-to-save-money-fast' },
         ],
       },
       {
         type: 'h2',
-        text: 'Start With the Money Already Leaving Your Account',
+        text: 'Start with the money already leaving your account',
       },
       {
         type: 'p',
-        text: 'Budgeting, ledgers, and portfolio tracking all pay off gradually, and all of them ask you to keep doing something. Cancelling a subscription you had forgotten pays off immediately and then keeps paying every month without further effort, because a cancelled subscription stays cancelled.',
+        text: 'Budgeting, ledgers, and portfolio tracking all pay off gradually, and all of them need ongoing effort. Cancelling a subscription you had forgotten pays off immediately and keeps paying every month with no further effort, because a cancelled subscription stays cancelled.',
       },
       {
         type: 'p',
-        text: 'So do the audit first. Add up every recurring charge, cancel what you are not using, and only then decide which budgeting tool you are going to live with. The list you produce is also the input the other tools need - fixed monthly outgoings are the part of a budget everyone underestimates.',
+        text: 'So do the audit first. Add up every recurring charge, cancel what you are not using, and then decide which budgeting tool you are going to live with. The list you produce also feeds the other tools, since fixed monthly outgoings are the part of a budget people most often underestimate.',
         links: [{ text: 'Add up every recurring charge', href: '/subscription-cost-calculator' }],
       },
       {
         type: 'callout',
-        text: 'Suprascribe is open source and free for manual subscription tracking - no bank access required. PRO scans your inbox for the recurring charges you have forgotten and emails you before each renewal, as a one-time payment rather than a subscription of its own.',
+        text: 'Suprascribe is open source and free for manual subscription tracking, with no bank access required. PRO scans your inbox for the recurring charges you have forgotten and emails you before each renewal, for a one-time payment.',
       },
     ],
   },
@@ -1069,14 +1069,14 @@ export const comparisonGuides: BlogPost[] = [
     title: 'What Is a Subscription Tracker? A Practical Guide for 2026',
     metaTitle: 'What Is a Subscription Tracker?',
     description:
-      'A subscription tracker helps you see every recurring charge in one place. Learn how they work, what types exist, and how to pick one that actually protects your privacy.',
+      'A subscription tracker shows every recurring charge in one place. Learn how they work, what types exist, and how to pick one that protects your privacy.',
     metaDescription:
-      'A subscription tracker shows every recurring charge in one place. How they work, what types exist, and how to pick one that actually protects your privacy.',
+      'A subscription tracker shows every recurring charge in one place. How they work, what types exist, and how to pick one that protects your privacy.',
     publishedAt: '2026-08-28',
     updatedAt: '2026-09-02',
     readingTimeMin: 10,
     intro:
-      'A subscription tracker is a tool that lists every service you pay for regularly - streaming, software, fitness apps, cloud storage, news - with the amount, billing cycle, and renewal date. The point is simple: stop paying for things you forgot you signed up for.',
+      'A subscription tracker lists every service you pay for regularly (streaming, software, fitness apps, cloud storage, news) with the amount, billing cycle, and renewal date, so you stop paying for things you forgot you signed up for.',
     faqQuestions: [
       'How do I find all my subscriptions?',
       'Is there a subscription tracker that does not require bank access?',
@@ -1086,7 +1086,7 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'What does a subscription tracker actually do?',
         answer:
-          'Four jobs. Discovery: finding every active subscription you are paying for. Organisation: showing costs, billing cycles and renewal dates in one view. Reminders: telling you before a charge or a price increase lands. And cancellation support: making it easier to leave a service. The difference between a useful tracker and an abandoned spreadsheet is how much of that happens without you.',
+          'Four jobs. Discovery: finding every active subscription you are paying for. Organisation: showing costs, billing cycles and renewal dates in one view. Reminders: telling you before a charge or a price increase lands. And cancellation support: making it easier to leave a service. A tracker stays useful in proportion to how much of that it does without you.',
       },
       {
         question: 'What types of subscription tracker are there?',
@@ -1110,15 +1110,15 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Most people do not know how many subscriptions they have. Not because they are careless, but because the subscriptions are scattered across app stores, PayPal, credit cards, and direct debits. A subscription tracker collects them into one place so you can see the total, spot what you no longer use, and cancel before the next charge.',
+        text: 'Most people do not know how many subscriptions they have, because the subscriptions are scattered across app stores, PayPal, credit cards, and direct debits. A subscription tracker collects them into one place so you can see the total, spot what you no longer use, and cancel before the next charge.',
       },
       {
         type: 'h2',
-        text: 'What a Subscription Tracker Actually Does',
+        text: 'What a subscription tracker does',
       },
       {
         type: 'p',
-        text: 'At minimum, a subscription tracker stores a list of services with their cost and renewal date. At best, it discovers them for you, keeps the list current, and alerts you before a payment goes through. The core jobs are:',
+        text: 'At minimum, a subscription tracker stores a list of services with their cost and renewal date. The better ones also find subscriptions for you, keep the list current, and alert you before a payment goes through. The main jobs are:',
       },
       {
         type: 'ul',
@@ -1141,18 +1141,18 @@ export const comparisonGuides: BlogPost[] = [
           src: '/blog/subscription-dashboard-dark.png',
           alt: 'Subscription tracker dashboard breaking the monthly total down by service, with renewal dates',
           caption:
-            'What the organisation job looks like in practice - one total, one list, and the next renewal date on every row.',
+            'The organisation job in practice: one total, one list, and the next renewal date on every row.',
           width: 819,
           height: 828,
         },
       },
       {
         type: 'p',
-        text: 'The difference between a useful tracker and a forgotten spreadsheet is automation. If you have to update it by hand every time a trial converts or a price changes, it will drift out of date and stop saving you money.',
+        text: 'A tracker you have to update by hand every time a trial converts or a price changes will drift out of date and stop saving you money. Automation is what keeps it useful.',
       },
       {
         type: 'h2',
-        text: 'The Three Types of Subscription Tracker',
+        text: 'The three types of subscription tracker',
       },
       {
         type: 'table',
@@ -1185,7 +1185,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'You enter every subscription yourself. Apps like Bobby and Subby fall here, as does any spreadsheet. The upside is total privacy and control. The downside is that forgotten subscriptions stay forgotten - the very problem you are trying to solve.',
+        text: 'You enter every subscription yourself. Apps like Bobby and Subby fall here, as does any spreadsheet. You get full privacy and control, but forgotten subscriptions stay forgotten, and those are the ones you were trying to find.',
       },
       {
         type: 'h3',
@@ -1193,7 +1193,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Apps like Rocket Money, PocketGuard, and Truebill connect to your bank through Plaid and detect recurring charges from your transaction history. They are powerful, but they need read access to your full financial life to find a handful of subscriptions. They also tend to charge a monthly fee.',
+        text: 'Apps like Rocket Money, PocketGuard, and Truebill connect to your bank through Plaid and detect recurring charges from your transaction history. They work well, but they need read access to all your financial data to find a handful of subscriptions, and they tend to charge a monthly fee.',
       },
       {
         type: 'h3',
@@ -1201,15 +1201,15 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'These tools scan your inbox for receipts, renewal notices, and billing confirmations. Because every subscription sends email, the result is usually the same as a bank-linked app - but the app only sees subscription-related messages, not your entire transaction history. Suprascribe is in this category.',
+        text: 'These tools scan your inbox for receipts, renewal notices, and billing confirmations. Because every subscription sends email, the result is usually the same as a bank-linked app, while the app only sees subscription-related messages and never your transaction history. Suprascribe is in this category.',
       },
       {
         type: 'callout',
-        text: 'Bank-linked apps read everything you buy. Email-based trackers read only the emails that prove you are paying for a subscription. For most users, the second option is the better privacy trade-off.',
+        text: 'Bank-linked apps read everything you buy. Email-based trackers read only the emails that show you are paying for a subscription, which is far less data to hand over.',
       },
       {
         type: 'h2',
-        text: 'What to Look For in a Subscription Tracker',
+        text: 'What to look for in a subscription tracker',
       },
       {
         type: 'ul',
@@ -1224,15 +1224,15 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Be suspicious of any subscription manager that charges a monthly subscription. Paying a recurring fee to manage your recurring fees is the problem dressed up as the solution.',
+        text: 'Be wary of any subscription manager that charges a monthly subscription. Paying a recurring fee to manage your recurring fees adds to the problem you are trying to solve.',
       },
       {
         type: 'h2',
-        text: 'Honest Comparison: The Main Options',
+        text: 'The main options compared',
       },
       {
         type: 'p',
-        text: 'Here is how the biggest names compare on the questions that actually matter:',
+        text: 'How the biggest names compare on bank access, cost and discovery:',
       },
       {
         type: 'ul',
@@ -1256,11 +1256,11 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'What the Main Options Do Well',
+        text: 'What the main options do well',
       },
       {
         type: 'p',
-        text: 'Rocket Money and PocketGuard earn their popularity by removing as much friction as possible. Rocket Money includes subscription detection on the free tier and adds bill negotiation and a cancellation concierge that handles the providers most people dread calling. PocketGuard wraps subscription detection in a full budgeting experience across iOS, Android and web, with spending insights and a lifetime purchase option for users who want to avoid another monthly charge.',
+        text: 'Rocket Money and PocketGuard are popular because they take most of the work out of it. Rocket Money includes subscription detection on the free tier and adds bill negotiation and a cancellation concierge that handles the providers most people dread calling. PocketGuard puts subscription detection inside a full budgeting app across iOS, Android and web, with spending insights and a lifetime purchase option for users who want to avoid another monthly charge.',
         links: [
           { text: 'Rocket Money', href: '/compare/rocket-money' },
           { text: 'PocketGuard', href: '/compare/pocketguard' },
@@ -1268,7 +1268,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'On the manual side, Bobby remains one of the nicest Apple-only trackers, with polished design, Apple Watch support and a cheap one-time unlock. Subby offers a genuinely unlimited free tier that is hard to argue with. YNAB, meanwhile, is overkill for subscriptions alone but is genuinely excellent at what it was built for: teaching a budgeting methodology and giving committed users detailed control over every dollar.',
+        text: 'On the manual side, Bobby is still one of the nicest Apple-only trackers, with polished design, Apple Watch support and a cheap one-time unlock. Subby offers an unlimited free tier. YNAB is overkill for subscriptions alone but excellent at what it was built for: teaching a budgeting method and giving committed users detailed control over every dollar.',
         links: [
           { text: 'Bobby', href: '/compare/bobby' },
           { text: 'Subby', href: '/compare/subby' },
@@ -1277,23 +1277,23 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How to Choose',
+        text: 'How to choose',
       },
       {
         type: 'p',
-        text: 'Start by deciding whether you are comfortable linking your bank. If not, you have already eliminated most of the market leaders. Then decide whether you want to enter subscriptions manually or have them found for you. Most people who are serious about cutting waste choose automatic discovery - the forgotten subscriptions are where the money is.',
+        text: 'Start by deciding whether you are comfortable linking your bank. If not, you have already ruled out most of the market leaders. Then decide whether you want to enter subscriptions manually or have them found for you. If cutting waste is the goal, automatic discovery usually wins, because the forgotten subscriptions are where the money goes.',
       },
       {
         type: 'p',
-        text: 'A subscription tracker should make the total visible, turn renewals into conscious decisions, and get out of the way. The tool itself should not become another subscription.',
+        text: 'A good subscription tracker shows you the total, warns you before renewals so you can decide, and needs little attention otherwise. It should not become another subscription itself.',
       },
       {
         type: 'h2',
-        text: 'Why Suprascribe Fits',
+        text: 'Why Suprascribe fits',
       },
       {
         type: 'p',
-        text: 'Suprascribe scans Gmail, Outlook, iCloud, or any IMAP inbox to find subscriptions automatically. It does not store email content, it never touches your bank, and the free tier lets you track unlimited subscriptions manually. The PRO upgrade - auto-discovery, renewal reminders, calendar view, quick unsubscribe - is a one-time payment, not a recurring fee.',
+        text: 'Suprascribe scans Gmail, Outlook, iCloud, or any IMAP inbox to find subscriptions automatically. It does not store email content, it never touches your bank, and the free tier lets you track unlimited subscriptions manually. The PRO upgrade (auto-discovery, renewal reminders, calendar view, quick unsubscribe) is a one-time payment.',
       },
       {
         type: 'callout',
@@ -1308,12 +1308,12 @@ export const comparisonGuides: BlogPost[] = [
     title: 'Best Free Subscription Tracker Without Bank Linking: 2026 Picks',
     metaTitle: 'Best Free Tracker Without Bank Linking',
     description:
-      'The best free subscription trackers that do not require a bank account - honestly compared on discovery, privacy, limits, and recurring fees.',
+      'The best free subscription trackers that do not require a bank account, compared on discovery, privacy, limits, and recurring fees.',
     publishedAt: '2026-08-23',
     updatedAt: '2026-09-08',
     readingTimeMin: 9,
     intro:
-      'Most free subscription trackers are not really free. They cap your list, show ads, or demand a bank login before they will find anything. Here are the honest picks for 2026.',
+      'Many "free" subscription trackers cap your list, show ads, or want a bank login before they will find anything. These are the best picks for 2026 that avoid those catches.',
     faqQuestions: [
       'Is there a subscription tracker that does not require bank access?',
       'What is the best free app to track subscriptions?',
@@ -1323,12 +1323,12 @@ export const comparisonGuides: BlogPost[] = [
       {
         question: 'Why avoid a tracker that requires bank linking?',
         answer:
-          'Because the access is wildly out of proportion to the job. Plaid or Finicity hands over your entire transaction history - every coffee, every transfer, every medical payment - to find a handful of recurring charges. If an email-based tracker is breached, the exposure is a list of service names and prices; if a bank-linked one is breached, it is your financial life. Bank linking is also blind to any card you did not connect.',
+          'Because the access is far out of proportion to the job. Plaid or Finicity hands over your entire transaction history, every coffee, transfer and medical payment, to find a handful of recurring charges. If an email-based tracker is breached, the exposure is a list of service names and prices; if a bank-linked one is breached, it is your financial history. Bank linking is also blind to any card you did not connect.',
       },
       {
         question: 'Is a spreadsheet better than a free tracker app?',
         answer:
-          'It is more private and less likely to stay current. A sheet links to nothing and you control every field, but every new signup, price change and cancellation is a manual edit, and it cannot warn you before a renewal. It is the right choice if you are disciplined about upkeep and want zero third-party access - and the wrong one if the problem you are solving is subscriptions you have forgotten.',
+          'It is more private and less likely to stay current. A sheet links to nothing and you control every field, but every new signup, price change and cancellation is a manual edit, and it cannot warn you before a renewal. It suits you if you are disciplined about upkeep and want zero third-party access, and it does not help if the problem you are solving is subscriptions you have forgotten.',
       },
     ],
     relatedSlugs: [
@@ -1347,15 +1347,15 @@ export const comparisonGuides: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: The best free subscription tracker without bank linking is one that discovers subscriptions automatically without touching your financial accounts. Suprascribe leads for email-based auto-discovery with an unlimited free tier. Bobby is the best iOS-only manual tracker. Subby is the best ad-supported manual tracker. A spreadsheet is the most private option of all, but it cannot remind you before renewals.',
+        text: 'TL;DR: The best free subscription tracker without bank linking finds subscriptions automatically without touching your financial accounts. Suprascribe leads for email-based auto-discovery with an unlimited free tier. Bobby is the best iOS-only manual tracker. Subby is the best ad-supported manual tracker. A spreadsheet is the most private option of all, but it cannot remind you before renewals.',
       },
       {
         type: 'p',
-        text: 'The phrase "free subscription tracker" is used loosely. Some apps are free for five subscriptions. Some are free if you manually type everything. Some are free only after you hand over your bank login so they can upsell you later. This guide focuses on trackers that are genuinely free and genuinely private - no bank access required.',
+        text: '"Free subscription tracker" can mean many things. Some apps are free for five subscriptions, some are free if you type everything in by hand, and some are free only after you hand over your bank login so they can upsell you later. This guide covers trackers that are free to use and need no bank access.',
       },
       {
         type: 'h2',
-        text: 'Why "No Bank Linking" Matters',
+        text: 'Why "no bank linking" matters',
       },
       {
         type: 'diagram',
@@ -1386,7 +1386,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Bank-linked apps like Rocket Money and PocketGuard need access to your full transaction history through Plaid or Finicity. They see every coffee, every grocery shop, every transfer - just to find a few recurring charges. That is a lot of exposure for a narrow job.',
+        text: 'Bank-linked apps like Rocket Money and PocketGuard need access to your full transaction history through Plaid or Finicity. They see every coffee, every grocery shop and every transfer in order to find a few recurring charges.',
       },
       {
         type: 'p',
@@ -1405,7 +1405,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Honest Shortlist',
+        text: 'The shortlist',
       },
       {
         type: 'table',
@@ -1441,20 +1441,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h3',
-        text: '1. Suprascribe - Best free tracker with automatic discovery',
+        text: '1. Suprascribe: best free tracker with automatic discovery',
       },
       {
         type: 'p',
-        text: 'Suprascribe is web-based, open source, and free for unlimited manual tracking. Connect Gmail or Outlook via OAuth, or iCloud and any other provider over IMAP, and it scans your inbox for subscription-related emails automatically. No bank access, no stored email content, no subscription cap. PRO adds renewal reminders and a calendar view for a one-time payment.',
+        text: 'Suprascribe is web-based, open source, and free for unlimited manual tracking. Connect Gmail or Outlook via OAuth, or iCloud and any other provider over IMAP, and it scans your inbox for subscription-related emails automatically. It needs no bank access, stores no email content and has no subscription cap. PRO adds renewal reminders and a calendar view for a one-time payment.',
         links: [{ text: 'Suprascribe', href: '/free-subscription-tracker' }],
       },
       {
         type: 'h3',
-        text: '2. Bobby - Best iOS manual tracker',
+        text: '2. Bobby: best iOS manual tracker',
       },
       {
         type: 'p',
-        text: 'Bobby is a polished, Apple-only tracker with a clean interface and a small one-time unlock ($2.99 for the All-in-one Pack). It is fully manual, so you enter every subscription yourself, and the free tier is capped until you buy the unlock. Great for iPhone users who want something simple and private.',
+        text: 'Bobby is a polished, Apple-only tracker with a clean interface and a small one-time unlock ($2.99 for the All-in-one Pack). It is fully manual, so you enter every subscription yourself, and the free tier is capped until you buy the unlock. It suits iPhone users who want something simple and private.',
       },
       {
         type: 'h3',
@@ -1462,20 +1462,20 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Bobby has been a benchmark for Apple-only subscription tracking for good reason. The design is polished and consistent across iPhone, iPad, Mac and Vision, and the Apple Watch support means renewal information is glanceable in a way most trackers cannot match. The spend overview charts are clear without being overwhelming, and the one-time unlock pricing is refreshingly honest.',
+        text: 'Bobby has long been the reference point for Apple-only subscription tracking. The design is polished and consistent across iPhone, iPad, Mac and Vision, and with Apple Watch support you can check renewals at a glance, which most trackers cannot match. The spend overview charts are clear, and the one-time unlock is fairly priced.',
       },
       {
         type: 'p',
-        text: 'If your devices are all Apple and you prefer entering subscriptions yourself, Bobby delivers one of the nicest manual-tracking experiences available. It proves that a simple tool done beautifully can compete with much larger finance apps.',
+        text: 'If your devices are all Apple and you prefer entering subscriptions yourself, Bobby is one of the nicest manual trackers available.',
         links: [{ text: 'Bobby', href: '/compare/bobby' }],
       },
       {
         type: 'h3',
-        text: '3. Subby - Best no-frills manual tracker',
+        text: '3. Subby: best no-frills manual tracker',
       },
       {
         type: 'p',
-        text: 'Subby is mobile-only and ad-supported, but the free tier is genuinely unlimited and the interface is straightforward. If you do not mind ads and want a simple manual tracker, it is a solid choice.',
+        text: 'Subby is mobile-only and ad-supported, but the free tier is unlimited and the interface is straightforward. If you do not mind ads and want a simple manual tracker, it is a solid choice.',
       },
       {
         type: 'h3',
@@ -1483,16 +1483,16 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Subby is one of the most honest free trackers available. The interface is simple and uncluttered, the unlimited free tier is genuinely unlimited rather than a teaser, and the small one-time purchase to remove ads is priced fairly. It is a great fit for anyone who wants full manual control over their subscription list without signing up for yet another recurring service.',
+        text: 'Subby is one of the most straightforward free trackers available. The interface is simple, the free tier really is unlimited, and the small one-time purchase to remove ads is fairly priced. It suits anyone who wants full manual control over their subscription list without signing up for another recurring service.',
       },
       {
         type: 'p',
-        text: 'For a lightweight, no-surprises mobile tracker, Subby does exactly what it promises. It is particularly appealing to Android users who want a clean app that stays free as long as they are willing to tolerate a few ads.',
+        text: 'For a lightweight mobile tracker, Subby does what it promises. Android users who want a clean app that stays free, and can live with a few ads, will probably like it most.',
         links: [{ text: 'Subby', href: '/compare/subby' }],
       },
       {
         type: 'h3',
-        text: '4. A spreadsheet - Best for total control',
+        text: '4. A spreadsheet: best for total control',
       },
       {
         type: 'p',
@@ -1504,22 +1504,22 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'A spreadsheet is the most private and flexible way to track subscriptions. Nothing is linked, nothing is shared, and you control every column and formula. For users who enjoy building their own systems or who simply do not want another account, a sheet is a completely valid solution.',
+        text: 'A spreadsheet is the most private and flexible way to track subscriptions. Nothing is linked, nothing is shared, and you control every column and formula. If you enjoy building your own systems or do not want another account, a sheet works fine.',
       },
       {
         type: 'p',
-        text: 'It also teaches you something about your spending as you build it. Choosing the columns, normalising costs to annual figures, and adding conditional formatting for upcoming renewals turns the process into a small financial audit. The discipline of maintaining it is also what makes some people more aware of their subscriptions, not less.',
+        text: 'Building one also teaches you about your spending. Choosing the columns, converting costs to annual figures, and highlighting upcoming renewals amounts to a small financial audit, and some people find that maintaining the sheet keeps their subscriptions on their mind. Our spreadsheet template gives you the columns and formula to start from.',
         links: [
           { text: 'spreadsheet template', href: '/blog/subscription-tracker-spreadsheet-template' },
         ],
       },
       {
         type: 'h2',
-        text: 'What "Free" Should Mean',
+        text: 'What "free" should mean',
       },
       {
         type: 'p',
-        text: 'A genuinely free subscription tracker should not do any of the following:',
+        text: 'A free subscription tracker worth using should not do any of the following:',
       },
       {
         type: 'ul',
@@ -1532,7 +1532,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'Which One Should You Choose?',
+        text: 'Which one should you choose?',
       },
       {
         type: 'p',
@@ -1540,15 +1540,303 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The one to avoid is any tracker that makes you link your bank before it will help. You do not need to expose your entire transaction history to find a few subscriptions.',
+        text: 'Avoid any tracker that makes you link your bank before it will help. Finding a few subscriptions does not require your entire transaction history.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free forever for manual tracking and finds subscriptions automatically by scanning your email - no bank login, no monthly fee. Start for free or see how it compares to Rocket Money, Bobby, and the rest.',
+        text: 'Suprascribe is free forever for manual tracking and finds subscriptions automatically by scanning your email, with no bank login and no monthly fee. Start for free or see how it compares to Rocket Money, Bobby, and the rest.',
         links: [
           { text: 'Start for free', href: '/login?tab=signup' },
           { text: 'see how it compares', href: '/compare' },
         ],
+      },
+    ],
+  },
+  {
+    slug: 'track-subscriptions-automatically',
+    topics: ['tools', 'discovery'],
+    title: 'How to Track Subscriptions Automatically (Without a Spreadsheet)',
+    metaTitle: 'Track Subscriptions Automatically',
+    description:
+      'How to track subscriptions automatically instead of typing them into a spreadsheet: the three sources that do the work for you, what each one misses, and a setup that stays current with a few minutes a month.',
+    metaDescription:
+      'Track subscriptions automatically instead of keeping a spreadsheet: the three sources that do it for you, what each misses, and a setup that stays current.',
+    publishedAt: '2026-12-02',
+    readingTimeMin: 7,
+    intro:
+      'A subscription list you keep by hand is accurate on the day you make it and wrong a few weeks later. Trials convert, prices change and new sign-ups never get typed in. Tracking subscriptions automatically means letting a source that already records every charge build the list for you. Here are the three sources, what each misses, and how to set one up so it stays current.',
+    faqQuestions: [
+      'How does auto-discovery work? Does it read all my emails?',
+      'Is there a subscription tracker that does not require bank access?',
+      'Which email providers are supported?',
+    ],
+    faq: [
+      {
+        question: 'Can I track subscriptions automatically without linking my bank?',
+        answer:
+          'Yes. Email-based trackers read the receipts and renewal notices in your inbox instead of your transaction history. Every subscription sends a receipt when it starts and usually when it renews, so the inbox has the same information a bank feed has, plus the actual service name, which a bank statement often hides behind labels like APPLE.COM/BILL.',
+      },
+      {
+        question: 'Does an automatic tracker catch subscriptions I start after the first scan?',
+        answer:
+          'Only once a scan runs again. In Suprascribe you start scans yourself from the dashboard, so re-run one every month or two, or after a period when you signed up for several things. Anything new since the last scan, including trials, appears in the review list for you to confirm.',
+      },
+      {
+        question: 'What will automatic subscription tracking miss?',
+        answer:
+          'It depends on the source. Email scanning misses anything that never sent you an email, such as an old direct debit or a gym paid in person. Bank feeds miss cards and accounts you did not connect. App-store lists only show what Apple or Google bill. A twice-yearly look at your bank statement covers the gaps.',
+      },
+    ],
+    relatedSlugs: [
+      'how-to-find-all-your-subscriptions',
+      'subscription-tracker-spreadsheet-template',
+      'what-is-a-subscription-tracker',
+      'subscription-fatigue-statistics',
+    ],
+    relatedPageLinks: [
+      { href: '/subscription-tracker-without-bank-account', label: 'Tracker With No Bank Linking' },
+      { href: '/gmail-subscription-tracker', label: 'Gmail Subscription Tracker' },
+    ],
+    sections: [
+      {
+        type: 'callout',
+        text: 'TL;DR: To track subscriptions without manual entry, let a source that already records every charge build the list. Your inbox is the most complete one, because every subscription emails a receipt, and reading it needs no bank access. Connect the inbox to a tracker, review what it finds, add the few charges that never email you, and turn on renewal reminders. Re-run the scan every month or two to pick up new sign-ups.',
+      },
+      {
+        type: 'h2',
+        text: 'Why a manual list falls behind',
+      },
+      {
+        type: 'p',
+        text: 'A spreadsheet or notes list only changes when you change it. Subscriptions change on their own schedule, and each change is small enough to skip writing down. After a few months the list shows what you were paying, not what you pay now.',
+        links: [{ text: 'A spreadsheet', href: '/blog/subscription-tracker-spreadsheet-template' }],
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'What happens to a manual list when a subscription changes',
+          rowHeaders: true,
+          headers: ['What changes', 'On a manual list', 'With an automatic source'],
+          rows: [
+            [
+              'You start a free trial',
+              'Only there if you remember to add it',
+              'The welcome or receipt email is picked up',
+            ],
+            [
+              'The trial converts to paid',
+              'Still marked as free, if it is there at all',
+              'The first paid receipt shows the real price',
+            ],
+            ['The price goes up', 'Shows the old price', 'Newer receipts show the new amount'],
+            [
+              'An annual plan renews',
+              'Easy to miss, since it happens once a year',
+              'The renewal notice or receipt is found',
+            ],
+            [
+              'You sign up on a different device',
+              'Usually never added',
+              'The receipt reaches the same inbox',
+            ],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'Free trials matter most here. A trial costs nothing, so there is no reason to note it, and the charge that follows is the one people forget.',
+        links: [{ text: 'Free trials', href: '/blog/how-to-cancel-free-trial-before-charged' }],
+      },
+      {
+        type: 'h2',
+        text: 'Three sources that can track subscriptions for you',
+      },
+      {
+        type: 'p',
+        text: 'Every automatic tracker reads one of three places. They differ in what they catch, what they miss and how much access they need:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Automatic subscription tracking sources compared',
+          rowHeaders: true,
+          headers: ['Source', 'How it finds subscriptions', 'What it misses', 'Access needed'],
+          rows: [
+            [
+              'Bank feed (Rocket Money, PocketGuard)',
+              'Spots repeating charges in your transactions',
+              'Cards and accounts you did not connect; often shows APPLE.COM/BILL instead of the service',
+              'Your full transaction history, via Plaid or similar',
+            ],
+            [
+              'Email receipts (Suprascribe)',
+              'Reads receipts, renewal notices and trial emails',
+              'Anything that never emailed you, such as an old direct debit',
+              'Read access to your inbox; no bank access',
+            ],
+            [
+              'App-store lists (Apple, Google Play)',
+              'Lists what the store bills you for',
+              'Everything billed outside that store',
+              'None beyond your store account',
+            ],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'App-store lists are free and already on your phone, but they show only part of the picture. A bank feed sees every card you connect and nothing else, and it needs access to every transaction you make to find a handful of subscriptions. Email covers the most ground for the least access, because the service that bills you also emails you, whichever card or store it charges.',
+        links: [
+          {
+            text: 'App-store lists',
+            href: '/blog/how-to-track-subscriptions-on-iphone-and-android',
+          },
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'What your inbox already records',
+      },
+      {
+        type: 'p',
+        text: 'Subscription emails follow a predictable pattern across a subscription’s life. A tracker that reads them can follow each subscription from sign-up to cancellation:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Subscription emails and what each one tells a tracker',
+          rowHeaders: true,
+          headers: ['Email', 'What it tells you'],
+          rows: [
+            [
+              'Welcome or first receipt',
+              'The service, the plan, the price and when billing starts',
+            ],
+            [
+              'Trial ending notice',
+              'When a free trial is about to convert (not every service sends one)',
+            ],
+            [
+              'Renewal receipt or notice',
+              'That the subscription is still active, and its current price',
+            ],
+            ['Price change notice', 'The new amount and the date it applies'],
+            ['Cancellation confirmation', 'That the subscription has ended, and when access stops'],
+          ],
+        },
+      },
+      {
+        type: 'diagram',
+        diagram: {
+          kind: 'timeline',
+          alt: 'The life of a subscription as an automatic tracker sees it: a receipt email at sign-up, a trial ending notice from some services, a reminder from your tracker a few days before renewal, and then the renewal charge.',
+          caption: 'Each step leaves an email behind. The reminder is the step you add.',
+          data: {
+            events: [
+              {
+                date: 'Day 0',
+                label: 'You sign up or start a trial',
+                detail: 'A welcome or receipt email arrives. This is what the scan finds.',
+              },
+              {
+                date: 'Before the trial ends',
+                label: 'Trial ending notice',
+                detail: 'Some services send one. Many do not, which is why the next step matters.',
+              },
+              {
+                date: 'A few days before renewal',
+                label: 'Your tracker reminds you',
+                detail:
+                  'Suprascribe PRO emails you before each renewal date, so you can keep or cancel.',
+              },
+              {
+                date: 'Renewal date',
+                label: 'The charge',
+                detail: 'If you did nothing, this is when you pay for another month or year.',
+                emphasis: true,
+              },
+            ],
+          },
+        },
+      },
+      {
+        type: 'h2',
+        text: 'How to set up automatic tracking',
+      },
+      {
+        type: 'p',
+        text: 'With Suprascribe the setup takes about ten minutes, most of it spent reviewing the results:',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Connect the inbox where your receipts arrive. Gmail and Outlook connect through OAuth with read-only access; iCloud and other providers connect over IMAP with an app-specific password you can revoke',
+          'Run the scan. It looks only at subscription-related emails and takes a few minutes',
+          'Review the list. Confirm what is right, fix any amount our system misread, and reject anything that is not a subscription',
+          'Add the few charges that never email you, such as a gym paid by direct debit or an old standing order',
+          'Turn on renewal reminders so you get an email before each charge',
+          'Re-run the scan every month or two, or after a busy stretch of sign-ups, to pick up anything new',
+        ],
+      },
+      {
+        type: 'callout',
+        text: 'Use the inbox your receipts actually go to. Many people sign up for services with an older personal address, and a scan of a newer inbox will miss everything sent to the old one. If receipts are split across two addresses, scan both.',
+      },
+      {
+        type: 'h2',
+        text: 'What still needs you',
+      },
+      {
+        type: 'p',
+        text: 'Automatic tracking keeps the list complete and current. It cannot tell you which subscriptions are worth keeping. That part takes a few minutes a month: look at the total, and for each charge ask whether you used it in the last 30 days. Twice a year, scan your bank statement for anything that never sends email, such as direct debits, and add it by hand.',
+        links: [
+          {
+            text: 'scan your bank statement',
+            href: '/blog/how-to-find-hidden-subscriptions-bank-statement',
+          },
+        ],
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'How much upkeep each approach takes',
+          rowHeaders: true,
+          headers: ['Approach', 'Setup', 'Ongoing upkeep'],
+          rows: [
+            [
+              'Spreadsheet',
+              '30 to 90 minutes of searching',
+              'An edit for every sign-up, price change and cancellation',
+            ],
+            [
+              'Bank-linked app',
+              'A few minutes to link accounts',
+              'Low, but only covers the accounts you connected',
+            ],
+            [
+              'Email-based tracker',
+              'About ten minutes, mostly review',
+              'A re-scan every month or two, plus a twice-yearly statement check',
+            ],
+          ],
+        },
+      },
+      {
+        type: 'h2',
+        text: 'Privacy: what an email tracker can see',
+      },
+      {
+        type: 'p',
+        text: 'Connecting an inbox sounds like a lot to hand over, so it is worth knowing exactly what happens. Suprascribe gets read-only access, cannot send mail, and looks only at messages that match subscription patterns such as receipts and renewal notices. It saves the service name, price, billing cycle and dates it extracts. The emails themselves are never stored. The code is open source, so you can check this yourself.',
+        links: [{ text: 'open source', href: '/open-source-subscription-tracker' }],
+      },
+      {
+        type: 'p',
+        text: 'Compare that with a bank feed, which hands a tracker every transaction you make, including rent, salary and medical bills, to find the same handful of subscriptions.',
+      },
+      {
+        type: 'callout',
+        text: 'Suprascribe is free for unlimited manual tracking and never asks for bank access. PRO adds inbox discovery, renewal reminders and Quick Unsubscribe for a one-time payment, so the tool that tracks your subscriptions is not one more of them.',
       },
     ],
   },

@@ -7,21 +7,21 @@ export const newsAndData: BlogPost[] = [
     title: 'How much do Americans spend on subscriptions? (2025 survey)',
     metaTitle: 'US Subscription Spending: 2025 Survey',
     description:
-      'How much do Americans spend on subscriptions? A 2025 CNET survey puts it at about $1,080 a year - with roughly $200 of that wasted on services they barely use.',
+      'How much do Americans spend on subscriptions? A 2025 CNET survey puts it at about $1,080 a year, with roughly $200 of that wasted on services people barely use.',
     metaDescription:
-      'A 2025 CNET survey puts US subscription spending at about $1,080 a year - with roughly $200 of that wasted on services people barely use.',
+      'A 2025 CNET survey puts US subscription spending at about $1,080 a year, with roughly $200 of that wasted on services people barely use.',
     publishedAt: '2026-06-24',
     updatedAt: '2026-09-02',
     subscriptionEra: true,
     landingTitle: 'People waste ~$200/yr on subscriptions they never use',
     landingBlurb:
-      'Based on a survey, the average American spends $1,080 a year on subscriptions and barely touches $200 of it.',
+      'In a 2025 survey, the average American spent $1,080 a year on subscriptions and barely used $200 worth of it.',
     source: 'CNET',
     sourceLogo: '/sources_logos/cnet.svg',
     sourceUrl: 'https://www.cnet.com/tech/services-and-software/subscription-survey-2025/',
     readingTimeMin: 6,
     intro:
-      'The average American spends around $1,080 a year on subscriptions, and roughly $205 of that goes to services they rarely or never use. Those figures come from a 2025 CNET survey, and they line up with a feeling most people already have: the small monthly charges add up to a lot more than expected.',
+      'The average American spends around $1,080 a year on subscriptions, and roughly $205 of that goes to services they rarely or never use. Those figures come from a 2025 CNET survey, and they match what most people suspect about their own small monthly charges.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'What is the best free app to track subscriptions?',
@@ -31,17 +31,17 @@ export const newsAndData: BlogPost[] = [
       {
         question: 'How much does the average American spend on subscriptions per year?',
         answer:
-          'About $1,080 a year - roughly $90 a month - according to the 2025 CNET survey conducted with YouGov, which covered 2,440 Americans of whom 1,932 had paid for at least one subscription in the previous year. Around $205 of that annual total goes to services the respondents said they rarely or never use.',
+          'About $1,080 a year, or roughly $90 a month, according to the 2025 CNET survey conducted with YouGov, which covered 2,440 Americans of whom 1,932 had paid for at least one subscription in the previous year. Around $205 of that annual total goes to services the respondents said they rarely or never use.',
       },
       {
         question: 'Which subscription categories do most people pay for?',
         answer:
-          'Streaming video leads by a wide margin at 61% of respondents, followed by e-commerce memberships such as Amazon Prime and Walmart+ at 37%, and streaming music at 33%. Because each renews on its own schedule, these three are rarely reviewed together - which is how the combined total climbs without any single decision to spend more.',
+          'Streaming video leads by a wide margin at 61% of respondents, followed by e-commerce memberships such as Amazon Prime and Walmart+ at 37%, and streaming music at 33%. Each renews on its own schedule, so people rarely review the three together, and the combined total climbs without anyone deciding to spend more.',
       },
       {
         question: 'Are people actually cancelling subscriptions, or just saying they will?',
         answer:
-          'Both. In the CNET survey, 61% of respondents said they were reconsidering at least one subscription and one in four said they had already cancelled one. The appetite to cut is clearly there; what most people lack is a complete list of what they are paying for in the first place.',
+          'Both. In the CNET survey, 61% of respondents said they were reconsidering at least one subscription and one in four said they had already cancelled one. What most people lack is a complete list of what they are paying for.',
       },
     ],
     relatedSlugs: ['how-to-save-money-fast', 'subscription-fatigue', 'how-to-cancel-subscriptions'],
@@ -49,19 +49,19 @@ export const newsAndData: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: According to a 2025 CNET survey conducted with YouGov, the average American spends about $90 a month - roughly $1,080 a year - on subscriptions, and around $17 of that monthly total (about $205 a year) goes to services they barely touch. Streaming video is the most common category, and most people underestimate their own total until they add it up.',
+        text: 'TL;DR: According to a 2025 CNET survey conducted with YouGov, the average American spends about $90 a month (roughly $1,080 a year) on subscriptions, and around $17 of that monthly total (about $205 a year) goes to services they barely touch. Streaming video is the most common category.',
       },
       {
         type: 'p',
-        text: 'It is easy to dismiss any single subscription as a few dollars a month. The problem is that almost nobody has just one. CNET surveyed 2,440 Americans in 2025 in partnership with YouGov, of whom 1,932 had paid for at least one subscription in the past year, and the results put a hard number on a soft, creeping cost most households never sit down to total. The figures below are drawn from that survey.',
+        text: 'Any single subscription is a few dollars a month, but almost nobody has just one. CNET surveyed 2,440 Americans in 2025 in partnership with YouGov, of whom 1,932 had paid for at least one subscription in the past year. The figures below come from that survey.',
       },
       {
         type: 'h2',
-        text: 'What Americans Actually Spend',
+        text: 'What Americans spend',
       },
       {
         type: 'p',
-        text: 'The headline numbers are larger than most people guess for themselves. When CNET asked respondents to account for everything they pay for on a recurring basis, the averages came out like this:',
+        text: 'When CNET asked respondents to account for everything they pay for on a recurring basis, the averages came out like this:',
       },
       {
         type: 'table',
@@ -77,15 +77,15 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'That last figure is the one worth pausing on. Over $200 a year, for most people, is money leaving the account every month for something that delivers no value - not because of a single bad decision, but because forgotten subscriptions quietly renew in the background.',
+        text: 'That second row is over $200 a year paid for services people say they rarely or never use, mostly because forgotten subscriptions keep renewing.',
       },
       {
         type: 'h2',
-        text: 'Where the Money Goes',
+        text: 'Where the money goes',
       },
       {
         type: 'p',
-        text: 'The survey also mapped which categories dominate household subscription budgets. Streaming led by a wide margin, but the long tail of e-commerce memberships and music services adds up:',
+        text: 'The survey also asked which categories people pay for. Streaming video led by a wide margin, followed by e-commerce memberships and music:',
       },
       {
         type: 'table',
@@ -102,73 +102,73 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'These three categories alone explain a large share of the monthly total, and because each one auto-renews on its own schedule, they are rarely reviewed together. That is precisely how the bill creeps upward without any single moment where someone decided to spend more.',
+        text: 'These three categories account for a large share of the monthly total. Each one auto-renews on its own schedule, so they are rarely reviewed together, and the bill creeps up without anyone deciding to spend more.',
       },
       {
         type: 'h2',
-        text: 'People Are Already Cutting Back',
+        text: 'People are already cutting back',
       },
       {
         type: 'p',
-        text: 'The CNET survey found that subscription fatigue is translating into action. With economic pressure on household budgets, 61% of respondents said they were reconsidering at least one subscription, and one in four said they had already cancelled one. The appetite to trim is clearly there - what most people lack is a clear, complete picture of what they are paying for in the first place.',
+        text: 'With household budgets under pressure, 61% of respondents said they were reconsidering at least one subscription, and one in four said they had already cancelled one. What most people lack is a complete picture of what they are paying for in the first place.',
       },
       {
         type: 'h2',
-        text: 'How to Audit Your Own Subscriptions',
+        text: 'How to audit your own subscriptions',
       },
       {
         type: 'p',
-        text: 'The survey numbers are averages, but the only ones that matter are yours. A short audit usually surfaces at least one or two charges worth cutting. Work through it in order:',
+        text: 'The survey numbers are averages, and yours could be higher or lower. A short audit usually turns up at least one or two charges worth cutting. Work through it in order:',
       },
       {
         type: 'ol',
         items: [
-          'List every recurring charge you have - check email receipts and bank statements, or use a tracker so nothing slips through',
+          'List every recurring charge you have from email receipts and bank statements, or use a tracker so nothing slips through',
           'Convert each one to a monthly cost and add them up to get your real total',
-          'For each subscription ask: did I actually use this in the last 30 days?',
+          'For each subscription ask: did I use this in the last 30 days?',
           'For the ones you did not: will I realistically use it in the next 30 days?',
           'Cancel everything that fails both questions',
         ],
       },
       {
         type: 'callout',
-        text: 'Be honest at step 3. "I might watch it one day" is not the same as using a service. If it sat untouched for a month, it will probably sit untouched for the next one - and that is exactly the $205-a-year category the CNET survey identified.',
+        text: 'Be honest at step 3. "I might watch it one day" is not the same as using a service. If it sat untouched for a month, it will probably sit untouched for the next one too. Those are the charges behind the $205 a year in the CNET survey.',
       },
       {
         type: 'h2',
-        text: 'Stop Paying for the Ones You Forgot',
+        text: 'Stop paying for the ones you forgot',
       },
       {
         type: 'p',
-        text: 'The reason these costs accumulate is that each subscription is forgettable on its own. The fix is a single live list of every service, what it costs, and when it renews - so the total is always visible and every renewal is a conscious choice rather than a surprise charge. Suprascribe is free for manual tracking with no bank access required. The PRO upgrade adds automatic email discovery to surface subscriptions you have forgotten, plus renewal reminders that email you before each charge so you can decide to keep or cancel in time.',
+        text: 'Each subscription is easy to forget on its own, which is why the costs pile up. A single live list of every service, what it costs, and when it renews keeps the total visible and gives you a chance to decide before each charge. Suprascribe is free for manual tracking with no bank access required. The PRO upgrade adds automatic email discovery to find subscriptions you have forgotten, plus renewal reminders that email you before each charge so you can keep or cancel in time.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe PRO is a one-time payment, not another monthly fee. You should not have to pay a recurring subscription just to keep your other recurring subscriptions under control.',
+        text: 'Suprascribe PRO is a one-time payment. You should not need another recurring subscription to keep your other ones under control.',
       },
     ],
   },
   {
     slug: 'car-feature-subscriptions',
     topics: ['data', 'policy'],
-    title: 'Car feature subscriptions: BMW dropped the fee, not the model',
+    title: 'Car feature subscriptions: BMW dropped the heated-seat fee but kept the model',
     metaTitle: 'Car Feature Subscriptions Explained',
     description:
-      'Car feature subscriptions arrived when BMW charged £15 a month to switch on heated seats already fitted to your car. It backed down on that one - and stayed committed to selling car features after you have bought the car.',
+      'Car feature subscriptions arrived when BMW charged £15 a month to switch on heated seats already fitted to your car. BMW later dropped that fee but is still committed to selling car features after you have bought the car.',
     metaDescription:
-      'BMW charged for heated seats already fitted to the car, then backed down. Car feature subscriptions did not go away - here is where they stand in 2026.',
+      'BMW charged for heated seats already fitted to the car, then backed down. Car feature subscriptions are still spreading. Here is where they stand in 2026.',
     publishedAt: '2026-07-16',
     updatedAt: '2026-09-02',
     subscriptionEra: true,
     landingTitle: 'Even your car is becoming a subscription',
     landingBlurb:
-      'BMW dropped the £15 a month heated seat fee. It did not drop the model - and the rest of the industry is heading the same way.',
+      'BMW dropped the £15 a month heated seat fee but kept selling features after purchase, and the rest of the industry is heading the same way.',
     source: 'BBC',
     sourceLogo: '/sources_logos/bbc.svg',
     sourceUrl: 'https://www.bbc.com/news/technology-62142208',
     readingTimeMin: 6,
     intro:
-      'BMW once offered UK drivers a £15 per month subscription to turn on the heated front seats already fitted to their cars. That specific fee is gone - the backlash worked. What did not go anywhere is the business model behind it, and BMW is far from the only manufacturer committed to it.',
+      'BMW once offered UK drivers a £15 per month subscription to turn on the heated front seats already fitted to their cars. The backlash killed that fee, but the business model behind it is still there, and BMW is far from the only manufacturer using it.',
     faqQuestions: [
       'How do I find all my subscriptions?',
       'How do I cancel a subscription I forgot about?',
@@ -177,7 +177,7 @@ export const newsAndData: BlogPost[] = [
       {
         question: 'Does BMW still charge a subscription for heated seats?',
         answer:
-          'No. BMW withdrew the \u00a315-a-month UK heated-seat fee after the backlash, and heated seats are not sold as a subscription today. What it did not withdraw is the ConnectedDrive store behind it - BMW told The Drive it remains "fully committed" to selling features after a car has been purchased.',
+          'No. BMW withdrew the £15-a-month UK heated-seat fee after the backlash, and heated seats are not sold as a subscription today. It kept the ConnectedDrive store behind it: BMW told The Drive it remains "fully committed" to selling features after a car has been purchased.',
       },
       {
         question: 'Which car features are commonly sold as subscriptions?',
@@ -187,7 +187,7 @@ export const newsAndData: BlogPost[] = [
       {
         question: "Why don't car subscriptions show up when I check my subscriptions?",
         answer:
-          'Because they are billed by the manufacturer, not through an app store. They never appear in your Apple or Google Play subscription lists - the two places most people check - and they are often charged annually or bundled into a manufacturer account, so they skip a three-month statement scan too. They are also attached to a purchase you mentally filed as finished, so you are not looking for them.',
+          'Because they are billed by the manufacturer, not through an app store. They never appear in your Apple or Google Play subscription lists, which are the two places most people check, and they are often charged annually or bundled into a manufacturer account, so a three-month statement scan misses them too. They are also attached to a purchase you think of as finished, so you are not looking for them.',
       },
     ],
     relatedSlugs: [
@@ -199,35 +199,35 @@ export const newsAndData: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: BMW charged UK drivers £15 per month to activate heated front seats that were already installed in the car, sold through its ConnectedDrive online store. After the backlash it dropped that fee - heated seats are not a subscription any more. But BMW told The Drive it remains "fully committed" to selling features after purchase through the same platform, and anything requiring a data package will likely carry a recurring charge. Tesla has moved Full Self-Driving to a subscription, GM has billed for OnStar since the 1990s, and most semi-autonomous driving software now comes with a monthly fee.',
+        text: 'TL;DR: BMW charged UK drivers £15 per month to activate heated front seats that were already installed in the car, sold through its ConnectedDrive online store. After the backlash it dropped that fee, and heated seats are not a subscription any more. But BMW told The Drive it remains "fully committed" to selling features after purchase through the same platform, and anything requiring a data package will likely carry a recurring charge. Tesla has moved Full Self-Driving to a subscription, GM has billed for OnStar since the 1990s, and most semi-autonomous driving software now comes with a monthly fee.',
       },
       {
         type: 'p',
-        text: 'A car used to be the clearest example of a thing you buy once. You pay, you own it, the hardware is yours. That assumption is quietly being unwound. The hardware still ships in the vehicle - the question is now whether you are allowed to use it without a monthly payment.',
+        text: 'A car used to be the clearest example of something you buy once: you pay, and the hardware is yours. That is changing. The hardware still ships in the vehicle, but whether you can use it without a monthly payment is now up to the manufacturer.',
       },
       {
         type: 'h2',
-        text: 'The Fee That Made Everyone Notice',
+        text: 'The fee that made everyone notice',
       },
       {
         type: 'p',
-        text: 'BMW offered UK owners a £15 per month subscription to switch on their heated front seats, activated remotely through the ConnectedDrive online store with no dealer visit needed. The seats, the elements, the wiring - all of it shipped in the car regardless. As The Verge put it at the time, owners already had every necessary component, and BMW had simply placed a software block on the functionality that buyers then paid to remove. The Register was blunter: it may feel like buying a mug and having to rent the handle.',
+        text: 'BMW offered UK owners a £15 per month subscription to switch on their heated front seats, activated remotely through the ConnectedDrive online store with no dealer visit needed. The seats, the heating elements and the wiring all shipped in the car regardless. As The Verge put it at the time, owners already had every necessary component, and BMW had placed a software block on the functionality that buyers then paid to remove. The Register was blunter: it may feel like buying a mug and having to rent the handle.',
       },
       {
         type: 'p',
-        text: 'BMW told the BBC that "where heated seats, or any feature available in the ConnectedDrive store have been purchased when a customer vehicle is ordered, no subsequent subscription or payment is necessary", and framed the store as flexibility - owners who change their minds after purchase can add features later, second-hand buyers can add features the original owner did not choose, and short-term trials let you test before committing.',
+        text: 'BMW told the BBC that "where heated seats, or any feature available in the ConnectedDrive store have been purchased when a customer vehicle is ordered, no subsequent subscription or payment is necessary". It presented the store as flexibility: owners who change their minds after purchase can add features later, second-hand buyers can add features the original owner did not choose, and short-term trials let you test before committing.',
       },
       {
         type: 'p',
-        text: 'The objection was never really about £15. It was about what the charge implies - that a switch physically present in something you own can be disabled at the factory and rented back to you. Kurt Opsahl, then general counsel of the Electronic Frontier Foundation, put it as a repair question: a seat heater blocked by software is broken, and the owner should have the right to fix their seats.',
+        text: 'The objection was about what the charge implied more than the £15 itself: a switch physically present in something you own could be disabled at the factory and rented back to you. Kurt Opsahl, then general counsel of the Electronic Frontier Foundation, put it as a repair question: a seat heater blocked by software is broken, and the owner should have the right to fix their seats.',
       },
       {
         type: 'h2',
-        text: 'BMW Dropped the Fee, Not the Model',
+        text: 'What BMW dropped, and what it kept',
       },
       {
         type: 'p',
-        text: 'The backlash worked, in the narrow sense. BMW backed down on heated seats, and they are not sold as a subscription today. It is tempting to file that away as a win. It was not, really - what got withdrawn was the single example that made the model impossible to ignore, not the model itself.',
+        text: 'The backlash worked in a narrow sense. BMW backed down on heated seats, and they are not sold as a subscription today. But BMW only withdrew the one example that made the model impossible to ignore. The model itself stayed.',
       },
       {
         type: 'p',
@@ -235,19 +235,19 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: '"Retroactively" is doing a lot of work in that sentence. It means the feature set of your car is no longer settled at the point of sale - it stays open, indefinitely, as a place to sell you something. And the dividing line BMW now works to is a practical one: if a feature needs a data connection of some kind, it will probably carry a recurring fee. BMW says its customers are already comfortable subscribing to that sort of add-on.',
+        text: '"Retroactively" matters in that sentence. It means the feature set of your car is no longer settled at the point of sale and stays open, indefinitely, as a place to sell you something. BMW now draws the line at data: if a feature needs a data connection of some kind, it will probably carry a recurring fee. BMW says its customers are already comfortable subscribing to that sort of add-on.',
       },
       {
         type: 'p',
-        text: 'That is the shape the model settled into everywhere. Physical hardware held behind a paywall produces an obvious moment of outrage. Data-dependent and connected features do not, because there is no switch you can point at and say you already paid for it. The charge just appears, and it keeps appearing.',
+        text: 'The model has settled into that shape across the industry. Physical hardware held behind a paywall causes outrage, because people can point at a switch they already paid for. Connected features that depend on data do not, so the charge appears and keeps appearing with little complaint.',
       },
       {
         type: 'h2',
-        text: 'It Is Not Just BMW',
+        text: 'It is not just BMW',
       },
       {
         type: 'p',
-        text: 'Treating this as one company misreading its customers misses the pattern. Manufacturers and dealers have always made money after the sale, mostly through maintenance - and electric cars need far less of it. Recurring software revenue is what fills that gap, which is why the direction is industry-wide:',
+        text: 'Manufacturers and dealers have always made money after the sale, mostly through maintenance, and electric cars need far less of it. Recurring software revenue fills that gap, which is why the shift is industry-wide:',
       },
       {
         type: 'table',
@@ -256,7 +256,7 @@ export const newsAndData: BlogPost[] = [
           rowHeaders: true,
           headers: ['Carmaker', 'What became a subscription'],
           rows: [
-            ['BMW', 'Heated front seats, £15/month in the UK - later withdrawn'],
+            ['BMW', 'Heated front seats, £15/month in the UK (later withdrawn)'],
             ['Tesla', 'Full Self-Driving, previously sold as a one-time upgrade'],
             ['GM', 'OnStar membership fees, since the mid-1990s'],
             ['Most manufacturers', 'Semi-autonomous driving software, usually after a free trial'],
@@ -266,20 +266,20 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'When every major player moves the same way, opting out stops being a choice you make between brands. It becomes a condition of buying a car at all.',
+        text: 'When every major player moves the same way, you cannot avoid it by choosing a different brand.',
       },
       {
         type: 'h2',
-        text: 'What This Means for Your Monthly Total',
+        text: 'What this means for your monthly total',
       },
       {
         type: 'p',
-        text: 'The practical problem is not the price of any one car feature. It is that recurring charges are now arriving from categories that never had them, and those charges are much harder to see than the ones you are used to.',
+        text: 'Recurring charges are now arriving from categories that never had them, and they are much harder to spot than the subscriptions you are used to. That matters more than the price of any one car feature.',
       },
       {
         type: 'ul',
         items: [
-          'Car feature subscriptions do not appear in your Apple or Google Play subscription list - the two places most people think to check',
+          'Car feature subscriptions do not appear in your Apple or Google Play subscription list, which are the two places most people think to check',
           'They are often billed annually or bundled into a manufacturer account, so they skip the monthly statement scan entirely',
           'They are attached to a purchase you mentally filed as finished years ago, so you are not looking for them',
           'The same logic is spreading to appliances, software and hardware you assumed you owned outright',
@@ -287,19 +287,19 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'This is how subscription creep actually works. Nobody sits down and decides to spend more every month. The total rises because each individual charge is small, defensible, and invisible from wherever you happen to be looking.',
+        text: 'Nobody sits down and decides to spend more every month. The total rises because each charge is small, easy to justify, and invisible from wherever you happen to be looking.',
       },
       {
         type: 'h2',
-        text: 'Get the Full Picture Back',
+        text: 'Get the full picture back',
       },
       {
         type: 'p',
-        text: 'You cannot opt out of an industry-wide shift in how products are sold. You can refuse to lose track of what it is costing you. The defence is the same as it has always been: one live list of every recurring charge, what it costs, and when it renews - so that each renewal is a decision you make rather than a line you discover later. Suprascribe is free for manual tracking with no bank access required. The PRO upgrade scans your inbox for the charges you have forgotten, including the ones that never show up in an app store, and reminds you before each renewal.',
+        text: 'You cannot opt out of an industry-wide shift in how products are sold, but you can keep track of what it costs you. That means one live list of every recurring charge, what it costs, and when it renews, so each renewal is a decision you make instead of a line you discover later. Suprascribe is free for manual tracking with no bank access required. The PRO upgrade scans your inbox for the charges you have forgotten, including ones that never show up in an app store, and reminds you before each renewal.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe will never be a subscription. PRO is a one-time payment - because paying a monthly fee to keep track of your monthly fees is exactly the problem, not the fix.',
+        text: 'Suprascribe will never be a subscription. PRO is a one-time payment, because paying a monthly fee to keep track of your monthly fees would be the same problem again.',
       },
     ],
   },
@@ -317,14 +317,14 @@ export const newsAndData: BlogPost[] = [
     subscriptionEra: true,
     landingTitle: 'The price you signed up for was never the price',
     landingBlurb:
-      'Netflix raised every US plan in March 2026 - the second hike in under two years. Each rise is small enough to ignore.',
+      'Netflix raised every US plan in March 2026, the second hike in under two years. Each rise is small enough to ignore.',
     source: 'CNBC',
     sourceLogo: '/sources_logos/cnbc.svg',
     sourceUrl:
       'https://www.cnbc.com/2026/03/26/netflix-raises-prices-across-all-streaming-plans.html',
     readingTimeMin: 5,
     intro:
-      'In March 2026 Netflix raised the price of every single US plan - the second increase in under two years. The number you agreed to when you signed up was never a fixed price. It was a starting point, and it moves without you.',
+      'In March 2026 Netflix raised the price of every US plan, the second increase in under two years. The price you agreed to when you signed up was a starting point, and Netflix can move it without asking you.',
     faqQuestions: [
       'How do renewal reminders work?',
       'How do I cancel a subscription I forgot about?',
@@ -338,12 +338,12 @@ export const newsAndData: BlogPost[] = [
       {
         question: 'How often does Netflix raise its prices?',
         answer:
-          'The March 2026 increase was the second in under two years, following one in early 2025. There is no fixed schedule - the point is that a subscription is an open-ended agreement that can be repriced while you are inside it, and the default runs toward paying the new price unless you act.',
+          'The March 2026 increase was the second in under two years, following one in early 2025. There is no fixed schedule. A subscription is an open-ended agreement that can be repriced while you are inside it, and unless you act, you pay the new price.',
       },
       {
         question: 'What should I do when a subscription raises its price?',
         answer:
-          'Treat the notification as the decision point it is meant not to be. Ask one question: would you sign up today at the new price? If the answer is no, cancel - a price rise is the natural moment to re-evaluate, which is exactly why the email announcing it is written to be forgettable.',
+          'Ask one question: would you sign up today at the new price? If the answer is no, cancel. A price rise is a natural moment to re-evaluate, and the email announcing it is easy to skim past, so read it properly.',
       },
     ],
     relatedSlugs: [
@@ -359,15 +359,14 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Nobody cancels over two dollars. That is precisely why this works. A price rise small enough to shrug at, applied to a service you have already integrated into your evenings, is not a decision point - it is a notification you skim and forget. Repeat that across every subscription you hold and the arithmetic stops being trivial.',
+        text: 'Nobody cancels over two dollars, which is why small price rises work. On a service you already watch most evenings, the increase arrives as a notification you skim and forget. Across every subscription you hold, those small rises add up.',
       },
       {
         type: 'diagram',
         diagram: {
           kind: 'timeline',
           alt: 'Netflix raised US prices in early 2025 and again on 26 March 2026. Existing subscribers were charged the new rate from their own next billing date, which falls at a different time for almost everyone.',
-          caption:
-            'Two increases in under two years, each arriving as a notification rather than a decision.',
+          caption: 'Two increases in under two years, each arriving as a notification.',
           data: {
             events: [
               { date: 'Early 2025', label: 'The previous price increase' },
@@ -389,7 +388,7 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The New Prices',
+        text: 'The new prices',
       },
       {
         type: 'p',
@@ -410,23 +409,23 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'The changes took effect for new users on 26 March 2026. Existing subscribers were notified in advance of their own billing cycles, which means the charge landed at a different time for almost everyone - and rarely at a moment when anyone was thinking about it.',
+        text: 'The changes took effect for new users on 26 March 2026. Existing subscribers were notified in advance of their own billing cycles, so the charge landed at a different time for almost everyone, and rarely when anyone was thinking about it.',
       },
       {
         type: 'h2',
-        text: 'Twice in Two Years',
+        text: 'Twice in two years',
       },
       {
         type: 'p',
-        text: 'This was the second Netflix price increase in less than two years, following an adjustment in early 2025. That cadence is the part worth noticing. A subscription is not a purchase with a price; it is an open-ended agreement that can be repriced while you are inside it.',
+        text: 'This was the second Netflix price increase in less than two years, following an adjustment in early 2025. A subscription is an open-ended agreement, and the provider can reprice it while you are inside it.',
       },
       {
         type: 'p',
-        text: 'Compare it to buying anything else. If a product costs more next year, you decide whether to buy it at the new price. With a subscription the default runs the other way: the new price is charged unless you take action to stop it. Inertia is not a side effect of the model. It is the business case.',
+        text: 'With most purchases, if the price goes up next year, you decide whether to buy at the new price. A subscription works the other way: the new price is charged unless you act to stop it, and subscription businesses count on most people not acting.',
       },
       {
         type: 'h2',
-        text: 'Why This Keeps Happening',
+        text: 'Why this keeps happening',
       },
       {
         type: 'p',
@@ -434,45 +433,45 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'But the reasoning matters less than the structure. As long as revenue can be raised by adjusting a number that millions of people have already agreed to pay indefinitely, that number will keep being adjusted. Every subscription service you hold faces the same incentive, and most of them will act on it.',
+        text: 'As long as revenue can be raised by adjusting a number that millions of people have already agreed to pay indefinitely, that number will keep going up. Every subscription service you hold has the same incentive, and most of them will act on it.',
       },
       {
         type: 'h2',
-        text: 'The Compounding Problem',
+        text: 'How small rises add up',
       },
       {
         type: 'p',
-        text: 'A $2 rise on one service is genuinely nothing. That is the whole trick. You are not holding one service - you are holding a dozen, each raising prices on its own schedule, each individually too small to trigger a reaction.',
+        text: 'A $2 rise on one service barely matters. But most people hold a dozen or so services, each raising prices on its own schedule, and each rise is too small to trigger a reaction.',
       },
       {
         type: 'p',
-        text: 'A few dollars a month across a dozen services is a few hundred dollars a year, and it arrives without a single moment where anyone chose to spend more. This is the same mechanism behind the roughly $205 a year that the average American spends on subscriptions they barely use - small amounts, invisible individually, significant in aggregate.',
+        text: 'A few dollars a month across a dozen services is a few hundred dollars a year, and nobody ever chose to spend it. The same mechanism produces the roughly $205 a year that the average American spends on subscriptions they barely use.',
       },
       {
         type: 'h2',
-        text: 'What to Do About It',
+        text: 'What to do about it',
       },
       {
         type: 'p',
-        text: 'You cannot stop services from repricing. You can make sure a price rise reaches you as a decision instead of a statement line you notice months later:',
+        text: 'You cannot stop services from repricing, but you can make sure you hear about a price rise in time to decide, instead of spotting it on a statement months later:',
       },
       {
         type: 'ol',
         items: [
-          'List every recurring charge you have, with its current price - not the price you remember signing up at',
+          'List every recurring charge you have, with its current price (not the price you remember signing up at)',
           'Add them up. The total is almost always higher than the number in your head',
           'For each one, ask whether you would sign up today at the price you are now paying',
-          'Set a reminder before each renewal date so the charge arrives as a choice, not a surprise',
-          'Cancel anything that failed step three - a price rise is the natural moment to re-evaluate, which is exactly why the notification is designed to be forgettable',
+          'Set a reminder before each renewal date so you get to decide before the charge',
+          'Cancel anything that failed step three. A price rise is a natural moment to re-evaluate',
         ],
       },
       {
         type: 'p',
-        text: 'Suprascribe is free for manual tracking, with no bank access required. The PRO upgrade scans your inbox to surface the subscriptions you have forgotten and sends renewal reminders before each charge, so repricing gets caught at the moment you can still do something about it.',
+        text: 'Suprascribe is free for manual tracking, with no bank access required. The PRO upgrade scans your inbox to find the subscriptions you have forgotten and sends renewal reminders before each charge, so you catch a price rise while you can still act on it.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe PRO is a one-time payment and will never be a subscription. Your price will not quietly go up in two years, because there is no recurring price to raise.',
+        text: 'Suprascribe PRO is a one-time payment and will never be a subscription, so there is no recurring price for us to raise.',
       },
     ],
   },
@@ -482,7 +481,7 @@ export const newsAndData: BlogPost[] = [
     title: 'The FTC "Click-to-Cancel" rule in 2026: what protects you now',
     metaTitle: 'FTC Click-to-Cancel Rule: 2026 Status',
     description:
-      'The FTC’s Click-to-Cancel rule was finalized, struck down, and revived. Here is where it actually stands in 2026 and how to force a cancellation a company is stalling.',
+      'The FTC Click-to-Cancel rule was finalized, struck down, and revived. Here is where it stands in 2026 and how to force a cancellation a company is stalling.',
     metaDescription:
       'The FTC Click-to-Cancel rule was finalized, struck down, and revived. Where it stands in 2026, and how to force a cancellation a company is stalling.',
     publishedAt: '2026-07-26',
@@ -492,7 +491,7 @@ export const newsAndData: BlogPost[] = [
       'https://www.ftc.gov/news-events/news/press-releases/2024/10/federal-trade-commission-announces-final-click-cancel-rule-making-it-easier-consumers-end-recurring',
     readingTimeMin: 6,
     intro:
-      'The idea behind Click-to-Cancel is simple and hard to argue with: cancelling should be as easy as signing up. The rule to enforce that was finalized, then struck down before it ever took effect, and is now being revived. Here is what it means for you in 2026 - and what actually protects you today.',
+      'Click-to-Cancel says cancelling should be as easy as signing up. The rule was finalized, then struck down before it ever took effect, and is now being revived. Here is what it means for you in 2026 and what protects you today.',
     faqQuestions: [
       'How do I cancel a subscription I forgot about?',
       'Is there a subscription tracker that does not require bank access?',
@@ -506,7 +505,7 @@ export const newsAndData: BlogPost[] = [
       {
         question: 'Why was the Click-to-Cancel rule struck down?',
         answer:
-          'On procedural grounds, not on the merits. The court found the FTC had skipped a required economic-impact analysis. It did not rule that companies are entitled to obstructive cancellation flows - which is why the FTC was able to restart the process with the analysis the court demanded.',
+          'On procedural grounds. The court found the FTC had skipped a required economic-impact analysis. It did not rule that companies are entitled to obstructive cancellation flows, which is why the FTC could restart the process with the analysis the court demanded.',
       },
       {
         question: 'What can I do if a company refuses to let me cancel?',
@@ -523,23 +522,23 @@ export const newsAndData: BlogPost[] = [
     sections: [
       {
         type: 'callout',
-        text: 'TL;DR: The FTC finalized the Click-to-Cancel rule in October 2024, but a federal appeals court vacated it in 2025 before enforcement began, on procedural grounds. In March 2026 the FTC began the process of reviving it. It is not currently enforceable as a standalone rule - but ROSCA, the FTC’s deceptive-practices authority, and state auto-renewal laws still protect you.',
+        text: 'TL;DR: The FTC finalized the Click-to-Cancel rule in October 2024, but a federal appeals court vacated it in 2025 before enforcement began, on procedural grounds. In March 2026 the FTC began the process of reviving it. It is not currently enforceable as a standalone rule, but ROSCA, the FTC’s authority over deceptive practices, and state auto-renewal laws still protect you.',
       },
       {
         type: 'p',
-        text: 'You have almost certainly hit the pattern the rule was written to kill: a service you signed up for in two clicks that suddenly requires a phone call, a retention agent, and a "call during business hours" wall to leave. Click-to-Cancel was the federal answer to that. Its bumpy path tells you a lot about the state of subscription regulation.',
+        text: 'You have probably hit the pattern the rule was written to stop: a service you joined in two clicks that suddenly wants a phone call, a retention agent, and a "call during business hours" wall before you can leave. Click-to-Cancel was the federal answer to that, and its bumpy path says a lot about the state of subscription regulation.',
       },
       {
         type: 'h2',
-        text: 'What the Rule Was Meant to Do',
+        text: 'What the rule was meant to do',
       },
       {
         type: 'p',
-        text: 'The core principle was symmetry: cancelling had to be at least as easy as signing up. If you could subscribe online without talking to anyone, you had to be able to cancel the same way - no phone-only cancellation, no maze of retention screens, no hidden cancel page. It also required clear consent and upfront disclosure of terms before billing.',
+        text: 'The core principle was symmetry: cancelling had to be at least as easy as signing up. If you could subscribe online without talking to anyone, you had to be able to cancel the same way, without a phone-only process, a maze of retention screens or a hidden cancel page. It also required clear consent and upfront disclosure of terms before billing.',
       },
       {
         type: 'h2',
-        text: 'The Timeline: Finalized, Vacated, Revived',
+        text: 'The timeline: finalized, vacated, revived',
       },
       {
         type: 'diagram',
@@ -557,7 +556,7 @@ export const newsAndData: BlogPost[] = [
                 date: '2025',
                 label: 'A federal appeals court vacates it',
                 detail:
-                  'Before enforcement began, on the grounds that the FTC skipped a required economic-impact analysis - a procedural defect, not a rejection of the idea.',
+                  'Before enforcement began, on the grounds that the FTC skipped a required economic-impact analysis. The defect was procedural, and the court did not reject the idea.',
                 emphasis: true,
               },
               {
@@ -572,15 +571,15 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'callout',
-        text: 'The rule falling was procedural, not philosophical. The court did not say companies are allowed to trap you - it said the FTC had to show its economic homework first.',
+        text: 'The rule fell on procedure. The court did not say companies are allowed to trap you; it said the FTC had to show its economic analysis first.',
       },
       {
         type: 'h2',
-        text: 'What Protects You Right Now',
+        text: 'What protects you right now',
       },
       {
         type: 'p',
-        text: 'Even without Click-to-Cancel in force, you are not unprotected. Several overlapping rules still apply:',
+        text: 'Even without Click-to-Cancel in force, several overlapping rules still apply:',
       },
       {
         type: 'table',
@@ -603,7 +602,7 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'How to Force a Cancellation a Company Is Stalling',
+        text: 'How to force a cancellation a company is stalling',
       },
       {
         type: 'p',
@@ -621,15 +620,333 @@ export const newsAndData: BlogPost[] = [
       },
       {
         type: 'h2',
-        text: 'The Real Lesson',
+        text: 'Why tracking still matters',
       },
       {
         type: 'p',
-        text: 'The takeaway is not that the law will save you on a predictable schedule - it is that "easy to cancel" is still not guaranteed, so the burden of noticing stays with you. The subscriptions that cost you the most are the ones you forgot you had, because you never reach the cancellation flow at all. Regulation cannot fix what you are not tracking.',
+        text: 'The law will not save you on a predictable schedule, and easy cancellation is still not guaranteed, so noticing the charge is still your job. The subscriptions that cost you the most are the ones you forgot you had, because you never reach the cancellation flow at all.',
       },
       {
         type: 'callout',
-        text: 'Suprascribe is free for manual subscription tracking - no bank access required. PRO scans your inbox to surface the subscriptions you have forgotten and reminds you before each renewal, as a one-time payment. The best defence against a hard cancellation is knowing the charge exists before it renews.',
+        text: 'Suprascribe is free for manual subscription tracking and needs no bank access. PRO, a one-time payment, scans your inbox to find the subscriptions you have forgotten and reminds you before each renewal, so you know a charge exists before it renews.',
+      },
+    ],
+  },
+  {
+    slug: 'subscription-fatigue-statistics',
+    topics: ['data', 'money'],
+    title: 'Subscription fatigue statistics 2026: why people are cancelling more',
+    metaTitle: 'Subscription Fatigue Statistics 2026',
+    description:
+      'Subscription fatigue statistics for 2026: 41% of consumers report it, 74% say recurring charges are easy to forget, and video streaming has the highest cancellation rate. What the numbers mean for your own bills.',
+    metaDescription:
+      'Subscription fatigue statistics for 2026: 41% report it, 74% say recurring charges are easy to forget, and streaming leads cancellations.',
+    publishedAt: '2026-12-02',
+    source: 'TechRT',
+    sourceUrl: 'https://techrt.com/subscription-fatigue-statistics/',
+    readingTimeMin: 8,
+    intro:
+      'About four in ten consumers now say they have subscription fatigue, and nearly three in four say recurring charges are easy to forget. These figures come from TechRT’s 2026 roundup of subscription fatigue statistics, which pulls together surveys from CivicScience, Omni Calculator, Cleeng, Frisbii and others. Here are the numbers that matter for your own bills.',
+    faqQuestions: [
+      'How much does the average person spend on subscriptions?',
+      'How do I find all my subscriptions?',
+      'How do I cancel a subscription I forgot about?',
+    ],
+    faq: [
+      {
+        question: 'What percentage of people have subscription fatigue?',
+        answer:
+          'About 41% of consumers report subscription fatigue, according to the figures collected in TechRT’s 2026 roundup. The share is far higher among younger streaming subscribers: the same roundup puts it at 87% for Gen Z streaming users, though it does not say which survey that figure comes from.',
+      },
+      {
+        question: 'Which subscriptions do people cancel most often?',
+        answer:
+          'Video streaming, by a clear margin. The roundup reports a 39% cancellation rate for video streaming, followed by fitness apps at 31%, gaming at 27%, music streaming at 24% and SaaS or productivity tools at 22%. Streaming is also where people hold the most overlapping services, at an average of 2.9 paid services per US streaming household.',
+      },
+      {
+        question: 'Why do people keep subscriptions they say they are tired of?',
+        answer:
+          'Mostly because they use them. In Omni Calculator research cited by TechRT, 57% of people said daily or near-daily use was the main reason they stayed subscribed, and only 13% named cost savings. The subscriptions that cause fatigue tend to be the ones that are not used daily, which are also the easiest to forget.',
+      },
+      {
+        question: 'How reliable are subscription fatigue statistics?',
+        answer:
+          'Treat single averages with caution. Roundups like TechRT’s combine surveys with different samples, countries and definitions of a subscription, and some figures conflict: the same page puts US monthly subscription spending anywhere from $219 to over $300. Percentages from a named survey, such as the CivicScience or Frisbii figures, are more dependable than unattributed totals.',
+      },
+    ],
+    relatedSlugs: [
+      'subscription-fatigue',
+      'how-much-americans-spend-on-subscriptions',
+      'netflix-price-increase-2026',
+      'track-subscriptions-automatically',
+    ],
+    relatedPageLinks: [
+      { href: '/subscription-cost-calculator', label: 'Subscription Cost Calculator' },
+      { href: '/free-subscription-tracker', label: 'Free Subscription Tracker' },
+    ],
+    sections: [
+      {
+        type: 'callout',
+        text: 'TL;DR: TechRT’s 2026 roundup puts subscription fatigue at 41% of consumers. 74% say recurring charges are easy to forget, 42% are paying for a subscription they no longer use, and 31% have lost track of at least one. Video streaming has the highest cancellation rate at 39%. People keep the services they use daily and drop the rest, but only once they notice them.',
+      },
+      {
+        type: 'p',
+        text: 'Subscription fatigue is the point where the number of recurring charges stops feeling manageable. The statistics below show how common that has become, which services people drop first, and why so many charges keep running after people have stopped using them. Most figures come from TechRT’s 2026 roundup; where the roundup credits a named study, that study is named here too.',
+      },
+      {
+        type: 'h2',
+        text: 'Subscription fatigue at a glance',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Headline subscription fatigue statistics, TechRT 2026 roundup',
+          rowHeaders: true,
+          headers: ['Statistic', 'Share of consumers'],
+          rows: [
+            ['Report subscription fatigue', '41%'],
+            ['Say recurring charges are easy to forget', '74%'],
+            ['Cancelled at least one subscription in the past year', '47%'],
+            ['Cancel after a price increase', '44%'],
+            ['Pay for a subscription they no longer use', '42%'],
+            ['Have lost track of at least one active subscription', '31%'],
+            ['Subscribed to at least one service by accident', 'About 29%'],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'The gap between the second and last rows is the interesting part. Almost three quarters of people say charges are easy to forget, but under a third admit to having lost track of one. People who have forgotten a subscription usually do not know it yet, so the true share is probably higher than 31%.',
+      },
+      {
+        type: 'callout',
+        text: 'The roundup also reports 52% for the share of people who cancelled a subscription in the past year, and US monthly subscription spending anywhere from $219 to over $300. Surveys define a subscription differently, so treat any single average with caution. The 2025 CNET survey, which counts consumer subscriptions only, put it at about $90 a month.',
+        links: [
+          {
+            text: 'The 2025 CNET survey',
+            href: '/blog/how-much-americans-spend-on-subscriptions',
+          },
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'Which subscriptions people cancel most',
+      },
+      {
+        type: 'p',
+        text: 'Cancellation rates differ a lot by category. Entertainment goes first, and work tools go last:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Subscription cancellation rate by category',
+          rowHeaders: true,
+          headers: ['Category', 'Cancellation rate'],
+          rows: [
+            ['Video streaming', '39%'],
+            ['Fitness apps', '31%'],
+            ['Gaming', '27%'],
+            ['Music streaming', '24%'],
+            ['SaaS and productivity tools', '22%'],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'Streaming leads partly because people hold so many of them. The average US streaming household pays for 2.9 services, and 63% of US consumers say they feel overwhelmed by the number of streaming choices. When three services cover the same evening, one of them is easy to drop. Price rises add to it: 60% of streaming subscribers say a $5 increase would make them cancel.',
+        links: [{ text: 'Price rises', href: '/blog/netflix-price-increase-2026' }],
+      },
+      {
+        type: 'h2',
+        text: 'What causes subscription fatigue',
+      },
+      {
+        type: 'p',
+        text: 'A Frisbii survey cited in the roundup asked people what frustrates them about subscriptions. Choice overload came first, but the next two answers are about control:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Reasons behind subscription fatigue, Frisbii survey',
+          rowHeaders: true,
+          headers: ['Reason', 'Share of respondents'],
+          rows: [
+            ['Too many subscriptions to choose from', '65%'],
+            ['Cannot pause a subscription whenever they want', '50%'],
+            ['Cannot manage all their subscriptions in one place', '46%'],
+            ['Feel locked into their plan', '28%'],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'Nearly half of respondents said they have no single place to see everything they pay for. That is a tooling problem more than a spending one. Subscriptions are billed through app stores, PayPal, cards and direct debits, and no bank or phone shows all of them together.',
+      },
+      {
+        type: 'h2',
+        text: 'Why people stay subscribed',
+      },
+      {
+        type: 'p',
+        text: 'Omni Calculator asked the opposite question: what keeps people paying? Daily use won by a long way in every generation, and saving money barely registered:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Top reasons for keeping a subscription, by generation (Omni Calculator)',
+          rowHeaders: true,
+          headers: ['Group', 'Use it daily or nearly daily', 'It saves money'],
+          rows: [
+            ['All respondents', '57%', '13%'],
+            ['Gen Z', '67%', '10%'],
+            ['Millennials', '60%', '13%'],
+            ['Gen X', '51%', '14%'],
+            ['Baby Boomers', '53%', '19%'],
+          ],
+        },
+      },
+      {
+        type: 'diagram',
+        diagram: {
+          kind: 'compare-columns',
+          alt: 'What drives people to cancel subscriptions compared with what keeps them subscribed. Cancelling is driven by choice overload (65%), not being able to pause (50%), having no single place to manage subscriptions (46%) and price increases (44% cancel after one). Staying is driven by daily or near-daily use (57%) and cost savings (13%).',
+          caption:
+            'People keep what they use every day. Everything else is at risk, once they notice it.',
+          data: {
+            left: {
+              title: 'What pushes people to cancel',
+              points: [
+                { text: 'Too many services to choose from (65%)', good: false },
+                { text: 'Cannot pause when they want (50%)', good: false },
+                { text: 'No single place to manage them (46%)', good: false },
+                { text: 'A price increase (44% cancel after one)', good: false },
+              ],
+            },
+            right: {
+              title: 'What keeps people subscribed',
+              points: [
+                { text: 'They use it daily or nearly daily (57%)', good: true },
+                { text: 'It saves them money (13%)', good: true },
+                { text: 'A household member depends on it (10% of Gen X)', good: true },
+              ],
+            },
+          },
+        },
+      },
+      {
+        type: 'p',
+        text: 'Taken together, the two surveys explain where the waste comes from. A service used every day defends itself. A service used once a month has no defender, and it keeps billing only because nobody has looked at it.',
+      },
+      {
+        type: 'h2',
+        text: 'Streaming churn by generation',
+      },
+      {
+        type: 'p',
+        text: 'Younger subscribers move in and out of streaming services far more than older ones. Cleeng data cited in the roundup looked at who both added and cancelled a paid streaming service within six months:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Added and cancelled a paid streaming service within six months (Cleeng)',
+          rowHeaders: true,
+          headers: ['Group', 'Share who added and cancelled'],
+          rows: [
+            ['All US consumers', '33%'],
+            ['Millennials', '49%'],
+            ['Gen Z', '46%'],
+            ['Gen X', '36%'],
+          ],
+        },
+      },
+      {
+        type: 'p',
+        text: 'Older subscribers mostly sit still: 63% of Baby Boomers and 69% of the oldest group, Matures, made no change to their paid streaming over the same period. Rotating services in and out saves money, but it also means more sign-ups, more trials and more renewal dates to keep track of.',
+      },
+      {
+        type: 'h3',
+        text: 'Monthly streaming spend by age',
+      },
+      {
+        type: 'p',
+        text: 'CivicScience data shows that most people keep their streaming bill modest, and that the spending bracket shifts up for younger adults:',
+      },
+      {
+        type: 'table',
+        table: {
+          caption: 'Most common monthly streaming spend by age (CivicScience)',
+          rowHeaders: true,
+          headers: ['Age group', 'Most common bracket', 'Share in that bracket'],
+          rows: [
+            ['18 to 29', '$26 to $50', '35%'],
+            ['30 to 44', '$25 or less, and $26 to $50', '32% each'],
+            ['45 to 64', '$25 or less', '41%'],
+            ['65 and over', '$25 or less', '43%'],
+          ],
+        },
+      },
+      {
+        type: 'h2',
+        text: 'Businesses have the same problem',
+      },
+      {
+        type: 'p',
+        text: 'Fatigue is not limited to households. The roundup puts the average business at 112 SaaS applications, with 53% of companies paying for duplicate or underused software and 47% of IT leaders calling subscription sprawl a major operational problem. Only 39% of businesses audit their SaaS subscriptions every quarter.',
+        links: [
+          {
+            text: 'audit their SaaS subscriptions',
+            href: '/blog/how-to-track-company-software-subscriptions',
+          },
+        ],
+      },
+      {
+        type: 'h2',
+        text: 'How companies are responding',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Cheaper ad-supported tiers: 46% of US streaming subscribers now choose one',
+          'Pausing instead of cancelling: 58% of consumers paused a subscription in the past year, and 75% of paused subscribers eventually return',
+          'Bundles: bundled subscribers hold 6.2 subscriptions on average, 82% more than direct subscribers',
+          'Easier cancellation: 82% of consumers say they are more likely to subscribe when cancelling is easy',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Most of these responses keep the subscriber paying in some form. A pause that resumes billing on its own, or a bundle that adds three services to keep one, is another recurring charge to remember. Pausing makes sense only when you know which month you will come back.',
+      },
+      {
+        type: 'h2',
+        text: 'What the numbers mean for your own subscriptions',
+      },
+      {
+        type: 'p',
+        text: 'The statistics point at a practical fix. People cancel readily once they see a charge they are not using; 47% cancelled something last year. The hard part is the 74% who find charges easy to forget and the 46% with no single place to see them. Getting everything onto one list comes first, and the subscription audit takes care of the rest.',
+        links: [{ text: 'the subscription audit', href: '/blog/subscription-fatigue' }],
+      },
+      {
+        type: 'ol',
+        items: [
+          'List every recurring charge, including app-store, PayPal and annual subscriptions',
+          'Mark each one: used daily, used this month, or not used',
+          'Cancel the ones you have not used in 30 days',
+          'Set a reminder before each annual renewal and each trial end date',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Suprascribe builds that list from the receipts already in your inbox, so the subscriptions you have forgotten show up alongside the ones you remember. It needs no bank access, manual tracking is free, and PRO adds inbox discovery and renewal reminders for a one-time payment.',
+        links: [
+          {
+            text: 'builds that list from the receipts',
+            href: '/blog/how-to-find-all-your-subscriptions',
+          },
+        ],
+      },
+      {
+        type: 'callout',
+        text: 'Source: TechRT, "Subscription Fatigue Statistics 2026", last updated May 2026. TechRT compiles figures from several surveys; the CivicScience, Omni Calculator, Cleeng and Frisbii figures above are attributed to those studies in the roundup.',
       },
     ],
   },
