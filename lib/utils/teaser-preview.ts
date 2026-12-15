@@ -52,3 +52,8 @@ export function buildTeaserPreview(subscriptions: DiscoveredSubscription[]): Tea
       return a.service_name.localeCompare(b.service_name)
     })
 }
+
+/** "December 22" - when saved teaser results are deleted, for user-facing copy. */
+export function formatTeaserExpiry(expiresAt: string): string {
+  return new Date(expiresAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })
+}

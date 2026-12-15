@@ -4,6 +4,7 @@ import ProviderDiscoverButton from '@/components/dashboard/discovery/ProviderDis
 import { OneTimePurchaseNote } from '@/components/shared/OneTimePurchaseNote'
 import { UpgradeButton } from '@/components/UpgradeButton'
 import { useTeaserStatus } from '@/lib/hooks/discovery/useTeaserStatus'
+import { formatTeaserExpiry } from '@/lib/utils/teaser-preview'
 import { useUpgradeDialog } from '@/providers/UpgradeDialogProvider'
 import { Lock } from 'lucide-react'
 
@@ -60,7 +61,7 @@ export function TeaserUsedCard() {
         </div>
         <p className="text-sm text-muted-foreground max-w-sm">
           {canImport &&
-            `We saved the ${discoveredCount} subscription${discoveredCount !== 1 ? 's' : ''} we found in your inbox - no need to scan again. `}
+            `We saved the ${discoveredCount} subscription${discoveredCount !== 1 ? 's' : ''} we found in your inbox${status?.expiresAt ? ` until ${formatTeaserExpiry(status.expiresAt)}` : ''} - no need to scan again. `}
           Auto-discovery is a PRO feature, along with totals, start/renewal dates, quick unsubscribe
           links, renewal reminders and more.
         </p>

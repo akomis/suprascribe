@@ -7,10 +7,21 @@ import { getEnabledFeaturesByTier, TIER } from '@/lib/config/features'
 import { useAccountTier } from '@/lib/hooks/useAccount'
 import { CheckCircle2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+
+// How long to wait for the Stripe webhook to activate PRO before letting the
+// user carry on to the dashboard anyway.
+const ACTIVATION_TIMEOUT_MS = 60_000
 
 export default function PaymentSuccessPage() {
   const router = useRouter()
-  const { data: tier, isLoading } = useAccountTier()
+  const [timedOut, setTimedOut] = useState(false)
+  const { data: tier, isLoading } = useAccountTier({ pollUntilPro: !timedOut })
+
+  useEffect(() => {
+    const timer = setTimeout(() => setTimedOut(true), ACTIVATION_TIMEOUT_MS)
+    return () => clearTimeout(timer)
+  }, [])
 
   const basicFeatures = getEnabledFeaturesByTier(TIER.BASIC)
   const proFeatures = getEnabledFeaturesByTier(TIER.PRO)
@@ -19,7 +30,25 @@ export default function PaymentSuccessPage() {
     router.push('/dashboard')
   }
 
-  if (isLoading || tier === 'BASIC') {
+  if (tier !== 'PRO' && timedOut) {
+    return (
+      <div className="relative min-h-screen flex items-center justify-center overflow-hidden px-4">
+        <StaticGridBackground />
+        <div className="relative z-10 w-full max-w-md text-center space-y-4">
+          <h1 className="text-2xl font-bold">Payment received</h1>
+          <p className="text-muted-foreground">
+            We&apos;re still activating PRO on your account. This usually takes a moment - it will
+            show up on your dashboard as soon as it&apos;s done.
+          </p>
+          <Button onClick={handleManualRedirect} size="lg" className="w-full">
+            Go to Dashboard
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  if (isLoading || tier !== 'PRO') {
     return (
       <div className="h-screen w-screen flex justify-center items-center">
         <Spinner />

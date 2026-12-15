@@ -19,10 +19,9 @@ import { getCurrencySymbol } from '@/lib/utils/currency'
 import { UserSubscriptionWithDetails } from '@/lib/types/database'
 import { BillingPeriod, CreateSubscriptionFormData } from '@/lib/types/forms'
 import { cn, handleNumericInputKeyDown } from '@/lib/utils'
-import { toDateString } from '@/lib/utils/date'
+import { fromDateString, toDateString } from '@/lib/utils/date'
 import { formatDisplayDate } from '@/lib/utils/date-display'
-import { computePreview, generateEntries } from '@/lib/utils/subscription-entries'
-import { addMonths, addWeeks, addYears } from 'date-fns'
+import { generateEntries } from '@/lib/utils/subscription-entries'
 import { CalendarIcon, Repeat } from 'lucide-react'
 import * as React from 'react'
 import { ServiceSelector } from './ServiceSelector'
@@ -112,7 +111,8 @@ function DatePickerButton({
         <PopoverContent className="w-fit p-0" align="start">
           <Calendar
             mode="single"
-            selected={value ? new Date(value) : undefined}
+            selected={value ? fromDateString(value) : undefined}
+            defaultMonth={value ? fromDateString(value) : undefined}
             onSelect={(date) => {
               if (date) {
                 const year = date.getFullYear()
@@ -130,143 +130,21 @@ function DatePickerButton({
   )
 }
 
-type AddModeControlsProps = {
-  addBillingCycle: BillingCycle | null
-  setAddDuration: (d: string) => void
-  upUntilToday: boolean
-  setUpUntilToday: (v: boolean) => void
-  maxPastDuration: number
-  previewData: { count: number; from: string; to: string } | null
-  isSubmitting: boolean
-}
-
-function AddModeControls({
-  addBillingCycle,
-  setAddDuration,
-  upUntilToday,
-  setUpUntilToday,
-  maxPastDuration,
-  previewData,
-  isSubmitting,
-}: AddModeControlsProps) {
-  const cycleLabel = addBillingCycle ? BILLING_CYCLE_LABEL[addBillingCycle] : 'monthly'
-
-  return (
-    <>
-      {addBillingCycle && (
-        <div className="flex flex-col gap-2">
-          <DurationSelector
-            upUntilToday={upUntilToday}
-            maxPastDuration={maxPastDuration}
-            isSubmitting={isSubmitting}
-            setUpUntilToday={setUpUntilToday}
-            setAddDuration={setAddDuration}
-          />
-        </div>
-      )}
-      {previewData && (
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">{previewData.count}</span> {cycleLabel}{' '}
-          {previewData.count === 1 ? 'entry' : 'entries'} from{' '}
-          <span className="font-medium text-foreground">{formatDisplayDate(previewData.from)}</span>{' '}
-          to{' '}
-          <span className="font-medium text-foreground">{formatDisplayDate(previewData.to)}</span>
-        </p>
-      )}
-    </>
-  )
-}
-
 type FormFields = {
   name: string
   cost: string
   startDate: string
   endDate: string
   addBillingCycle: BillingCycle | null
-  upUntilToday: boolean
-  addDuration: string
-}
-
-const BILLING_CYCLE_UNIT: Record<BillingCycle, string> = {
-  weekly: 'weeks',
-  monthly: 'months',
-  annually: 'years',
-}
-const BILLING_CYCLE_LABEL: Record<BillingCycle, string> = {
-  weekly: 'weekly',
-  monthly: 'monthly',
-  annually: 'annual',
-}
-
-// The count itself sits next to the billing cycle; this only picks whether the
-// entries run up to today or cover a fixed number of past cycles.
-function DurationSelector({
-  upUntilToday,
-  maxPastDuration,
-  isSubmitting,
-  setUpUntilToday,
-  setAddDuration,
-}: {
-  upUntilToday: boolean
-  maxPastDuration: number
-  isSubmitting: boolean
-  setUpUntilToday: (v: boolean) => void
-  setAddDuration: (v: string) => void
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <div className="flex h-9 rounded-md border border-input overflow-hidden">
-        <Button
-          type="button"
-          variant={upUntilToday ? 'default' : 'ghost'}
-          size="sm"
-          className="rounded-none h-full"
-          onClick={() => {
-            setUpUntilToday(true)
-            setAddDuration('')
-          }}
-          disabled={isSubmitting}
-        >
-          Currently active
-        </Button>
-        {maxPastDuration >= 1 && (
-          <Button
-            type="button"
-            variant={!upUntilToday ? 'default' : 'ghost'}
-            size="sm"
-            className="rounded-none h-full border-l border-input"
-            onClick={() => {
-              setUpUntilToday(false)
-              // The count field takes over here, so it starts at one cycle
-              // rather than empty.
-              setAddDuration('1')
-            }}
-            disabled={isSubmitting}
-          >
-            Past
-          </Button>
-        )}
-      </div>
-    </div>
-  )
 }
 
 function validateAddModeFields(fields: FormFields): string | null {
   if (!fields.addBillingCycle) return 'Please select a billing cycle'
-  if (!fields.upUntilToday) {
-    const durationNum = parseInt(fields.addDuration, 10)
-    const unit = BILLING_CYCLE_UNIT[fields.addBillingCycle]
-    if (isNaN(durationNum) || durationNum < 1)
-      return `Please enter a valid number of ${unit} (minimum 1)`
-    if (durationNum > 120) return `Duration cannot exceed 120 ${unit}`
-  } else {
-    const [y, m, d] = fields.startDate.split('-').map(Number)
-    const start = new Date(y, m - 1, d)
-    const todayMidnight = new Date()
-    todayMidnight.setHours(0, 0, 0, 0)
-    if (start > todayMidnight)
-      return 'Start date cannot be in the future when using "Up until today"'
-  }
+  const [y, m, d] = fields.startDate.split('-').map(Number)
+  const start = new Date(y, m - 1, d)
+  const todayMidnight = new Date()
+  todayMidnight.setHours(0, 0, 0, 0)
+  if (start > todayMidnight) return 'Start date cannot be in the future'
   return null
 }
 
@@ -288,51 +166,6 @@ function validateForm(fields: FormFields, isAddMode: boolean): string | null {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function getBillingAdvanceFn(cycle: BillingCycle) {
-  if (cycle === 'monthly') return addMonths
-  if (cycle === 'weekly') return addWeeks
-  return addYears
-}
-
-function computeMaxPastDuration(addBillingCycle: BillingCycle | null, startDate: string): number {
-  if (!addBillingCycle || !startDate) return 120
-  const [y, m, d] = startDate.split('-').map(Number)
-  const start = new Date(y, m - 1, d)
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const advance = getBillingAdvanceFn(addBillingCycle)
-  let max = 0
-  for (let n = 1; n <= 120; n++) {
-    if (advance(start, n) <= today) max = n
-    else break
-  }
-  return max
-}
-
-function computeAddModePreview(
-  addBillingCycle: BillingCycle | null,
-  startDate: string,
-  addDuration: string,
-  upUntilToday: boolean,
-  name: string,
-  cost: string,
-  selectedCurrency: CurrencyCode,
-  autoRenew: boolean,
-): ReturnType<typeof computePreview> | null {
-  if (!addBillingCycle || !startDate) return null
-  const durationNum = parseInt(addDuration, 10)
-  if (!upUntilToday && (isNaN(durationNum) || durationNum < 1)) return null
-  return computePreview({
-    serviceName: name.trim() || 'Subscription',
-    price: parseFloat(cost) || 0,
-    currency: selectedCurrency,
-    startDate,
-    billingCycle: addBillingCycle,
-    mode: upUntilToday ? { type: 'upUntilToday' } : { type: 'count', count: durationNum },
-    autoRenew,
-  })
-}
-
 type SubmitParams = {
   name: string
   serviceUrl: string
@@ -342,8 +175,6 @@ type SubmitParams = {
   endDate: string
   periodChoice: PeriodChoice | null
   autoRenew: boolean
-  upUntilToday: boolean
-  addDuration: string
 }
 
 function buildSubmitEntries(isAddMode: boolean, p: SubmitParams): CreateSubscriptionFormData[] {
@@ -359,9 +190,9 @@ function buildSubmitEntries(isAddMode: boolean, p: SubmitParams): CreateSubscrip
       currency: p.currency,
       startDate: p.startDate,
       billingCycle: p.periodChoice as BillingCycle,
-      mode: p.upUntilToday
-        ? { type: 'upUntilToday' }
-        : { type: 'count', count: parseInt(p.addDuration, 10) },
+      // Manual entries are always active: they run up to today and the user
+      // cancels later from the subscription details.
+      mode: { type: 'upUntilToday' },
       autoRenew: p.autoRenew,
     })
   }
@@ -385,7 +216,7 @@ function startDateCalendarDisabled(date: Date) {
   return date > new Date() || date < MIN_CALENDAR_DATE
 }
 function makeEndDateCalendarDisabled(startDate: string) {
-  return (date: Date) => date < new Date(startDate) || date < MIN_CALENDAR_DATE
+  return (date: Date) => date < fromDateString(startDate) || date < MIN_CALENDAR_DATE
 }
 
 function PricingFields({
@@ -510,67 +341,31 @@ function BillingCycleSelector({
   onChange,
   options,
   disabled,
-  count,
 }: {
   value: PeriodChoice | null
   onChange: (choice: PeriodChoice) => void
   options: readonly PeriodChoice[]
   disabled: boolean
-  // How many of the selected cycle to create. Omitted when editing a single
-  // billing period, where a count has no meaning.
-  count?: {
-    value: string
-    onChange: (v: string) => void
-    max: number
-    unit: string
-    disabled: boolean
-  }
 }) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor="billing-cycle">Billing Cycle</Label>
-      <div className="flex gap-2">
-        <Select
-          value={value ?? undefined}
-          onValueChange={(v) => onChange(v as PeriodChoice)}
-          disabled={disabled}
-        >
-          <SelectTrigger id="billing-cycle" className="w-full">
-            <SelectValue placeholder="Select a cycle" />
-          </SelectTrigger>
-          <SelectContent>
-            {options.map((option) => (
-              <SelectItem key={option} value={option}>
-                {PERIOD_CHOICE_LABEL[option]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {count && (
-          <Input
-            id="duration"
-            type="number"
-            min="1"
-            max={count.max}
-            step="1"
-            value={count.value}
-            aria-label={`Number of ${count.unit}`}
-            title={`Number of ${count.unit}`}
-            onChange={(e) => {
-              const raw = parseInt(e.target.value, 10)
-              if (isNaN(raw)) {
-                count.onChange('')
-                return
-              }
-              count.onChange(String(Math.min(Math.max(raw, 1), count.max)))
-            }}
-            onKeyDown={handleNumericInputKeyDown}
-            placeholder="1"
-            disabled={disabled || count.disabled}
-            className="w-20 shrink-0"
-          />
-        )}
-      </div>
+      <Select
+        value={value ?? undefined}
+        onValueChange={(v) => onChange(v as PeriodChoice)}
+        disabled={disabled}
+      >
+        <SelectTrigger id="billing-cycle" className="w-full">
+          <SelectValue placeholder="Select a cycle" />
+        </SelectTrigger>
+        <SelectContent>
+          {options.map((option) => (
+            <SelectItem key={option} value={option}>
+              {PERIOD_CHOICE_LABEL[option]}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   )
 }
@@ -611,63 +406,14 @@ export function SubscriptionForm({
     if (isAddMode) return null
     return subscription?.period ? PERIOD_TO_CHOICE[subscription.period] : null
   })
-  const [addDuration, setAddDuration] = React.useState<string>('')
-  const [upUntilToday, setUpUntilToday] = React.useState<boolean>(true)
-
   const addBillingCycle = periodChoice ? (periodChoice as BillingCycle) : null
   const currencySymbol = getCurrencySymbol(selectedCurrency)
-
-  const previewData = React.useMemo(
-    () =>
-      isAddMode
-        ? computeAddModePreview(
-            addBillingCycle,
-            startDate,
-            addDuration,
-            upUntilToday,
-            name,
-            cost,
-            selectedCurrency,
-            autoRenew,
-          )
-        : null,
-    [
-      isAddMode,
-      addBillingCycle,
-      startDate,
-      addDuration,
-      upUntilToday,
-      name,
-      cost,
-      selectedCurrency,
-      autoRenew,
-    ],
-  )
-
-  const maxPastDuration = React.useMemo(
-    () => computeMaxPastDuration(addBillingCycle, startDate),
-    [addBillingCycle, startDate],
-  )
-
-  React.useEffect(() => {
-    if (maxPastDuration < 1 && !upUntilToday) {
-      // Use setTimeout to avoid synchronous setState during effect
-      const timer = setTimeout(() => {
-        setUpUntilToday(true)
-        setAddDuration('')
-      }, 0)
-      return () => clearTimeout(timer)
-    }
-  }, [maxPastDuration, upUntilToday])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setFormError(null)
 
-    const error = validateForm(
-      { name, cost, startDate, endDate, addBillingCycle, upUntilToday, addDuration },
-      isAddMode,
-    )
+    const error = validateForm({ name, cost, startDate, endDate, addBillingCycle }, isAddMode)
     if (error) {
       setFormError(error)
       return
@@ -683,8 +429,6 @@ export function SubscriptionForm({
         endDate,
         periodChoice,
         autoRenew,
-        upUntilToday,
-        addDuration,
       })
       await onSubmit(entries)
     } catch (err) {
@@ -745,39 +489,10 @@ export function SubscriptionForm({
         <BillingCycleSelector
           value={periodChoice}
           options={isAddMode ? ADD_MODE_CHOICES : EDIT_MODE_CHOICES}
-          onChange={(choice) => {
-            setPeriodChoice(choice)
-            setAddDuration('')
-            setUpUntilToday(true)
-          }}
+          onChange={setPeriodChoice}
           disabled={isSubmitting}
-          count={
-            isAddMode && addBillingCycle
-              ? {
-                  // While the entries run up to today their number follows from
-                  // the start date, so the field reports it instead of taking it.
-                  value: upUntilToday ? String(previewData?.count ?? '') : addDuration,
-                  onChange: setAddDuration,
-                  max: Math.max(maxPastDuration, 1),
-                  unit: BILLING_CYCLE_UNIT[addBillingCycle],
-                  disabled: upUntilToday,
-                }
-              : undefined
-          }
         />
       </div>
-
-      {isAddMode && (
-        <AddModeControls
-          addBillingCycle={addBillingCycle}
-          setAddDuration={setAddDuration}
-          upUntilToday={upUntilToday}
-          setUpUntilToday={setUpUntilToday}
-          maxPastDuration={maxPastDuration}
-          previewData={previewData}
-          isSubmitting={isSubmitting}
-        />
-      )}
 
       <FormError formError={formError} submitError={submitError} />
 

@@ -11,6 +11,12 @@ export interface TeaserStatusResponse {
   hasPendingTeaser: boolean
   subscriptionsFound: number
   isPro: boolean
+  /** When the saved results are deleted; null when there is nothing pending. */
+  expiresAt: string | null
+  /** The inbox the free scan read, its provider and when it ran; null when nothing is pending. */
+  email: string | null
+  provider: string | null
+  scannedAt: string | null
 }
 
 export async function GET(): Promise<NextResponse<TeaserStatusResponse>> {
@@ -25,6 +31,10 @@ export async function GET(): Promise<NextResponse<TeaserStatusResponse>> {
       hasPendingTeaser: false,
       subscriptionsFound: 0,
       isPro: false,
+      expiresAt: null,
+      email: null,
+      provider: null,
+      scannedAt: null,
     })
   }
 
@@ -33,7 +43,7 @@ export async function GET(): Promise<NextResponse<TeaserStatusResponse>> {
 
   const { data: teaser } = await admin
     .from('DISCOVERY_TEASERS')
-    .select('subscriptions_found, claimed, expires_at, email_address')
+    .select('subscriptions_found, claimed, expires_at, email_address, provider, created_at')
     .eq('user_id', user.id)
     .maybeSingle()
 
@@ -48,9 +58,18 @@ export async function GET(): Promise<NextResponse<TeaserStatusResponse>> {
     hasPendingTeaser,
     subscriptionsFound: teaser?.subscriptions_found ?? 0,
     isPro,
+    expiresAt: hasPendingTeaser ? teaser.expires_at : null,
+    email: hasPendingTeaser ? teaser.email_address : null,
+    provider: hasPendingTeaser ? teaser.provider : null,
+    scannedAt: hasPendingTeaser ? teaser.created_at : null,
   })
 }
 
+/**
+ * Returns the saved teaser results for review. Deliberately read-only: the row
+ * is only marked claimed by PATCH once the user has committed an import, so
+ * closing the review, a refresh or a failed import never loses the results.
+ */
 export async function POST(): Promise<NextResponse<DiscoveryResponse>> {
   const supabase = await createClient()
   const {
@@ -104,7 +123,7 @@ export async function POST(): Promise<NextResponse<DiscoveryResponse>> {
     return NextResponse.json({
       success: false,
       kind: 'unknown',
-      error: 'These discovered subscriptions have already been unlocked.',
+      error: 'These discovered subscriptions have already been imported.',
     })
   }
 
@@ -128,24 +147,44 @@ export async function POST(): Promise<NextResponse<DiscoveryResponse>> {
     })
   }
 
-  const { error: updateError } = await admin
-    .from('DISCOVERY_TEASERS')
-    .update({ claimed: true })
-    .eq('id', teaser.id)
-
-  if (updateError) {
-    console.error('[Teaser] Failed to mark teaser claimed:', updateError)
-    return NextResponse.json({
-      success: false,
-      kind: 'unknown',
-      error: 'Failed to unlock your discovered subscriptions.',
-    })
-  }
-
   return NextResponse.json({
     success: true,
     subscriptions,
     emailCount: 0,
     email: teaser.email_address,
   })
+}
+
+/**
+ * Marks the saved teaser results as imported, once the user has committed the
+ * review. Idempotent: an already-claimed or missing row is a success.
+ */
+export async function PATCH(): Promise<NextResponse<{ success: boolean; error?: string }>> {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+  }
+
+  const admin = createServiceClient()
+
+  if ((await getUserTier(admin, user.id)) !== 'PRO') {
+    return NextResponse.json({ success: false, error: 'PRO required' }, { status: 403 })
+  }
+
+  const { error } = await admin
+    .from('DISCOVERY_TEASERS')
+    .update({ claimed: true })
+    .eq('user_id', user.id)
+    .neq('email_address', TEASER_RESERVED)
+
+  if (error) {
+    console.error('[Teaser] Failed to mark teaser claimed:', error)
+    return NextResponse.json({ success: false, error: 'Failed to update' }, { status: 500 })
+  }
+
+  return NextResponse.json({ success: true })
 }

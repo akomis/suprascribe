@@ -16,6 +16,7 @@ export interface DiscoveryTeaser {
   preview: TeaserPreviewGroup[]
   email: string
   emailCount: number
+  expiresAt: string
 }
 
 export interface DiscoveryCoreReturn {
@@ -101,6 +102,7 @@ export function useDiscoveryCore(): DiscoveryCoreReturn {
           preview: data.preview,
           email: data.email,
           emailCount: data.emailCount,
+          expiresAt: data.expiresAt,
         })
         setEmailCount(data.emailCount)
         setScannedEmail(data.email)
@@ -123,6 +125,15 @@ export function useDiscoveryCore(): DiscoveryCoreReturn {
       } else {
         toast.success('Discovery Completed', {
           description: `No subscriptions found in ${data.emailCount} emails.`,
+        })
+      }
+
+      // A partial scan must not read as a complete one: the user would trust a
+      // short list and never look again.
+      if (data.unread) {
+        toast.warning('Some emails could not be read', {
+          description: `${data.unread.emails} of ${data.emailCount} emails (${data.unread.senders.join(', ')}) were not checked this time. Scan again in a few minutes to include them.`,
+          duration: 15_000,
         })
       }
     } catch (err) {

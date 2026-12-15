@@ -4,6 +4,7 @@ import { platformGuides } from './posts/platform-guides'
 import { comparisonGuides } from './posts/comparisons'
 import { newsAndData } from './posts/news-and-data'
 import { moneyGuides } from './posts/money'
+import { subscriptionHabits } from './posts/subscription-habits'
 import { homepageBlogSlugs, seoPageBlogLinks } from '../seoPages'
 
 export * from './types'
@@ -18,6 +19,7 @@ export const blogPosts: BlogPost[] = [
   ...comparisonGuides,
   ...newsAndData,
   ...moneyGuides,
+  ...subscriptionHabits,
 ]
 
 export function getBlogPost(slug: string): BlogPost | undefined {

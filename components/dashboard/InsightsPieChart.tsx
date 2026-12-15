@@ -167,14 +167,14 @@ export default function InsightsPieChart({
                       <tspan
                         x={viewBox.cx}
                         y={viewBox.cy}
-                        className="fill-foreground text-base sm:text-2xl font-semibold font-mono"
+                        className="fill-foreground text-lg sm:text-2xl font-semibold font-mono"
                       >
                         {formatCurrency(totalMonthly)}/mo
                       </tspan>
                       <tspan
                         x={viewBox.cx}
-                        y={(viewBox.cy || 0) + (isMobile ? 18 : 16)}
-                        className="fill-muted-foreground text-xs sm:text-sm font-mono"
+                        y={(viewBox.cy || 0) + (isMobile ? 22 : 20)}
+                        className="fill-muted-foreground text-sm sm:text-base font-mono"
                       >
                         {formatCurrency(yearly)}
                         {tab === 'past' ? ` in ${year}` : mode === 'spent' ? ' ytd' : '/yr'}

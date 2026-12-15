@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { earliestDate } from '@/lib/utils/date'
+import { earliestDate, fromDateString, toDateString } from '@/lib/utils/date'
 
 // Every input below is a real Gmail or Outlook envelope date. The first version
 // of this sorted the raw strings and sliced ten characters off the winner,
@@ -42,5 +42,16 @@ describe('earliestDate', () => {
   it('never returns a string a date column would reject', () => {
     const result = earliestDate(['Fri, 14 Aug 2026 09:12:03 +0000'])
     expect(result).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+})
+
+describe('fromDateString', () => {
+  it('parses as local midnight so the calendar day never shifts', () => {
+    const d = fromDateString('2027-01-01')
+    expect([d.getFullYear(), d.getMonth(), d.getDate(), d.getHours()]).toEqual([2027, 0, 1, 0])
+  })
+
+  it('round-trips through toDateString', () => {
+    expect(toDateString(fromDateString('2031-12-31'))).toBe('2031-12-31')
   })
 })

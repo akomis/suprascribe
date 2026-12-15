@@ -1,6 +1,7 @@
 'use client'
 
 import { DiscoveredSubscriptionGroupCard } from '@/components/dashboard/discovery/DiscoveredSubscriptionGroupCard'
+import { ActivePastTabs } from '@/components/dashboard/discovery/ActivePastTabs'
 import { DiscoveryEditDialog } from '@/components/dashboard/discovery/DiscoveryEditDialog'
 import { OneTimePurchaseNote } from '@/components/shared/OneTimePurchaseNote'
 import { SupportButton } from '@/components/shared/SupportButton'
@@ -50,6 +51,7 @@ import {
 } from '@/lib/utils'
 import { ServiceLogo } from '@/components/shared/ServiceLogo'
 import { formatCurrencyAmount } from '@/lib/utils/currency'
+import { formatTeaserExpiry } from '@/lib/utils/teaser-preview'
 import type { CurrencyCode } from '@/lib/hooks/useCurrency'
 import { UpgradeButton } from '@/components/UpgradeButton'
 import { useQueryClient } from '@tanstack/react-query'
@@ -184,7 +186,7 @@ function DiscoveryGroupList({
   onEdit: (index: number) => void
 }) {
   return (
-    <>
+    <div className="flex flex-col gap-2">
       {groups.map((group) => (
         <DiscoveredSubscriptionGroupCard
           key={`${kinds[group.items[0]?.index] ?? 'new'}-${group.serviceName}`}
@@ -204,7 +206,7 @@ function DiscoveryGroupList({
           disabled={isSaving}
         />
       ))}
-    </>
+    </div>
   )
 }
 
@@ -518,67 +520,82 @@ function ReviewSubscriptionsView({
     trackedItems.length > 0
       ? `, ${trackedItems.length} already tracked and ${newItems.length} new,`
       : ''
-  const identifiedSentence = `${subject} ${isSingle ? 'was' : 'were'} identified by AI${breakdown} and may contain mistakes.`
+  const identifiedSentence = `${subject} ${isSingle ? 'was' : 'were'} identified by our system${breakdown} and may contain mistakes.`
 
   return (
     <div className="animate-in fade-in duration-300 flex flex-col flex-1 overflow-hidden">
       <DialogHeader>
         <DialogTitle>Review Subscriptions</DialogTitle>
         <DialogDescription className="tabular-nums">
-          {identifiedSentence} Use the edit button to correct any details before importing and the X
-          to mark false positives to not be imported to Suprascribe.
+          {identifiedSentence}
+          <br />
+          Use the edit button to correct any details before importing and the X to mark false
+          positives to not be imported to Suprascribe.
         </DialogDescription>
       </DialogHeader>
 
-      <div className="flex flex-col gap-2 py-2 overflow-y-auto flex-1 pr-2">
-        <div className="flex flex-col gap-2 mb-2">
-          <DiscoveryGroupList
-            groups={activeGroups}
-            selectedSubscriptions={selectedSubscriptions}
-            kinds={kinds}
-            isSaving={isSaving}
-            onToggle={onToggle}
-            onEdit={onEdit}
-          />
-        </div>
-        {pastGroups.length > 0 && (
-          <Badge variant="outline" className="text-xs font-medium">
-            Past
-          </Badge>
-        )}
-        <DiscoveryGroupList
-          groups={pastGroups}
-          selectedSubscriptions={selectedSubscriptions}
-          kinds={kinds}
-          isSaving={isSaving}
-          onToggle={onToggle}
-          onEdit={onEdit}
-        />
-
-        {trackedGroups.length > 0 && (
-          <>
-            <Separator orientation="horizontal" />
-            <button
-              type="button"
-              onClick={onToggleShowDuplicates}
-              className="flex items-center justify-between w-full py-2 px-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <span>Already in your list ({trackedItems.length})</span>
-              <ChevronDown
-                className={cn('size-4 transition-transform', showDuplicates && 'rotate-180')}
-              />
-            </button>
-            {showDuplicates && (
+      {/* Margin, not padding: padding on the scroller would leave a strip
+          above the pinned tabs where rows show through. */}
+      <div className="flex flex-col gap-2 my-2 overflow-y-auto flex-1 pr-2">
+        <ActivePastTabs
+          active={
+            activeGroups.length > 0 && (
               <DiscoveryGroupList
-                groups={trackedGroups}
+                groups={activeGroups}
                 selectedSubscriptions={selectedSubscriptions}
                 kinds={kinds}
                 isSaving={isSaving}
                 onToggle={onToggle}
                 onEdit={onEdit}
               />
+            )
+          }
+          past={
+            pastGroups.length > 0 && (
+              <DiscoveryGroupList
+                groups={pastGroups}
+                selectedSubscriptions={selectedSubscriptions}
+                kinds={kinds}
+                isSaving={isSaving}
+                onToggle={onToggle}
+                onEdit={onEdit}
+              />
+            )
+          }
+        />
+
+        {trackedGroups.length > 0 && (
+          // shrink-0: the scroller is a flex column, and a clipping card would
+          // otherwise be squeezed instead of scrolled.
+          <Card className="gap-0 py-0 overflow-hidden shrink-0">
+            <button
+              type="button"
+              onClick={onToggleShowDuplicates}
+              className="flex items-center justify-between w-full py-3 px-4 text-sm text-muted-foreground hover:text-foreground transition-colors hover:cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                Already in your list
+                <Badge variant="secondary" className="tabular-nums">
+                  {trackedItems.length}
+                </Badge>
+              </span>
+              <ChevronDown
+                className={cn('size-4 transition-transform', showDuplicates && 'rotate-180')}
+              />
+            </button>
+            {showDuplicates && (
+              <div className="px-2 pb-2">
+                <DiscoveryGroupList
+                  groups={trackedGroups}
+                  selectedSubscriptions={selectedSubscriptions}
+                  kinds={kinds}
+                  isSaving={isSaving}
+                  onToggle={onToggle}
+                  onEdit={onEdit}
+                />
+              </div>
             )}
-          </>
+          </Card>
         )}
       </div>
 
@@ -653,7 +670,7 @@ function TeaserPreviewGroupCard({ group }: { group: TeaserPreviewGroup }) {
   )
 }
 
-function TeaserPreviewList({ groups }: { groups: TeaserPreviewGroup[] }) {
+export function TeaserPreviewList({ groups }: { groups: TeaserPreviewGroup[] }) {
   return (
     <div className="flex flex-col gap-2">
       {groups.map((group) => (
@@ -673,30 +690,18 @@ function TeaserLockedView({ teaser, onClose }: { teaser: DiscoveryTeaser; onClos
       <DialogHeader>
         <DialogTitle>We found {teaser.preview.length} subscriptions!</DialogTitle>
         <DialogDescription>
-          Here&apos;s everything we discovered in your inbox. Upgrade to PRO to scan multiple
-          inboxes and discover more subscriptions, import the full list with totals, start/renewal
-          dates, quick unsubscribe links and renewal reminders - no need to scan again.
+          Here&apos;s everything we discovered in your inbox. We&apos;ll keep the full list saved
+          until {formatTeaserExpiry(teaser.expiresAt)} - upgrade to PRO any time before then to
+          import it with totals, start/renewal dates, quick unsubscribe links and renewal reminders,
+          no need to scan again. PRO also lets you scan multiple inboxes.
         </DialogDescription>
       </DialogHeader>
 
-      <div className="flex flex-col gap-2 py-4 overflow-y-auto flex-1 pr-1">
-        {activeServices.length > 0 && (
-          <>
-            <Badge variant="outline" className="text-xs font-medium self-start">
-              Active
-            </Badge>
-            <TeaserPreviewList groups={activeServices} />
-          </>
-        )}
-
-        {pastServices.length > 0 && (
-          <>
-            <Badge variant="outline" className="text-xs font-medium self-start">
-              Past
-            </Badge>
-            <TeaserPreviewList groups={pastServices} />
-          </>
-        )}
+      <div className="flex flex-col gap-2 my-4 overflow-y-auto flex-1 pr-1">
+        <ActivePastTabs
+          active={activeServices.length > 0 && <TeaserPreviewList groups={activeServices} />}
+          past={pastServices.length > 0 && <TeaserPreviewList groups={pastServices} />}
+        />
       </div>
 
       <DialogFooter className="flex-col sm:flex-row gap-2">
@@ -755,6 +760,12 @@ interface DiscoveryDialogProps {
   isLoadingAI?: boolean
   isByok?: boolean
   onImport?: (entries: CreateSubscriptionFormData[]) => Promise<void>
+  /**
+   * Called once an import is committed, before the dialog closes, with how many
+   * entries failed. Awaited, so the dialog keeps saving until it settles. Not
+   * called when the dialog is closed without importing.
+   */
+  onImported?: (result: { failed: number }) => void | Promise<void>
 }
 
 export function DiscoveryDialog({
@@ -773,6 +784,7 @@ export function DiscoveryDialog({
   isLoadingAI,
   isByok,
   onImport,
+  onImported,
 }: DiscoveryDialogProps) {
   const queryClient = useQueryClient()
   // A literal [] default here would allocate a new array on every render, which
@@ -937,6 +949,7 @@ export function DiscoveryDialog({
 
     if (onImport) {
       const entries = subscriptionsToAdd.map(({ sub }) => convertDiscoveredToFormData(sub))
+      let failed = 0
       try {
         await onImport(entries)
         if (entries.length > 0) {
@@ -945,10 +958,12 @@ export function DiscoveryDialog({
           })
         }
       } catch {
+        failed = entries.length
         toast.error('Some subscriptions failed', {
           description: 'Could not add the selected subscriptions.',
         })
       }
+      await onImported?.({ failed })
       setIsSaving(false)
       finishImport(next)
       return
@@ -1007,6 +1022,7 @@ export function DiscoveryDialog({
     }
 
     await queryClient.invalidateQueries({ queryKey: ['subscriptions'] })
+    await onImported?.({ failed: failCount })
     finishImport(next)
   }
 

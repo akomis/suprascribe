@@ -10,6 +10,15 @@ export function toDateString(date: Date): string {
 }
 
 /**
+ * Parse "YYYY-MM-DD" as local midnight. `new Date('2027-01-01')` is UTC midnight, which
+ * lands on Dec 31 in any timezone west of UTC.
+ */
+export function fromDateString(value: string): Date {
+  const [y, m, d] = value.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
+/**
  * Long-form date for blog bylines and post cards (e.g. "1 September 2026"). Deliberately
  * distinct from formatDisplayDate, which uses the ordinal US style.
  */

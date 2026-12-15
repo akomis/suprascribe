@@ -41,12 +41,12 @@ export default function InsightCard({
   return (
     <Card className="py-2 h-fit gap-0 bg-neutral-50 dark:bg-neutral-950">
       {(label || value || (subscriptions && subscriptions.length > 0)) && (
-        <CardContent className="flex flex-col sm:flex-row w-full sm:justify-between sm:items-center gap-1.5 sm:gap-2 px-3 sm:px-4 md:px-6">
-          <p className="text-xs sm:text-sm font-normal text-muted-foreground truncate min-w-0 text-center sm:text-left">
+        <CardContent className="flex flex-row w-full justify-between items-center gap-2 px-3 sm:px-4 md:px-6">
+          <p className="text-xs sm:text-sm font-normal text-muted-foreground truncate min-w-0 text-left">
             {title}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {subscriptions && subscriptions.length > 0 ? (
               <div className="flex flex-wrap gap-1 sm:gap-2 items-center shrink-0">
                 {subscriptions.map((sub, index) => {
@@ -95,9 +95,12 @@ export default function InsightCard({
               </>
             )}
             {value && (
-              <span className="text-xs sm:text-sm text-muted-foreground font-mono whitespace-nowrap shrink-0 text-end">
+              <Badge
+                variant="outline"
+                className="bg-white dark:bg-neutral-900 py-1 sm:py-1.5 text-xs/4 sm:text-sm/6 font-mono font-normal whitespace-nowrap shrink-0 cursor-default"
+              >
                 {value}
-              </span>
+              </Badge>
             )}
           </div>
         </CardContent>

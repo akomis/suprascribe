@@ -13,11 +13,14 @@ async function fetchTier(): Promise<TierType | null> {
   return tier
 }
 
-export function useAccountTier() {
+export function useAccountTier({ pollUntilPro = false }: { pollUntilPro?: boolean } = {}) {
   return useQuery({
     queryKey: accountKeys.tier(),
     queryFn: fetchTier,
     staleTime: STALE_TIME.default,
+    // After checkout the Stripe webhook can land after the page has loaded, and
+    // a single fetch would then read BASIC forever.
+    refetchInterval: (query) => (pollUntilPro && query.state.data !== 'PRO' ? 2000 : false),
   })
 }
 
