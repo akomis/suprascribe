@@ -47,6 +47,6 @@ IMPLEMENTATION_SUMMARY.md
 .vscode
 
 .playwright*
-.fallow*
+.fallow/
 .agents
 opencode.json

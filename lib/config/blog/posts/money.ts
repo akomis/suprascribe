@@ -129,7 +129,7 @@ export const moneyGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'A subscription manager gives you one place to see what you pay and warns you before renewals. Suprascribe has a free dashboard for manual tracking. PRO adds automatic discovery from your inbox, a spending calendar and reminder emails.',
+        text: 'A subscription manager gives you one place to see what you pay and warns you before renewals. Suprascribe has a free dashboard for manual tracking. PRO adds automatic discovery from your inbox and reminder emails.',
       },
     ],
   },

@@ -1,14 +1,24 @@
 import { EMAIL_DISCOVERY_CONFIG, prefilterMode } from '@/lib/config/email-discovery'
 import { PAYMENT_PROCESSOR_HOSTNAMES } from '@/lib/config/urls'
 import { BATCH_ANALYSIS_SYSTEM_PROMPT } from '@/lib/prompts/email-discovery'
-import { ChargeExtractionResultSchema, type RawCharge } from '@/lib/schemas/charge'
+import {
+  ChargeExtractionResultSchema,
+  type LifecycleEvent,
+  type RawCharge,
+  type RawLifecycleEvent,
+} from '@/lib/schemas/charge'
 import type { DiscoveredSubscription } from '@/lib/types/forms'
 import type { EmailData } from '@/lib/types/email'
 import { stripHtmlFromEmail } from '@/lib/utils/email-html-parser'
 import { mapWithConcurrency } from '@/lib/utils/concurrency'
-import { mentionsRecurrence } from '@/lib/utils/recurrence-language'
-import { classifyCharges, type ClassificationVerdict } from '@/lib/services/charge-classifier'
-import { normalizeClassifiedSubscription } from '@/lib/utils/subscription-normalizer'
+import type { ClassificationVerdict } from '@/lib/services/charge-classifier'
+import { decideSubscriptions } from '@/lib/services/discovery-pipeline'
+import {
+  exclusionFor,
+  extractSenderDomain,
+  sourceUnit,
+  type EmailExclusion,
+} from '@/lib/services/discovery-envelope'
 import {
   APICallError,
   generateObject,
@@ -24,9 +34,9 @@ import {
   type PrefilterReport,
   type SourcedCharge,
 } from './email-prefilter'
+import { sleep } from '@/lib/utils/async'
 
-export type { EmailData }
-export type { PrefilterReport, SourcedCharge }
+export { exclusionFor, type EmailExclusion }
 
 const API_TIMEOUT_MS = 30_000
 
@@ -67,43 +77,6 @@ const TAIL_BATCH_MAX_TOKENS = 20_000
 // Fixed seed so repeat scans of an unchanged inbox return the same set.
 const GENERATION_SEED = 1
 
-// Two-label public suffixes, so mail.service.co.uk groups as service.co.uk
-// rather than collapsing every .co.uk sender into one group.
-const MULTI_LABEL_PUBLIC_SUFFIXES = new Set([
-  'co.uk',
-  'org.uk',
-  'ac.uk',
-  'com.au',
-  'net.au',
-  'org.au',
-  'co.nz',
-  'co.jp',
-  'co.kr',
-  'com.br',
-  'com.mx',
-  'com.ar',
-  'co.za',
-  'co.in',
-  'com.sg',
-  'com.hk',
-  'com.tr',
-])
-
-// Services that send billing mail from a domain other than their brand's.
-// Reducing to the registrable domain already handles mail.anthropic.com; this
-// map is only for the cases where the registrable domain itself differs, which
-// would otherwise scatter one service's receipts across separate units.
-const SENDER_DOMAIN_ALIASES: Record<string, string> = {
-  'spotifymail.com': 'spotify.com',
-  'githubapp.com': 'github.com',
-  'email.apple.com': 'apple.com',
-  'e.godaddy.com': 'godaddy.com',
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return Promise.race([
     promise,
@@ -122,11 +95,31 @@ function getDefaultModel(): LanguageModel {
     )
   }
 
-  return createModel({
-    provider: 'openrouter',
-    apiKey,
-    model: EMAIL_DISCOVERY_CONFIG.analysisModel.modelName,
-  })
+  const { modelName, zeroDataRetention } = EMAIL_DISCOVERY_CONFIG.analysisModel
+  return createModel({ provider: 'openrouter', apiKey, model: modelName }, { zeroDataRetention })
+}
+
+/** Generation parameters, which differ by what the model is known to accept. */
+interface GenerationSettings {
+  temperature?: number
+  maxOutputTokens?: number
+  openrouterReasoning: { enabled: boolean; effort: 'none' | 'low' }
+}
+
+const DEFAULT_MODEL_SETTINGS: GenerationSettings = {
+  maxOutputTokens: EMAIL_DISCOVERY_CONFIG.analysisModel.maxOutputTokens,
+  openrouterReasoning: {
+    enabled: true,
+    effort: EMAIL_DISCOVERY_CONFIG.analysisModel.reasoningEffort,
+  },
+}
+
+// Only the default model's ceiling is known. A BYOK model is whatever the
+// user picked, so leave the limit unset and let the provider apply its own
+// maximum rather than guessing one that truncates or gets rejected.
+const BYOK_SETTINGS: GenerationSettings = {
+  temperature: 0,
+  openrouterReasoning: { enabled: false, effort: 'none' },
 }
 
 export interface TokenUsage {
@@ -134,12 +127,12 @@ export interface TokenUsage {
   outputTokens: number
 }
 
-export interface AnalysisConfig {
+interface AnalysisConfig {
   byokConfig?: ProviderConfig
 }
 
 /** One sender's emails, before they are rendered into prompt text. */
-export interface SenderGroup {
+interface SenderGroup {
   domain: string
   emails: EmailData[]
   /**
@@ -151,7 +144,7 @@ export interface SenderGroup {
 }
 
 /** One LLM call's payload. */
-export interface AnalysisUnit {
+interface AnalysisUnit {
   label: string
   text: string
   emailCount: number
@@ -166,75 +159,8 @@ export interface AnalysisUnit {
   emails: EmailData[]
 }
 
-export type EmailExclusion = 'own_product' | 'seller_notification'
-
-const REPLY_OR_FORWARD = /^\s*(re|fwd?|fw)\s*:/i
-
-// Stripe's notice to a merchant that it was paid: "Payment of €10.00 from Jane
-// Doe for Acme", or without the payer. What a customer receives from Stripe is
-// always "Your receipt from ...", so this shape only ever reaches the seller.
-const SELLER_PAYMENT_SUBJECT = /^\s*payment of\b.+\bfor\b/i
-
-/**
- * Mail that can never describe a charge to the inbox owner, decided from the
- * envelope before any model sees it.
- *
- * - own_product: sent by Suprascribe, or a reply or forward quoting our mail.
- *   Reminders restate the user's own dashboard; replies quote someone else's.
- * - seller_notification: the user being paid, not paying. One business inbox
- *   held 120 of these, which Stage A read as 86 "charges" and which bloated the
- *   Stripe units until citations drifted onto the wrong emails.
- */
-export function exclusionFor(email: EmailData): EmailExclusion | null {
-  const domain = extractSenderDomain(email.from)
-  const own: readonly string[] = EMAIL_DISCOVERY_CONFIG.ownDomains
-  if (own.includes(domain)) return 'own_product'
-  if (
-    REPLY_OR_FORWARD.test(email.subject) &&
-    own.some((ownDomain) => email.body?.toLowerCase().includes(`@${ownDomain}`))
-  ) {
-    return 'own_product'
-  }
-  if (domain === 'stripe.com' && SELLER_PAYMENT_SUBJECT.test(email.subject)) {
-    return 'seller_notification'
-  }
-  return null
-}
-
-export function estimateTokens(text: string): number {
+function estimateTokens(text: string): number {
   return Math.ceil(text.length / CHARS_PER_TOKEN)
-}
-
-/**
- * Reduces a From header to the service's registrable domain so every receipt
- * for one service lands in the same group. Providers hand us different shapes
- * ('"Anthropic" <no-reply@mail.anthropic.com>' from Gmail, a bare address from
- * Outlook) and services rotate the local part (billing@, noreply@, receipts@),
- * so neither the raw header nor the full address is a stable key.
- */
-export function extractSenderDomain(from: string | undefined): string {
-  if (!from) return 'unknown'
-
-  const angled = from.match(/<([^>]+)>/)
-  const address = (angled ? angled[1] : from).trim().toLowerCase()
-
-  const at = address.lastIndexOf('@')
-  if (at === -1) return address || 'unknown'
-
-  const host = address.slice(at + 1).replace(/[^a-z0-9.-]/g, '')
-  if (SENDER_DOMAIN_ALIASES[host]) return SENDER_DOMAIN_ALIASES[host]
-
-  const labels = host.split('.').filter(Boolean)
-
-  if (labels.length < 2) return labels.join('.') || 'unknown'
-
-  const lastTwo = labels.slice(-2).join('.')
-  const registrable =
-    labels.length > 2 && MULTI_LABEL_PUBLIC_SUFFIXES.has(lastTwo)
-      ? labels.slice(-3).join('.')
-      : lastTwo
-
-  return SENDER_DOMAIN_ALIASES[registrable] ?? registrable
 }
 
 function isPaymentProcessor(domain: string): boolean {
@@ -263,9 +189,16 @@ export function groupEmailsBySender(emails: EmailData[]): SenderGroup[] {
     // end date across a plan's receipts, so handing them over in billing order
     // matches how it is asked to reason. The fetchers sort newest first, which
     // is the right default for every other consumer.
-    emails: [...groupEmails].sort((a, b) => a.date.localeCompare(b.date)),
+    // Compared as instants: a raw RFC 2822 header sorts by weekday name as text.
+    emails: [...groupEmails].sort((a, b) => receivedAt(a) - receivedAt(b)),
     multiMerchant: isPaymentProcessor(domain),
   }))
+}
+
+/** Unparseable dates sort first rather than poisoning the whole order. */
+function receivedAt(email: EmailData): number {
+  const time = Date.parse(email.date)
+  return Number.isFinite(time) ? time : 0
 }
 
 function renderEmail(email: EmailData, index: number): string {
@@ -299,7 +232,7 @@ function renderEmail(email: EmailData, index: number): string {
  * without it, it would read a mid-history slice as a subscription that started
  * and ended inside that window.
  */
-export function renderSenderSection(
+function renderSenderSection(
   group: SenderGroup,
   emails: EmailData[],
   partOf?: { part: number; total: number },
@@ -427,7 +360,7 @@ function calculateTimeout(estimatedTokens: number): number {
  * mid-generation, by truncating to the last closed subscription object and
  * re-closing the array and root object.
  */
-export function repairTruncatedSubscriptionsJson(text: string): string | null {
+function repairTruncatedSubscriptionsJson(text: string): string | null {
   let inString = false
   let escaped = false
   let depth = 0
@@ -470,11 +403,13 @@ export function repairTruncatedSubscriptionsJson(text: string): string | null {
  * retrying gets the full set, whereas salvaging the partial silently drops
  * subscriptions. Salvage is the last resort, only once retries are exhausted.
  */
+const SalvageSchema = ChargeExtractionResultSchema.partial({ events: true })
+
 async function generateUnitAnalysis(
   unit: AnalysisUnit,
   model: Parameters<typeof generateObject>[0]['model'],
-  maxOutputTokens: number | undefined,
-): Promise<{ charges: RawCharge[]; usage: TokenUsage }> {
+  settings: GenerationSettings,
+): Promise<{ charges: RawCharge[]; events: RawLifecycleEvent[]; usage: TokenUsage }> {
   const system = BATCH_ANALYSIS_SYSTEM_PROMPT
   const timeout = calculateTimeout(unit.estimatedTokens)
   const usage: TokenUsage = { inputTokens: 0, outputTokens: 0 }
@@ -489,13 +424,13 @@ async function generateUnitAnalysis(
           schema: ChargeExtractionResultSchema,
           system,
           prompt: unit.text,
-          temperature: EMAIL_DISCOVERY_CONFIG.analysisModel.temperature,
+          temperature: settings.temperature,
           seed: GENERATION_SEED,
-          maxOutputTokens,
+          maxOutputTokens: settings.maxOutputTokens,
           providerOptions: {
             anthropic: { thinking: { type: 'disabled' } },
             google: { thinkingConfig: { thinkingBudget: 0 } },
-            openrouter: { reasoning: { enabled: false, effort: 'none' } },
+            openrouter: { reasoning: settings.openrouterReasoning },
           },
         }),
         timeout,
@@ -505,7 +440,7 @@ async function generateUnitAnalysis(
       usage.inputTokens += result.usage?.inputTokens || 0
       usage.outputTokens += result.usage?.outputTokens || 0
 
-      return { charges: result.object.charges, usage }
+      return { charges: result.object.charges, events: result.object.events ?? [], usage }
     } catch (error) {
       if (!NoObjectGeneratedError.isInstance(error)) throw error
 
@@ -525,16 +460,27 @@ async function generateUnitAnalysis(
     )
   }
 
-  let salvaged: RawCharge[]
+  let salvaged: { charges: RawCharge[]; events: RawLifecycleEvent[] }
   try {
-    salvaged = ChargeExtractionResultSchema.parse(JSON.parse(repaired)).charges
+    // A response cut off inside `charges` never reached `events`, so the
+    // salvage parse cannot demand them.
+    const parsed = SalvageSchema.parse(JSON.parse(repaired))
+    salvaged = { charges: parsed.charges, events: parsed.events ?? [] }
   } catch (error) {
     throw new Error(
       `Unit ${unit.label} salvage failed: ${error instanceof Error ? error.message : 'unknown error'}`,
     )
   }
 
-  return { charges: salvaged, usage }
+  return { ...salvaged, usage }
+}
+
+/**
+ * One unit through Stage A on the default model, exactly as a scan sends it.
+ * For the live extraction eval (discovery-eval.test.ts); scans use runUnit.
+ */
+export async function extractUnit(unit: AnalysisUnit) {
+  return generateUnitAnalysis(unit, getDefaultModel(), DEFAULT_MODEL_SETTINGS)
 }
 
 /** A unit whose analysis could not be recovered, so its emails yielded nothing. */
@@ -557,7 +503,7 @@ export function isTransientFailure(error: unknown): boolean {
   return error instanceof Error && error.message.startsWith('Timeout after')
 }
 
-export interface BatchAnalysisResult {
+interface BatchAnalysisResult {
   subscriptions: DiscoveredSubscription[]
   /** Every merchant group's outcome, drops included, for telemetry and review. */
   verdicts: ClassificationVerdict[]
@@ -580,6 +526,14 @@ export interface BatchAnalysisResult {
   prefilter?: PrefilterReport
   /** Emails set aside by exclusionFor before analysis, per reason. */
   excluded: Partial<Record<EmailExclusion, number>>
+  /** Charges dropped because no email of their unit prints their amount. */
+  ungroundedAmounts: number
+  /** Charges whose citation was moved to the email that prints their amount. */
+  recitedCharges: number
+  /** Charges dated more than two months from their email. Telemetry only. */
+  farDatedCharges: number
+  /** Lifecycle events (cancellations, expiries, trials) read across the scan. */
+  eventCount: number
 }
 
 /**
@@ -589,54 +543,26 @@ export interface BatchAnalysisResult {
 interface UnitOutcome {
   unit: AnalysisUnit
   charges: SourcedCharge[]
+  events: LifecycleEvent[]
+  ungroundedAmounts: number
+  recitedCharges: number
+  farDatedCharges: number
   failure?: FailedUnit
-}
-
-/**
- * Joins what the model read to what the envelope already told us.
- *
- * The model cites the "EMAIL n" it read a charge from, and everything that can
- * be known without reading the body - sending domain, opt-out header - is
- * attached here from our own copy of that email. Facts we hold are never asked
- * of a model that could get them wrong.
- *
- * That includes whether the email mentions recurring at all, which is how the
- * classifier tells a stated billing period apart from an invented one.
- */
-function attachEnvelope(raw: RawCharge, unit: AnalysisUnit): SourcedCharge | null {
-  const email = unit.emails[raw.email_index - 1]
-  if (!email) return null
-
-  return {
-    email,
-    charge: {
-      ...raw,
-      sender_domain: extractSenderDomain(email.from),
-      list_unsubscribe: email.listUnsubscribe,
-      recurrence_language: mentionsRecurrence(`${email.subject}\n${email.body}`),
-    },
-  }
 }
 
 async function runUnit(
   unit: AnalysisUnit,
   model: Parameters<typeof generateObject>[0]['model'],
-  maxOutputTokens: number | undefined,
+  settings: GenerationSettings,
   totalUsage: TokenUsage,
 ): Promise<UnitOutcome> {
   try {
-    const { charges: raw, usage } = await generateUnitAnalysis(unit, model, maxOutputTokens)
+    const { usage, ...extraction } = await generateUnitAnalysis(unit, model, settings)
 
     totalUsage.inputTokens += usage.inputTokens
     totalUsage.outputTokens += usage.outputTokens
 
-    const charges: SourcedCharge[] = []
-    for (const candidate of raw) {
-      const charge = attachEnvelope(candidate, unit)
-      if (charge) charges.push(charge)
-    }
-
-    return { unit, charges }
+    return { unit, ...sourceUnit(extraction, unit.emails) }
   } catch (error) {
     // One unit is one sender, so a failure here costs that vendor and nothing
     // else. The caller is told which, rather than the scan quietly shrinking.
@@ -652,6 +578,10 @@ async function runUnit(
     return {
       unit,
       charges: [],
+      events: [],
+      ungroundedAmounts: 0,
+      recitedCharges: 0,
+      farDatedCharges: 0,
       failure: {
         label: unit.label,
         emailCount: unit.emailCount,
@@ -697,6 +627,10 @@ export async function analyzeEmailsBatch(
     creditPurchases: 0,
     totalUsage: { inputTokens: 0, outputTokens: 0 },
     excluded: {},
+    ungroundedAmounts: 0,
+    recitedCharges: 0,
+    farDatedCharges: 0,
+    eventCount: 0,
   }
 
   const excluded: Partial<Record<EmailExclusion, number>> = {}
@@ -750,15 +684,10 @@ export async function analyzeEmailsBatch(
 
   const model = config?.byokConfig ? createModel(config.byokConfig) : getDefaultModel()
 
-  // Only the default model's ceiling is known. A BYOK model is whatever the
-  // user picked, so leave the limit unset and let the provider apply its own
-  // maximum rather than guessing one that truncates or gets rejected.
-  const maxOutputTokens = config?.byokConfig
-    ? undefined
-    : EMAIL_DISCOVERY_CONFIG.analysisModel.maxOutputTokens
+  const settings = config?.byokConfig ? BYOK_SETTINGS : DEFAULT_MODEL_SETTINGS
 
   const outcomes = await mapWithConcurrency(units, MAX_CONCURRENT_ANALYSES, (unit) =>
-    runUnit(unit, model, maxOutputTokens, totalUsage),
+    runUnit(unit, model, settings, totalUsage),
   )
 
   for (const [pass, delay] of RECOVERY_PASS_DELAYS_MS.entries()) {
@@ -771,7 +700,7 @@ export async function analyzeEmailsBatch(
     await sleep(delay)
 
     const retried = await mapWithConcurrency(retryable, RECOVERY_CONCURRENCY, (i) =>
-      runUnit(outcomes[i].unit, model, maxOutputTokens, totalUsage),
+      runUnit(outcomes[i].unit, model, settings, totalUsage),
     )
     retryable.forEach((i, k) => (outcomes[i] = retried[k]))
   }
@@ -786,27 +715,21 @@ export async function analyzeEmailsBatch(
 
   const sourced = outcomes.flatMap((o) => o.charges)
   const charges = sourced.map((s) => s.charge)
+  const events = outcomes.flatMap((o) => o.events)
+  const sum = (pick: (o: UnitOutcome) => number) => outcomes.reduce((n, o) => n + pick(o), 0)
 
   // Classified once over the whole scan rather than per unit. A merchant's
   // history can arrive split across units - an oversized sender sliced by date,
   // or receipts reaching us both directly and through a payment processor - and
   // only the full set shows the cadence that says whether it recurs at all.
-  const { subscriptions: classified, verdicts, creditPurchases } = classifyCharges(charges)
+  const { subscriptions, verdicts, creditPurchases, rejectedCount } = decideSubscriptions(
+    charges,
+    events,
+  )
 
   if (report && mode === 'shadow' && filter) {
     const keptKeys = verdicts.filter((v) => v.outcome === 'recurring').map((v) => v.merchant_key)
     Object.assign(report, measurePrefilterLoss(keptKeys, sourced, filter.rejected))
-  }
-
-  // A classified subscription can still be unusable - a name that is only
-  // punctuation, an absurd price, a date the parser cannot read. Rejections are
-  // counted rather than silently dropped.
-  const subscriptions: DiscoveredSubscription[] = []
-  let rejectedCount = 0
-  for (const candidate of classified) {
-    const result = normalizeClassifiedSubscription(candidate)
-    if (result.ok) subscriptions.push(result.subscription)
-    else rejectedCount += 1
   }
 
   if (report) logPrefilter(report, emails.length)
@@ -822,5 +745,9 @@ export async function analyzeEmailsBatch(
     totalUsage,
     prefilter: report,
     excluded,
+    ungroundedAmounts: sum((o) => o.ungroundedAmounts),
+    recitedCharges: sum((o) => o.recitedCharges),
+    farDatedCharges: sum((o) => o.farDatedCharges),
+    eventCount: events.length,
   }
 }

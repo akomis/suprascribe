@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
-export type Step = 'intro' | 'verifying' | 'connect' | 'discovering' | 'results' | 'error'
+type Step = 'intro' | 'verifying' | 'connect' | 'discovering' | 'results' | 'error'
 
 interface OnceStepValue {
   step: Step

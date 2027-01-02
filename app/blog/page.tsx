@@ -1,5 +1,5 @@
 import { BlogCategoryFilter } from '@/components/blog/BlogCategoryFilter'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { PageShell } from '@/components/shared/SEOPage'
 import { SiteFooter } from '@/components/shared/SiteFooter'
 import { Separator } from '@/components/ui/separator'
@@ -7,6 +7,7 @@ import { getBlogPostsNewestFirst } from '@/lib/config/blog'
 import type { BlogPostSummary } from '@/lib/config/blog'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
+import { blogPostListSchema, breadcrumbSchema } from '@/lib/utils/schema'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Blog - Subscription Tips & Privacy Guides',
@@ -46,30 +47,10 @@ const jsonLd = {
       },
       mainEntity: { '@id': 'https://www.suprascribe.com/blog#post-list' },
     },
-    {
-      // The whole index as one machine-readable list. URL and name only - descriptions
-      // belong on the articles themselves.
-      '@type': 'ItemList',
-      '@id': 'https://www.suprascribe.com/blog#post-list',
-      itemListElement: posts.map((post, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        url: `https://www.suprascribe.com/blog/${post.slug}`,
-        name: post.title,
-      })),
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Blog',
-          item: 'https://www.suprascribe.com/blog',
-        },
-      ],
-    },
+    // The whole index as one machine-readable list. URL and name only - descriptions
+    // belong on the articles themselves.
+    blogPostListSchema('https://www.suprascribe.com/blog#post-list', posts),
+    breadcrumbSchema('Blog', 'https://www.suprascribe.com/blog'),
   ],
 }
 

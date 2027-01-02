@@ -1,6 +1,7 @@
 'use client'
 
 import { AddSubscriptionOptions } from '@/components/dashboard/AddSubscriptionOptions'
+// fallow-ignore-next-line circular-dependency -- DiscoveryDialog reopens this dialog via next/dynamic, so the cycle is lazy at runtime (see the note there)
 import { EmailProviderSelection } from '@/components/dashboard/EmailProviderSelection'
 import { SubscriptionForm } from '@/components/dashboard/SubscriptionForm'
 import { Button } from '@/components/ui/button'

@@ -1,5 +1,5 @@
 import { SiteFooter } from '@/components/shared/SiteFooter'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { competitors } from '@/lib/config/comparisons'
@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { breadcrumbTrail } from '@/lib/utils/schema'
 
 export function generateStaticParams() {
   return competitors.map((c) => ({ competitor: c.slug }))
@@ -84,24 +85,10 @@ export default async function CompetitorPage({
           },
         ],
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Compare',
-            item: 'https://www.suprascribe.com/compare',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: `vs. ${competitor.name}`,
-            item: `https://www.suprascribe.com/compare/${slug}`,
-          },
-        ],
-      },
+      breadcrumbTrail(
+        ['Compare', 'https://www.suprascribe.com/compare'],
+        [`vs. ${competitor.name}`, `https://www.suprascribe.com/compare/${slug}`],
+      ),
     ],
   }
 

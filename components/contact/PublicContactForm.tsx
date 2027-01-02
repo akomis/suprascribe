@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import {
+  ContactField,
+  ContactFormActions,
+  useContactSubmit,
+} from '@/components/shared/ContactFormKit'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
-import { useRouter } from 'next/navigation'
 
 interface PublicContactFormProps {
   title: string
@@ -14,8 +17,7 @@ interface PublicContactFormProps {
 }
 
 export function PublicContactForm({ title, description }: PublicContactFormProps) {
-  const router = useRouter()
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { isSubmitting, submit } = useContactSubmit('/api/contact', '/')
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -61,33 +63,7 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
       return
     }
 
-    setIsSubmitting(true)
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        const error = await response.json()
-        throw new Error(error.error || 'Failed to send message')
-      }
-
-      toast.success("Message sent successfully! We'll get back to you soon.")
-      setFormData({ name: '', email: '', subject: '', message: '' })
-
-      setTimeout(() => {
-        router.push('/')
-      }, 2000)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to send message')
-    } finally {
-      setIsSubmitting(false)
-    }
+    await submit(formData, () => setFormData({ name: '', email: '', subject: '', message: '' }))
   }
 
   const isFormValid =
@@ -104,13 +80,7 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Name
-            </label>
+          <ContactField id="name" label="Name">
             <Input
               id="name"
               type="text"
@@ -120,15 +90,9 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
               disabled={isSubmitting}
               className="w-full bg-white dark:bg-neutral-950"
             />
-          </div>
+          </ContactField>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Email
-            </label>
+          <ContactField id="email" label="Email">
             <Input
               id="email"
               type="email"
@@ -138,15 +102,9 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
               disabled={isSubmitting}
               className="w-full bg-white dark:bg-neutral-950"
             />
-          </div>
+          </ContactField>
 
-          <div>
-            <label
-              htmlFor="subject"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Subject
-            </label>
+          <ContactField id="subject" label="Subject">
             <Input
               id="subject"
               type="text"
@@ -156,15 +114,9 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
               disabled={isSubmitting}
               className="w-full bg-white dark:bg-neutral-950"
             />
-          </div>
+          </ContactField>
 
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Message
-            </label>
+          <ContactField id="message" label="Message">
             <Textarea
               id="message"
               value={formData.message}
@@ -173,21 +125,13 @@ export function PublicContactForm({ title, description }: PublicContactFormProps
               disabled={isSubmitting}
               className="w-full min-h-[200px]"
             />
-          </div>
+          </ContactField>
 
-          <div className="flex gap-2 justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => router.push('/')}
-              disabled={isSubmitting}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={isSubmitting || !isFormValid}>
-              {isSubmitting ? 'Sending...' : 'Send Message'}
-            </Button>
-          </div>
+          <ContactFormActions
+            cancelHref="/"
+            isSubmitting={isSubmitting}
+            canSubmit={Boolean(isFormValid)}
+          />
         </form>
       </CardContent>
     </Card>

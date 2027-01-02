@@ -1,9 +1,8 @@
 'use client'
 
-import { InsightsContentBase } from '@/components/dashboard/InsightsContentBase'
+import { InsightsContentBase, InsightsFallback } from '@/components/dashboard/InsightsContentBase'
 import { SubscriptionDetailsDialog } from '@/components/dashboard/SubscriptionDetailsDialog'
 import { ClientOnly } from '@/components/shared/ClientOnly'
-import { Spinner } from '@/components/ui/spinner'
 import { useCurrency } from '@/lib/hooks/useCurrency'
 import type { InsightTab } from '@/lib/types/subscriptions'
 import { useInsightsSuspense } from '@/lib/hooks/useInsights'
@@ -32,14 +31,6 @@ function InsightsContent({ tab, year }: InsightsContentProps) {
       tab={tab}
       year={year}
     />
-  )
-}
-
-function InsightsFallback() {
-  return (
-    <div className="flex items-center justify-center h-[200px] sm:h-[250px]">
-      <Spinner />
-    </div>
   )
 }
 

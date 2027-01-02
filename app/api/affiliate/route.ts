@@ -1,22 +1,12 @@
-import { createClient, createServiceClient } from '@/lib/supabase/server'
+import { withAdminAuth } from '@/lib/api/withAuth'
 import { NextResponse } from 'next/server'
 
-export async function GET() {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  const supabaseAdmin = createServiceClient()
-  const { data: affiliate } = await supabaseAdmin
+export const GET = withAdminAuth(async (_req, { user, admin }) => {
+  const { data: affiliate } = await admin
     .from('AFFILIATES')
     .select('*')
     .eq('user_id', user.id)
     .maybeSingle()
 
   return NextResponse.json({ affiliate })
-}
+})

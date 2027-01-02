@@ -142,7 +142,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'If you want premium features such as automatic inbox scanning, renewal reminders, a spending calendar, and search and filtering, a one-time purchase costs far less over time than a monthly subscription. Paying €15 once works out cheaper than €5 a month within three months, and the gap keeps growing.',
+        text: 'If you want premium features such as automatic inbox scanning and renewal reminders, a one-time purchase costs far less over time than a monthly subscription. Paying €15 once works out cheaper than €5 a month within three months, and the gap keeps growing.',
       },
       {
         type: 'p',
@@ -278,7 +278,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Suprascribe finds subscriptions by scanning your Gmail, Outlook, or iCloud inbox for receipts and renewal notices. You get the same automatic list as a bank-linked app, and it never touches your financial accounts. The free tier is unlimited (no cap on subscriptions, no credit card), and the PRO upgrade that adds email auto-discovery, renewal reminders, and a calendar view is a one-time payment. It is also open source, so you can check the privacy claims yourself.',
+        text: 'Suprascribe finds subscriptions by scanning your Gmail, Outlook, or iCloud inbox for receipts and renewal notices. You get the same automatic list as a bank-linked app, and it never touches your financial accounts. The free tier is unlimited (no cap on subscriptions, no credit card), and the PRO upgrade that adds email auto-discovery and renewal reminders is a one-time payment. It is also open source, so you can check the privacy claims yourself.',
       },
       {
         type: 'ul',
@@ -1293,7 +1293,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Suprascribe scans Gmail, Outlook, iCloud, or any IMAP inbox to find subscriptions automatically. It does not store email content, it never touches your bank, and the free tier lets you track unlimited subscriptions manually. The PRO upgrade (auto-discovery, renewal reminders, calendar view, quick unsubscribe) is a one-time payment.',
+        text: 'Suprascribe scans Gmail, Outlook, iCloud, or any IMAP inbox to find subscriptions automatically. It does not store email content, it never touches your bank, and the free tier lets you track unlimited subscriptions manually. The PRO upgrade (auto-discovery, renewal reminders, quick unsubscribe) is a one-time payment.',
       },
       {
         type: 'callout',
@@ -1445,7 +1445,7 @@ export const comparisonGuides: BlogPost[] = [
       },
       {
         type: 'p',
-        text: 'Suprascribe is web-based, open source, and free for unlimited manual tracking. Connect Gmail or Outlook via OAuth, or iCloud and any other provider over IMAP, and it scans your inbox for subscription-related emails automatically. It needs no bank access, stores no email content and has no subscription cap. PRO adds renewal reminders and a calendar view for a one-time payment.',
+        text: 'Suprascribe is web-based, open source, and free for unlimited manual tracking. Connect Gmail or Outlook via OAuth, or iCloud and any other provider over IMAP, and it scans your inbox for subscription-related emails automatically. It needs no bank access, stores no email content and has no subscription cap. PRO adds renewal reminders for a one-time payment.',
         links: [{ text: 'Suprascribe', href: '/free-subscription-tracker' }],
       },
       {

@@ -67,7 +67,7 @@ const GBP_TIME_ZONES = new Set([
  * EEA timezones bill in euro and UK ones in sterling; everywhere else, and anything
  * unrecognised, bills in USD.
  */
-export function currencyFromTimeZone(timeZone: string | undefined): PricingCurrency {
+function currencyFromTimeZone(timeZone: string | undefined): PricingCurrency {
   if (!timeZone) return 'usd'
   if (GBP_TIME_ZONES.has(timeZone)) return 'gbp'
   if (EEA_TIME_ZONES.has(timeZone)) return 'eur'

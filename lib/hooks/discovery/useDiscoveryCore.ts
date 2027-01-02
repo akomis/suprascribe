@@ -19,7 +19,7 @@ export interface DiscoveryTeaser {
   expiresAt: string
 }
 
-export interface DiscoveryCoreReturn {
+interface DiscoveryCoreReturn {
   isDiscovering: boolean
   discoveredSubscriptions: DiscoveredSubscription[]
   teaser: DiscoveryTeaser | null

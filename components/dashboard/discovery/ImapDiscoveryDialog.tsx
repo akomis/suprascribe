@@ -11,6 +11,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
 import Link from 'next/link'
 import * as React from 'react'
 
@@ -37,11 +38,20 @@ function ImapDiscoveryDialog({
   const [imapPort, setImapPort] = React.useState('993')
   const [imapEmail, setImapEmail] = React.useState('')
   const [imapPassword, setImapPassword] = React.useState('')
+  const [useTls, setUseTls] = React.useState(true)
 
-  const getTlsFromPort = (port: string): boolean => {
-    const portNum = parseInt(port)
-    const securePorts = [993, 465, 587]
-    return securePorts.includes(portNum)
+  // Keep the standard IMAP port pair in step with the toggle: 993 is implicit
+  // TLS, 143 is plain. Any other port is left alone in both directions.
+  const handlePortChange = (port: string) => {
+    setImapPort(port)
+    if (port === '993') setUseTls(true)
+    else if (port === '143') setUseTls(false)
+  }
+
+  const handleTlsChange = (checked: boolean) => {
+    setUseTls(checked)
+    if (checked && imapPort === '143') setImapPort('993')
+    else if (!checked && imapPort === '993') setImapPort('143')
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,7 +61,7 @@ function ImapDiscoveryDialog({
       port: imapPort,
       email: imapEmail,
       password: imapPassword,
-      useTls: getTlsFromPort(imapPort),
+      useTls,
     })
   }
 
@@ -99,10 +109,22 @@ function ImapDiscoveryDialog({
                   type="number"
                   placeholder="993"
                   value={imapPort}
-                  onChange={(e) => setImapPort(e.target.value)}
+                  onChange={(e) => handlePortChange(e.target.value)}
                   disabled={isLoading}
                   required
                 />
+              </div>
+
+              <div className="flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
+                <Label htmlFor="imap-tls">TLS</Label>
+                <div className="flex h-9 items-center">
+                  <Switch
+                    id="imap-tls"
+                    checked={useTls}
+                    onCheckedChange={handleTlsChange}
+                    disabled={isLoading}
+                  />
+                </div>
               </div>
             </div>
 

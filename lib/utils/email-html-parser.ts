@@ -72,7 +72,7 @@ function isTrackingParam(name: string): boolean {
  * its cancel link was removed before the model saw it. They are kept now, minus
  * the tracking payloads that make them long without making them informative.
  */
-export function sanitizeUrl(raw: string): string {
+function sanitizeUrl(raw: string): string {
   const trailing = raw.match(TRAILING_PUNCTUATION)?.[0] ?? ''
   const candidate = trailing ? raw.slice(0, -trailing.length) : raw
 

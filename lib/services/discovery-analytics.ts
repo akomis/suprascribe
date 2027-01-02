@@ -1,13 +1,13 @@
 import { EMAIL_DISCOVERY_CONFIG } from '@/lib/config/email-discovery'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-export type AnalyticsMode = 'full' | 'teaser' | 'one_time'
-export type AnalyticsStatus = 'completed' | 'failed' | 'rate_limited' | 'no_new_email'
+type AnalyticsMode = 'full' | 'teaser' | 'one_time'
+type AnalyticsStatus = 'completed' | 'failed' | 'rate_limited' | 'no_new_email'
 
 /** Exactly one of these is set on a completed attempt, none on a failed one. */
-export type AnalyticsParent = { runId: string } | { teaserId: string } | { oneTimeId: string }
+type AnalyticsParent = { runId: string } | { teaserId: string } | { oneTimeId: string }
 
-export type TokenUsage = { inputTokens: number; outputTokens: number }
+type TokenUsage = { inputTokens: number; outputTokens: number }
 
 /**
  * Estimates run cost from the default analysis model's pricing. BYOK runs bill
@@ -22,7 +22,7 @@ export function estimateCostUsd(usage: TokenUsage): number {
   return parseFloat(total.toFixed(6))
 }
 
-export type AnalyticsEntry = {
+type AnalyticsEntry = {
   /** Null only for the one-time funnel, which is anonymous by design. */
   userId?: string | null
   provider: string

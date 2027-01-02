@@ -1,9 +1,9 @@
-export interface CompetitorAdvantage {
+interface CompetitorAdvantage {
   label: string
   detail?: string
 }
 
-export interface Competitor {
+interface Competitor {
   slug: string
   name: string
   tagline: string

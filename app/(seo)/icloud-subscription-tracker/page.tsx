@@ -7,6 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
+import { SEOChecklist, SEOFeatureGrid } from '@/components/shared/SEOBlocks'
 
 export const metadata: Metadata = buildMetadata({
   title: 'iCloud Subscription Tracker - Free Scan',
@@ -97,17 +98,7 @@ export default function IcloudSubscriptionTrackerPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
-            {icloudFeatures.map((feature) => (
-              <div key={feature.title} className="space-y-2 p-4 border rounded-lg">
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground">{feature.icon}</span>
-                  <h3 className="font-semibold">{feature.title}</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          <SEOFeatureGrid features={icloudFeatures} />
 
           <figure className="space-y-2 mx-auto max-w-sm">
             <Image
@@ -147,17 +138,17 @@ export default function IcloudSubscriptionTrackerPage() {
           </p>
         </div>
 
-        <div className="border rounded-lg p-5 space-y-3">
-          <h3 className="font-semibold">What iCloud scanning finds</h3>
-          <ul className="text-sm text-muted-foreground space-y-1.5">
-            <li>• Apple charges (iCloud+ storage, Apple TV+, Apple Music, Apple One, Arcade)</li>
-            <li>• App Store subscriptions billed through your Apple ID</li>
-            <li>• Services billed directly to your card, which Apple never shows you</li>
-            <li>• Free trials that converted to paid without notice</li>
-            <li>• Annual subscriptions billed once a year and easily forgotten</li>
-            <li>• Receipts sent to a @me.com or @mac.com address you still own</li>
-          </ul>
-        </div>
+        <SEOChecklist
+          title="What iCloud scanning finds"
+          items={[
+            'Apple charges (iCloud+ storage, Apple TV+, Apple Music, Apple One, Arcade)',
+            'App Store subscriptions billed through your Apple ID',
+            'Services billed directly to your card, which Apple never shows you',
+            'Free trials that converted to paid without notice',
+            'Annual subscriptions billed once a year and easily forgotten',
+            'Receipts sent to a @me.com or @mac.com address you still own',
+          ]}
+        />
       </SEOSection>
     </SEOPage>
   )

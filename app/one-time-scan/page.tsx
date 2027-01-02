@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
+import { breadcrumbSchema } from '@/lib/utils/schema'
 
 const CANONICAL = 'https://www.suprascribe.com/one-time-scan'
 // Metadata is baked into the prerendered page and shared across visitors, so it
@@ -46,23 +47,7 @@ const jsonLd = {
       description: DESCRIPTION,
       isPartOf: { '@id': 'https://www.suprascribe.com/#website' },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://www.suprascribe.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'One-Time Subscription Audit',
-          item: CANONICAL,
-        },
-      ],
-    },
+    breadcrumbSchema('One-Time Subscription Audit', CANONICAL),
   ],
 }
 

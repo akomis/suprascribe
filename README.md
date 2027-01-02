@@ -87,7 +87,7 @@ In your Supabase project, go to **Authentication → Providers** and enable Goog
 Discovery runs two models via [OpenRouter](https://openrouter.ai), both on the same key:
 
 - `typesafe/jev-1.13` screens every fetched email and keeps only subscription payments, renewals and cancellations
-- `google/gemini-3.1-flash-lite` extracts the subscription details from the emails that were kept
+- `mistralai/mistral-5-flash` extracts the subscription details from the emails that were kept
 
 Create an account, generate an API key → `MODEL_API_KEY`
 

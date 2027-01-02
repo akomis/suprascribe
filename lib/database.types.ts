@@ -356,6 +356,7 @@ export type Database = {
           source_email: string | null
           start_date: string | null
           subscription_service_id: number
+          unsubscribe_url: string | null
           user_id: string | null
         }
         Insert: {
@@ -370,6 +371,7 @@ export type Database = {
           source_email?: string | null
           start_date?: string | null
           subscription_service_id: number
+          unsubscribe_url?: string | null
           user_id?: string | null
         }
         Update: {
@@ -384,6 +386,7 @@ export type Database = {
           source_email?: string | null
           start_date?: string | null
           subscription_service_id?: number
+          unsubscribe_url?: string | null
           user_id?: string | null
         }
         Relationships: [

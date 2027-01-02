@@ -21,7 +21,7 @@ const sections: ShowcaseSection[] = [
     id: 'discovery',
     title: 'Track subscriptions without the work',
     description:
-      'Automatically detect subscriptions from your email inbox. Connect via Gmail, Outlook, iCloud or use IMAP for any email provider. Our system scans in a privacy-aware way for recurring charges, making it effortless to keep track of everything. No manual labor and the possibility of uncovering potentially forgotten subscriptions.',
+      'Skip the manual tracking and sheets by automatically detecting subscriptions from your email inbox. Connect via Gmail, Outlook, iCloud or use IMAP for any email provider. Our system scans in a privacy-aware way for recurring charges, making it effortless to keep track of everything. No manual labor and the possibility of uncovering potentially forgotten subscriptions.',
     component: DemoDiscovery,
   },
   {
@@ -42,7 +42,7 @@ const sections: ShowcaseSection[] = [
     id: 'overview',
     title: 'Understand where your money goes',
     description:
-      'Get a comprehensive view of all your (active & past) subscriptions in one place. Track your monthly and annual spending (current & forecast), see upcoming renewals, and understand exactly where your money goes all in a clean and modern interface.',
+      'Get a comprehensive view of all your (active & past) subscriptions in one place. Track your monthly and annual spending (current & forecast), see upcoming renewals, and understand exactly where your money goes all in a clean and modern interface. See your subscriptions your way: pick the list, calendar or bubble view that suits you, then search, sort and group them by service, category or payment method until it feels just right.',
     component: DemoOverview,
   },
 ]

@@ -18,6 +18,53 @@ export function fromDateString(value: string): Date {
   return new Date(y, m - 1, d)
 }
 
+/** `days` after (or before, when negative) `from`, as "YYYY-MM-DD" in local time. */
+export function shiftDate(from: Date, days: number): string {
+  const date = new Date(from)
+  date.setDate(date.getDate() + days)
+  return toDateString(date)
+}
+
+/**
+ * Whole days from one "YYYY-MM-DD" to another. Both sides parse the same way, so
+ * the result does not depend on the timezone.
+ */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((new Date(to).getTime() - new Date(from).getTime()) / 86_400_000)
+}
+
+type CalendarPeriod = 'WEEKLY' | 'MONTHLY' | 'QUARTERLY' | 'YEARLY'
+
+const MONTHS_PER_PERIOD: Record<Exclude<CalendarPeriod, 'WEEKLY'>, number> = {
+  MONTHLY: 1,
+  QUARTERLY: 3,
+  YEARLY: 12,
+}
+
+/**
+ * `count` billing cycles after a "YYYY-MM-DD", on the calendar a biller uses.
+ *
+ * A monthly plan renews on the same day of the month, not every 30 days: 30-day
+ * steps put a Jan 31 charge's renewal on Mar 2 and drift a year of renewals by
+ * five days. A day the target month lacks is clamped to its last day (Jan 31 ->
+ * Feb 28), and always measured from `date` itself, so stepping several cycles at
+ * once does not inherit an earlier clamp (Jan 31 + 2 months is Mar 31, not 28).
+ *
+ * Done on the date's own digits in UTC, so the answer never depends on the
+ * timezone the server runs in.
+ */
+export function addPeriod(date: string, period: CalendarPeriod, count = 1): string {
+  const [y, m, d] = date.slice(0, 10).split('-').map(Number)
+
+  if (period === 'WEEKLY') {
+    return new Date(Date.UTC(y, m - 1, d + 7 * count)).toISOString().slice(0, 10)
+  }
+
+  const monthIndex = m - 1 + MONTHS_PER_PERIOD[period] * count
+  const lastDay = new Date(Date.UTC(y, monthIndex + 1, 0)).getUTCDate()
+  return new Date(Date.UTC(y, monthIndex, Math.min(d, lastDay))).toISOString().slice(0, 10)
+}
+
 /**
  * Long-form date for blog bylines and post cards (e.g. "1 September 2026"). Deliberately
  * distinct from formatDisplayDate, which uses the ordinal US style.

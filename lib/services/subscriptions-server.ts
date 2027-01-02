@@ -7,15 +7,11 @@ import {
 import { toMonthlyCost } from '@/lib/utils'
 import type { MergedSubscriptionResponse } from '@/lib/types/subscriptions'
 
-export async function fetchSubscriptionsServer(): Promise<MergedSubscriptionResponse[]> {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+type ServerClient = Awaited<ReturnType<typeof createClient>>
 
-  if (!user) return []
-
-  const { data, error } = await supabase
+/** The user's live subscription rows, newest first, with their service joined. */
+export function queryUserSubscriptions(supabase: ServerClient, userId: string) {
+  return supabase
     .from('USER_SUBSCRIPTIONS')
     .select(
       `
@@ -23,13 +19,15 @@ export async function fetchSubscriptionsServer(): Promise<MergedSubscriptionResp
       subscription_service:SUBSCRIPTION_SERVICES!subscription_service_id(name, url, unsubscribe_url, category)
       `,
     )
-    .eq('user_id', user.id)
+    .eq('user_id', userId)
     .is('deleted_at', null)
     .order('created_at', { ascending: false })
+}
 
-  if (error || !data) return []
+type SubscriptionRows = NonNullable<Awaited<ReturnType<typeof queryUserSubscriptions>>['data']>
 
-  const mergedMap = mergeSubscriptionsByService(data, 'average')
+function toMergedResponses(rows: SubscriptionRows): MergedSubscriptionResponse[] {
+  const mergedMap = mergeSubscriptionsByService(rows, 'average')
   const today = new Date()
 
   return Array.from(mergedMap.values()).map(({ subscriptions: subs, merged }) => {
@@ -63,4 +61,30 @@ export async function fetchSubscriptionsServer(): Promise<MergedSubscriptionResp
       totalSpent: subs.reduce((sum, s) => sum + (s.price || 0), 0),
     }
   })
+}
+
+/** One entry per service with this year's spend and forecast. Throws on a query error. */
+export async function fetchMergedSubscriptions(
+  supabase: ServerClient,
+  userId: string,
+): Promise<MergedSubscriptionResponse[]> {
+  const { data, error } = await queryUserSubscriptions(supabase, userId)
+  if (error) throw new Error(error.message)
+  return toMergedResponses(data ?? [])
+}
+
+/** For server components: the signed-in user's subscriptions, or [] when signed out or on error. */
+export async function fetchSubscriptionsServer(): Promise<MergedSubscriptionResponse[]> {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) return []
+
+  try {
+    return await fetchMergedSubscriptions(supabase, user.id)
+  } catch {
+    return []
+  }
 }

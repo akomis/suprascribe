@@ -211,7 +211,9 @@ export default function DemoDiscovery() {
   return (
     <div className="flex flex-col gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl border bg-background max-h-[400px] sm:max-h-[450px] overflow-hidden">
       <div className="space-y-1">
-        <h3 className="font-semibold text-sm sm:text-base">Subscriptions Discovered</h3>
+        <h3 className="font-semibold text-sm sm:text-base">
+          Subscriptions Automatically Discovered
+        </h3>
         <p className="text-xs sm:text-sm text-muted-foreground">
           Found {DEMO_ITEMS.length} subscriptions in your inbox.
         </p>

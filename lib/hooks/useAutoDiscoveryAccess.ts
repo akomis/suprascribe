@@ -2,7 +2,7 @@ import { useFeatureAccess, type FeatureAccessResult } from './useFeatureAccess'
 import { useBYOKSettings } from './useBYOKSettings'
 import { useTeaserStatus } from './discovery/useTeaserStatus'
 
-export interface AutoDiscoveryAccessResult extends FeatureAccessResult {
+interface AutoDiscoveryAccessResult extends FeatureAccessResult {
   hasByokAccess: boolean
   // BASIC user (no BYOK) who hasn't yet used their one free teaser scan.
   canRunFreeTeaser: boolean

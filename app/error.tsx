@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect } from 'react'
+import { useReportError } from '@/lib/hooks/useReportError'
 import { ReturnHomeButton } from '@/components/shared/return-home-button'
 
 export default function Error({
@@ -12,10 +12,7 @@ export default function Error({
   error: Error & { digest?: string }
   reset: () => void
 }) {
-  useEffect(() => {
-    console.error(error)
-    import('posthog-js').then(({ default: posthog }) => posthog.captureException(error))
-  }, [error])
+  useReportError(error)
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-4">

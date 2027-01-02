@@ -7,78 +7,46 @@ import type {
 import { isDuplicateSubscription } from '@/lib/utils'
 import { serviceKey } from '@/lib/utils/service-key'
 
-export type IntakeResult =
+type IntakeResult =
   | { ok: true; subscription: UserSubscriptionWithDetails }
   | { ok: false; error: string; status: number }
 
 type ServiceError = { error: string; status: number }
 type ServiceResult = { serviceId: number } | ServiceError
 
-// Generic billing/app-store hosts that are wrongly curated as service domains on some
-// rows (e.g. a payment processor). Never derive an unsubscribe_url from these.
-const NON_SERVICE_HOSTS = new Set([
-  'stripe.com',
-  'paddle.com',
-  'apple.com',
-  'apps.apple.com',
-  'itunes.apple.com',
-  'play.google.com',
-  'market.android.com',
-])
+/**
+ * What a user's save may contribute to the shared catalogue.
+ *
+ * `unsubscribe_url` is excluded on purpose. Every user can read the catalogue, and
+ * a cancel or unsubscribe link taken from someone's email or typed by hand can carry
+ * a token that identifies them. Catalogue links are curated by hand; a user's own
+ * link is stored on their USER_SUBSCRIPTIONS row.
+ */
+type CatalogueServiceInput = Omit<SubscriptionServiceInsert, 'unsubscribe_url'>
 
-function hostnameFromUrl(url: string): string | undefined {
+/** Drops credentials, query and fragment, where a pasted service URL could carry identifiers. */
+function catalogueUrl(url: string | null | undefined): string | undefined {
+  if (!url) return undefined
   try {
-    return new URL(url.startsWith('http') ? url : `https://${url}`).hostname
-      .replace(/^www\./, '')
-      .toLowerCase()
+    const parsed = new URL(/^https?:\/\//i.test(url) ? url : `https://${url}`)
+    const path = parsed.pathname === '/' ? '' : parsed.pathname
+    return `${parsed.origin}${path}`
   } catch {
     return undefined
   }
 }
 
-// Derives an unsubscribe_url for a service from a curated sibling row sharing the same
-// domain, so tier/variant rows ("Spotify Premium Individual") inherit the canonical cancel
-// link. Returns undefined when the host is generic, unknown, or maps to more than one
-// distinct unsubscribe_url (ambiguous - e.g. amazon.com → Amazon Prime vs AWS).
-async function deriveUnsubscribeUrlByDomain(
-  supabase: SupabaseClient,
-  url: string | null | undefined,
-): Promise<string | undefined> {
-  if (!url) return undefined
-  const host = hostnameFromUrl(url)
-  if (!host || NON_SERVICE_HOSTS.has(host)) return undefined
-
-  const { data, error } = await supabase
-    .from('SUBSCRIPTION_SERVICES')
-    .select('unsubscribe_url')
-    .contains('domains', [host])
-    .not('unsubscribe_url', 'is', null)
-
-  if (error || !data || data.length === 0) return undefined
-
-  const distinct = Array.from(
-    new Set(data.map((r) => r.unsubscribe_url).filter((u): u is string => Boolean(u))),
-  )
-  return distinct.length === 1 ? distinct[0] : undefined
-}
-
 async function updateExistingService(
   supabase: SupabaseClient,
-  existing: { id: number; url: string | null; unsubscribe_url: string | null },
-  serviceData: SubscriptionServiceInsert,
+  existing: { id: number; url: string | null },
+  serviceData: CatalogueServiceInput,
 ): Promise<ServiceResult> {
-  const updateData: Partial<SubscriptionServiceInsert> = {}
-  if (!existing.url && serviceData.url) updateData.url = serviceData.url
-  if (serviceData.unsubscribe_url) updateData.unsubscribe_url = serviceData.unsubscribe_url
-  else if (!existing.unsubscribe_url) {
-    const derived = await deriveUnsubscribeUrlByDomain(supabase, serviceData.url ?? existing.url)
-    if (derived) updateData.unsubscribe_url = derived
-  }
+  const url = catalogueUrl(serviceData.url)
 
-  if (Object.keys(updateData).length > 0) {
+  if (!existing.url && url) {
     const { error } = await supabase
       .from('SUBSCRIPTION_SERVICES')
-      .update(updateData)
+      .update({ url })
       .eq('id', existing.id)
     if (error) return { error: `Error updating service: ${error.message}`, status: 500 }
   }
@@ -87,15 +55,12 @@ async function updateExistingService(
 
 async function createNewService(
   supabase: SupabaseClient,
-  serviceData: SubscriptionServiceInsert,
+  serviceData: CatalogueServiceInput,
 ): Promise<ServiceResult> {
-  const unsubscribeUrl =
-    serviceData.unsubscribe_url ?? (await deriveUnsubscribeUrlByDomain(supabase, serviceData.url))
-
+  const url = catalogueUrl(serviceData.url)
   const serviceToCreate = {
     name: serviceData.name,
-    ...(serviceData.url && { url: serviceData.url }),
-    ...(unsubscribeUrl && { unsubscribe_url: unsubscribeUrl }),
+    ...(url && { url }),
     ...(serviceData.category && { category: serviceData.category }),
   }
 
@@ -133,13 +98,10 @@ async function createNewService(
 async function findServiceByKey(
   supabase: SupabaseClient,
   name: string,
-): Promise<
-  | { service: { id: number; url: string | null; unsubscribe_url: string | null } | null }
-  | ServiceError
-> {
+): Promise<{ service: { id: number; url: string | null } | null } | ServiceError> {
   const { data, error } = await supabase
     .from('SUBSCRIPTION_SERVICES')
-    .select('id, url, unsubscribe_url')
+    .select('id, url')
     .eq('name_key', serviceKey(name))
     .maybeSingle()
 
@@ -149,7 +111,7 @@ async function findServiceByKey(
 
 async function upsertService(
   supabase: SupabaseClient,
-  serviceData: SubscriptionServiceInsert,
+  serviceData: CatalogueServiceInput,
 ): Promise<ServiceResult> {
   const found = await findServiceByKey(supabase, serviceData.name!)
   if ('error' in found) return found
@@ -212,7 +174,7 @@ async function extendExistingPeriod(
   return { ok: true, subscription: full as UserSubscriptionWithDetails }
 }
 
-export interface IntakeOptions {
+interface IntakeOptions {
   /**
    * Merge a new period into an overlapping one for the same service and cycle
    * instead of inserting a second row. Set for discovery imports, where the
@@ -224,7 +186,7 @@ export interface IntakeOptions {
 
 export async function intakeSubscription(
   supabase: SupabaseClient,
-  serviceData: SubscriptionServiceInsert,
+  serviceData: CatalogueServiceInput,
   subscriptionData: Omit<UserSubscriptionInsert, 'subscription_service_id'>,
   options: IntakeOptions = {},
 ): Promise<IntakeResult> {
@@ -335,7 +297,7 @@ export async function intakeSubscription(
 export async function updateSubscription(
   supabase: SupabaseClient,
   subscriptionId: number,
-  serviceData: SubscriptionServiceInsert,
+  serviceData: CatalogueServiceInput,
   subscriptionData: Omit<UserSubscriptionInsert, 'subscription_service_id'>,
   userId?: string,
   oldServiceId?: number,

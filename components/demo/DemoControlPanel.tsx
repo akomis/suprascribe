@@ -1,6 +1,7 @@
 'use client'
 
 import { DemoSignUpPromptDialog } from '@/components/demo/DemoSignUpPromptDialog'
+import { CalculationModeSelector } from '@/components/dashboard/settings/CalculationModeSelector'
 import { CurrencySelector } from '@/components/dashboard/settings/CurrencySelector'
 import { PWAInstallRow } from '@/components/dashboard/settings/PWAInstallRow'
 import { ThemePicker } from '@/components/dashboard/settings/ThemePicker'
@@ -43,6 +44,7 @@ export function DemoControlPanel() {
               <ThemePicker triggerClassName="w-full" />
             </div>
           </div>
+          <CalculationModeSelector triggerClassName="w-full text-xs sm:text-sm" />
           <Button
             variant="outline"
             type="button"

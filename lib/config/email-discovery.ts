@@ -10,6 +10,30 @@ export const EMAIL_DISCOVERY_CONFIG = {
     'monthly charge',
     'auto-renewal',
     'recurring payment',
+    // Single words, matching the breadth Outlook already gets from its token
+    // list: "Thanks for your payment", "Your bill is ready", "You've been
+    // charged" and "Payment successful" matched none of the phrases above, so
+    // the same mailbox found different subscriptions per provider. Gmail
+    // matches subject words, not prefixes, so inflections are listed one by one.
+    'payment',
+    'billing',
+    'bill',
+    'charge',
+    'charged',
+    // Lifecycle mail. A cancellation, expiry or trial-ending notice is what
+    // says a subscription will NOT charge again, or is about to start charging,
+    // and those subjects rarely say "receipt" or "invoice". The Jev pre-filter
+    // drops whatever extra noise these words bring in before Stage A sees it.
+    'trial',
+    'cancelled',
+    'canceled',
+    'cancellation',
+    'expired',
+    'expiring',
+    'expires',
+    'renews',
+    'renewed',
+    'plan',
     // No "order confirmation": the prompt tells the model to skip those emails
     // outright, so fetching them only spends tokens and crowds the scan cap with
     // retail orders that keep surfacing as fake monthly subscriptions.
@@ -33,6 +57,17 @@ export const EMAIL_DISCOVERY_CONFIG = {
     'membership',
     'recurring',
     'charge',
+    // Lifecycle mail - see the note on subjectKeywords.
+    'bill',
+    'trial',
+    'cancelled',
+    'canceled',
+    'cancellation',
+    'expired',
+    'expires',
+    'renews',
+    'renewed',
+    'plan',
   ],
 
   // Senders whose mail is billing mail regardless of what the subject says.
@@ -76,16 +111,20 @@ export const EMAIL_DISCOVERY_CONFIG = {
 
   analysisModel: {
     provider: 'OpenRouter',
-    // Not 2.5-flash-lite: Google closed it to new projects, so a BYOK key could
-    // not use it, and only AI Studio served it - an upstream rate limit had no
-    // fallback. 3.1 is served by both AI Studio and Vertex.
-    modelName: 'google/gemini-3.1-flash-lite',
-    temperature: 0,
-    inputCostPerMillion: 0.25,
-    outputCostPerMillion: 1.5,
+    modelName: 'mistralai/mistral-5-flash',
+    // Must stay on. Mistral's default, cheaper endpoint trains on what it is
+    // sent, and these are users' emails. Requests fail rather than fall back.
+    zeroDataRetention: true,
+    // This model always reasons, so it cannot be switched off. Reasoning tokens
+    // are billed as output. It also takes no temperature: sending one leaves
+    // OpenRouter no endpoint to route to (see require_parameters).
+    reasoningEffort: 'low',
+    // Price of the zero-data-retention endpoint, not the listed headline price.
+    inputCostPerMillion: 0.21,
+    outputCostPerMillion: 0.6,
     // This model's documented output ceiling. Keep in step with modelName:
     // set too low it truncates mid-JSON, and a provider rejects it if too high.
-    maxOutputTokens: 65_535,
+    maxOutputTokens: 262_144,
   },
 
   // TypeSafe's Jev sorts every keyword-matched email into a kind - subscription
@@ -141,7 +180,7 @@ export function prefilterMode(): PrefilterMode {
   return PREFILTER_MODE
 }
 
-export interface SearchQueryOptions {
+interface SearchQueryOptions {
   /** Sender domains treated as billing mail whatever the subject says. */
   senders?: readonly string[]
   /**
@@ -159,7 +198,7 @@ function toGmailDate(date: Date): string {
   return `${date.getUTCFullYear()}/${date.getUTCMonth() + 1}/${date.getUTCDate()}`
 }
 
-export function toIsoDate(date: Date): string {
+function toIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10)
 }
 

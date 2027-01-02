@@ -20,7 +20,7 @@ import { mentionsRecurrence } from '@/lib/utils/recurrence-language'
  * the model itself - callers get the partition and counts.
  */
 
-export const EMAIL_KINDS = [
+const EMAIL_KINDS = [
   'subscription_charge',
   'renewal',
   'cancellation',
@@ -77,7 +77,7 @@ const EMAIL_KIND_QUESTION = {
   } satisfies Record<EmailKind, string[]>,
 } as const
 
-export interface PrefilterResult {
+interface PrefilterResult {
   /** Emails to analyze, in input order. */
   kept: EmailData[]
   /** Emails the model judged not subscription-related. Identity, not content. */

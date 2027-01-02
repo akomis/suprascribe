@@ -240,7 +240,7 @@ function PricingFields({
 }) {
   // A subscription can be stored in any ISO-4217 currency, while the picker only
   // offers the ones with an exchange rate. Without appending the current value
-  // the trigger would render blank for, say, a SEK subscription, and the code
+  // the trigger would render blank for, say, a CZK subscription, and the code
   // would be lost the moment the user touched the field.
   const currencyOptions = React.useMemo(() => {
     const offered = Object.entries(CURRENCIES).map(([code, { symbol }]) => ({ code, symbol }))
@@ -282,7 +282,7 @@ function PricingFields({
           <Input
             id="cost"
             type="number"
-            className="pl-6"
+            className={currencySymbol.length > 2 ? 'pl-12' : 'pl-9'}
             min="0.01"
             step="0.01"
             value={cost}

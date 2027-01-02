@@ -2,7 +2,7 @@ import { SEOPage } from '@/components/shared/SEOPage'
 import { SEOSection } from '@/components/shared/SEOSection'
 import { faqItems } from '@/lib/config/faq'
 import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from '@/lib/utils/schema'
-import { Bell, CalendarDays, Search, Zap } from 'lucide-react'
+import { Bell, Search, Zap } from 'lucide-react'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import { buildProOfferJsonLd } from '@/lib/config/pricing'
@@ -54,13 +54,6 @@ const managementFeatures = [
     title: 'Renewal Reminders',
     description:
       "Get an email before each renewal so you can decide whether to keep or cancel before you're charged.",
-    tier: 'PRO',
-  },
-  {
-    icon: <CalendarDays className="h-6 w-6" />,
-    title: 'Calendar View',
-    description:
-      'See upcoming renewals on a calendar. Know exactly when money leaves your account each month.',
     tier: 'PRO',
   },
   {
@@ -118,11 +111,12 @@ export default function FreeSubscriptionManagerPage() {
               <li>• Unlimited manual subscriptions</li>
               <li>• Full dashboard with spend insights</li>
               <li>• Complete subscription history</li>
+              <li>• List, calendar and bubble views of your renewals</li>
+              <li>• Search, sort and group your subscriptions</li>
               <li>• Multi-currency support</li>
             </ul>
             <p className="text-xs text-muted-foreground pt-1">
-              PRO (one-time purchase) adds auto-discovery, reminders, calendar view, search, and
-              unsubscribe assistance.
+              PRO (one-time purchase) adds auto-discovery, reminders, and unsubscribe assistance.
             </p>
           </div>
         </div>

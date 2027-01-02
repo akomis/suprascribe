@@ -220,7 +220,7 @@ export function SubscriptionCalculator() {
                   step="0.01"
                   placeholder="0.00"
                   aria-label={`Subscription ${index + 1} price`}
-                  className="pl-9"
+                  className={currencySymbol.length > 2 ? 'pl-12' : 'pl-9'}
                 />
               </div>
               <Select

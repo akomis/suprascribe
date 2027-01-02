@@ -1,6 +1,6 @@
 {
   "name": "suprascribe",
-  "version": "1.9.0",
+  "version": "2.0.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "scripts": {
@@ -9,12 +9,17 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "eval:discovery": "DISCOVERY_EVAL=1 vitest run lib/services/discovery-eval.test.ts",
     "blog:check": "vitest run lib/config/blog",
+    "blog:candidates": "node --env-file=.env scripts/cancel-guide-candidates.mjs",
     "start": "next start",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "health": "fallow dead-code && fallow duplication && fallow architecture",
+    "health:pr": "fallow audit",
+    "health:report": "fallow health --hotspots --targets",
     "prepare": "simple-git-hooks",
     "indexnow": "node scripts/indexnow.mjs",
     "analyze": "ANALYZE=true next build"
@@ -94,6 +99,7 @@
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-unused-imports": "^4.2.0",
+    "fallow": "^4.0.0",
     "globals": "^16.1.0",
     "lint-staged": "^16.2.4",
     "prettier": "^3.6.2",

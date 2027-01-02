@@ -704,14 +704,14 @@ function TeaserLockedView({ teaser, onClose }: { teaser: DiscoveryTeaser; onClos
         />
       </div>
 
+      <OneTimePurchaseNote className="text-right pb-3" />
+
       <DialogFooter className="flex-col sm:flex-row gap-2">
         <Button variant="outline" onClick={onClose}>
           Maybe later
         </Button>
         <UpgradeButton text="Upgrade to import & manage" location="discovery_teaser" />
       </DialogFooter>
-
-      <OneTimePurchaseNote className="text-right pt-3" />
     </div>
   )
 }

@@ -1,8 +1,9 @@
 export const BATCH_ANALYSIS_SYSTEM_PROMPT = `You read billing emails and report the payments they describe.
 
-TASK: Return one object per payment found. You are NOT deciding what is a
-subscription - a separate step does that by comparing payments over time. Your
-job is to report accurately what each individual email says.
+TASK: Return one object in "charges" per payment found, and one object in
+"events" per cancellation, expiry or trial notice found. You are NOT deciding
+what is a subscription - a separate step does that by comparing payments over
+time. Your job is to report accurately what each individual email says.
 
 INPUT FORMAT:
 - Emails arrive in sections. A section is headed either
@@ -38,7 +39,7 @@ ONE EMAIL IS ONE OBJECT:
 - Likewise never emit one object under the company's legal name and another
   under the product name for the same charge - pick the product name, report once
 - Every object MUST carry the email_index of the "EMAIL n" it was read from
-- Return an empty array if the emails describe no payments at all
+- Return an empty "charges" array if the emails describe no payments at all
 
 WHAT TO REPORT:
 - Any email describing money charged, owed, or about to be charged
@@ -51,7 +52,8 @@ WHAT TO REPORT:
   - "failed_payment" - a payment that was declined, failed or unsuccessful; no
     money moved, so it is never a "receipt". Still report the amount attempted
   - "other" - anything else describing an amount
-- Skip only pure marketing with no amount in it at all
+- An email with no amount can still matter: see EVENTS. Skip only pure
+  marketing that is neither a payment nor an event
 
 MERCHANT AND PLAN:
 - merchant is the PRODUCT the customer thinks they are paying for, named the way
@@ -135,6 +137,34 @@ FLAGS:
   monthly plan AND bill usage or sell credits, and they are different things -
   report each email for what it is. When the email bills a plan fee, even with
   usage lines beside it, or buys a period of access, this is false
+
+EVENTS - things that happen to a subscription without money moving:
+- Report these in "events", never in "charges". They usually carry NO amount;
+  that is expected - report them anyway
+- kind, exactly one of:
+  - "cancelled" - the subscription was cancelled, or set not to renew ("your
+    subscription has been cancelled", "auto-renew is off", "will not renew",
+    "we're sorry to see you go")
+  - "expired" - the subscription or membership has ended or lapsed ("your
+    plan has expired", "your membership ended")
+  - "trial_started" - a free or introductory trial began ("your 14-day free
+    trial has started")
+  - "trial_ends" - a trial is ending or about to convert to a paid plan ("your
+    trial ends on March 3", "you will be charged when your trial ends")
+- effective_date (YYYY-MM-DD): for cancelled/expired, the LAST DAY of access
+  ("you can keep using Pro until March 3" gives 2026-03-03). For trials, the
+  day the trial ends and the first charge lands. Resolve relative wording
+  ("ends in 3 days") against the email's DATE. Omit when the email gives
+  neither a date nor relative wording
+- next_amount, currency, stated_period: for trials, the price and cycle that
+  follow the trial ("then $9.99/month" is next_amount 9.99, currency USD,
+  stated_period MONTHLY). Omit what the email does not state
+- merchant and plan follow the same rules as for charges
+- A declined or failed payment is a CHARGE with doc_type "failed_payment", not
+  an event
+- A trial receipt for $0.00 is a charge with is_trial true AND, when it says a
+  trial started or when it ends, also an event
+- Return an empty "events" array when there are none
 
 SERVICE_URL: the merchant's main website URL with https://, when the email
 gives one. Omit rather than invent.

@@ -6,6 +6,7 @@ const DataProtectionLevel = {
   CRITICAL: 'CRITICAL',
 } as const
 
+// fallow-ignore-next-line unused-type
 export type DataProtectionLevel = (typeof DataProtectionLevel)[keyof typeof DataProtectionLevel]
 
 // fallow-ignore-next-line unused-type
@@ -110,6 +111,15 @@ const _DATA_CLASSIFICATION = {
     protectionMechanism: 'Every query is filtered by user_id; no bulk exposure endpoints',
   },
 
+  USER_UNSUBSCRIBE_LINK: {
+    level: DataProtectionLevel.MEDIUM,
+    description:
+      "A user's own cancel or unsubscribe link for a subscription, which may contain a token identifying them",
+    storageLocation: 'USER_SUBSCRIPTIONS.unsubscribe_url column',
+    protectionMechanism:
+      'Stored only on the owning user row; never copied to the shared SUBSCRIPTION_SERVICES catalog',
+  },
+
   USER_SETTINGS: {
     level: DataProtectionLevel.MEDIUM,
     description: 'User tier (BASIC/PRO), active API key reference, and notification preferences',
@@ -148,7 +158,8 @@ const _DATA_CLASSIFICATION = {
     level: DataProtectionLevel.PUBLIC,
     description: 'Global catalog of known subscription services: names, URLs, categories, logos',
     storageLocation: 'SUBSCRIPTION_SERVICES table',
-    protectionMechanism: 'None required; data is intentionally public',
+    protectionMechanism:
+      'Data is intentionally public; unsubscribe links are curated and never written from user or email data',
   },
 
   FEATURE_FLAGS: {

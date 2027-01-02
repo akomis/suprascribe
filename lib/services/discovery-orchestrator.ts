@@ -21,7 +21,7 @@ import { buildTeaserPreview } from '@/lib/utils/teaser-preview'
 import { encryptApiKey } from '@/lib/utils/server-crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-export type OrchestratorInput =
+type OrchestratorInput =
   | { provider: 'google' | 'microsoft'; token: string }
   | { provider: 'imap'; credentials: ImapCredentials }
 
@@ -393,6 +393,12 @@ export async function runDiscovery(
     if (verdict.outcome === 'recurring' && verdict.evidence) {
       keptByReason[verdict.evidence] = (keptByReason[verdict.evidence] ?? 0) + 1
     }
+    // Kept, but evidence says it will not charge again. Counted beside the
+    // admitting rule so a wrongly "cancelled" subscription names its cause.
+    if (verdict.outcome === 'recurring' && verdict.stopped) {
+      const key = `stopped_${verdict.stopped}`
+      keptByReason[key] = (keptByReason[key] ?? 0) + 1
+    }
   }
 
   // A subscription the classifier accepted and the normalizer then rejected is
@@ -402,6 +408,14 @@ export async function runDiscovery(
   // Never a group, so never a verdict - but the count belongs in the same
   // histogram, because it is the rule most likely to be over-reaching.
   if (result.creditPurchases > 0) droppedByReason.credit_purchase = result.creditPurchases
+  // A figure no email of its unit prints is not evidence. The rule most able to
+  // delete a real subscription if amount parsing misses a notation, so watched.
+  if (result.ungroundedAmounts > 0) droppedByReason.ungrounded_amount = result.ungroundedAmounts
+  // Not drops - the charge survived on the email that really prints it - but a
+  // rising count means units are too large for the model to cite reliably.
+  if (result.recitedCharges > 0) keptByReason.recited_charge = result.recitedCharges
+  if (result.farDatedCharges > 0) keptByReason.far_dated_charge = result.farDatedCharges
+  if (result.eventCount > 0) keptByReason.lifecycle_events = result.eventCount
   // Emails rather than groups, but the same question: what never reached a verdict.
   for (const [reason, count] of Object.entries(result.excluded)) {
     if (count) droppedByReason[`excluded_${reason}`] = count

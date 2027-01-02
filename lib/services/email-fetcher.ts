@@ -8,8 +8,7 @@ import { mapWithConcurrency } from '@/lib/utils/concurrency'
 import Imap from 'imap'
 import type { Readable } from 'stream'
 import { simpleParser } from 'mailparser'
-
-export type { EmailData }
+import { sleep } from '@/lib/utils/async'
 
 // Gmail wants one request per message. Unbounded fan-out earned 429s and, since
 // an exhausted retry returned null, the dropped messages were invisible.
@@ -59,17 +58,13 @@ interface OutlookMessage {
  * `<https://acme.com/unsub?u=1>, <mailto:unsub@acme.com>`. Only the https form
  * is useful to show a user, and it is preferred even when a mailto comes first.
  */
-export function parseListUnsubscribe(raw: string | undefined): string | undefined {
+function parseListUnsubscribe(raw: string | undefined): string | undefined {
   if (!raw) return undefined
 
   const uris = Array.from(raw.matchAll(/<([^>]+)>/g), (m) => m[1].trim())
   const candidates = uris.length > 0 ? uris : [raw.trim()]
 
   return candidates.find((uri) => /^https:\/\//i.test(uri))
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 /** Whether it is worth trying this status again, and how long to wait first. */
@@ -197,7 +192,7 @@ export async function fetchGmailEmails(
 
         const subject = header('subject') || 'No Subject'
         const from = header('from') || 'Unknown'
-        const date = header('date') || new Date().toISOString()
+        const date = gmailReceivedAt(messageData.internalDate, header('date'))
         const listUnsubscribe = parseListUnsubscribe(header('list-unsubscribe'))
 
         const body = extractGmailBody(messageData.payload)
@@ -213,6 +208,25 @@ export async function fetchGmailEmails(
       `Failed to fetch Gmail emails: ${error instanceof Error ? error.message : 'Unknown error'}`,
     )
   }
+}
+
+/**
+ * When Gmail received the message, as ISO-8601.
+ *
+ * The Date header is RFC 2822 ("Mon, 3 Nov 2026 10:00:00 +0000") and sorts by
+ * weekday name as text, which scrambled every Gmail sender's "oldest first"
+ * order before analysis and sliced oversized senders out of sequence. Outlook
+ * and IMAP already hand over ISO. internalDate is Gmail's own receipt time in
+ * epoch milliseconds and is set on every message; the header is the fallback,
+ * parsed rather than passed through.
+ */
+function gmailReceivedAt(internalDate: unknown, dateHeader: string | undefined): string {
+  const fromInternal = Number(internalDate)
+  if (Number.isFinite(fromInternal) && fromInternal > 0) {
+    return new Date(fromInternal).toISOString()
+  }
+  const fromHeader = dateHeader ? Date.parse(dateHeader) : NaN
+  return Number.isFinite(fromHeader) ? new Date(fromHeader).toISOString() : new Date().toISOString()
 }
 
 function extractGmailBody(payload: GmailPayload | undefined): string {
@@ -358,14 +372,14 @@ export async function fetchOutlookEmails(
  * IMAP's OR is strictly binary, so `a OR b OR c` has to be written
  * `OR a (OR b c)`.
  */
-export function orCriteria(criteria: unknown[][]): unknown[] {
+function orCriteria(criteria: unknown[][]): unknown[] {
   if (criteria.length === 0) return []
   if (criteria.length === 1) return criteria[0]
 
   return ['OR', criteria[0], orCriteria(criteria.slice(1))]
 }
 
-export function buildImapSearchCriteria(
+function buildImapSearchCriteria(
   keywords: readonly string[],
   senders: readonly string[] = [],
   since?: Date,

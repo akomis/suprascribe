@@ -10,7 +10,7 @@ import {
   SubscriptionsSectionFallback,
   type SubscriptionsSectionActions,
 } from '@/components/dashboard/SubscriptionsSection'
-import { useDemoContext } from '@/components/demo/DemoProvider'
+import { useDemoContext } from '@/lib/demo/DemoProvider'
 import type { MergedSubscriptionResponse } from '@/lib/types/subscriptions'
 import * as React from 'react'
 
@@ -23,6 +23,7 @@ function DemoSubscriptionsSectionContent() {
     hasSubscriptionHistory: true,
     hasAutoDiscovery: false,
     hasSearchSort: true,
+    hasAdaptiveViews: true,
     storagePrefix: 'suprascribe_demo',
     InsightsComponent: DemoInsights,
     AddDialogComponent: DemoAddSubscriptionDialog as React.ComponentType<{

@@ -1,5 +1,5 @@
 import { PublicContactForm } from '@/components/contact/PublicContactForm'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { SiteFooter } from '@/components/shared/SiteFooter'
 import { GITHUB_URL } from '@/lib/config/urls'
 import type { Metadata } from 'next'

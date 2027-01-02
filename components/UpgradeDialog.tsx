@@ -1,7 +1,7 @@
 'use client'
 
-import { CurrencyToggle } from '@/components/landing/CurrencyToggle'
 import { TierCard } from '@/components/landing/TierCard'
+import { ProTierBadge } from '@/components/shared/ProTierBadge'
 import { OneTimePurchaseNote } from '@/components/shared/OneTimePurchaseNote'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { getDiscountStatus } from '@/lib/config/discount'
@@ -31,18 +31,16 @@ export function UpgradeDialog({ open, onOpenChange, location }: UpgradeDialogPro
       <DialogContent className="max-w-md sm:max-w-md">
         <DialogHeader className="items-center gap-3 text-center">
           <DialogTitle className="text-2xl font-bold tracking-tight">Upgrade to PRO</DialogTitle>
-          <CurrencyToggle />
         </DialogHeader>
 
         <TierCard
-          name="PRO"
+          name={<ProTierBadge size="lg" />}
           description="For power users who want more"
           priceCents={PRO_FULL_PRICES}
           discountPriceCents={PRO_DISCOUNT_PRICES}
           // Resolved at render rather than passed from the server: the dialog is
           // client-only, so there is no cached HTML for it to match.
           discount={getDiscountStatus()}
-          period="once, forever"
           features={getEnabledFeaturesByTier(TIER.PRO)}
           buttonText="Upgrade to PRO"
           buttonVariant="default"

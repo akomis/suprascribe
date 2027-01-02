@@ -2,11 +2,11 @@ import { SEOPage } from '@/components/shared/SEOPage'
 import { SEOSection } from '@/components/shared/SEOSection'
 import { faqItems } from '@/lib/config/faq'
 import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from '@/lib/utils/schema'
-import { Check, X } from 'lucide-react'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { buildProOfferJsonLd } from '@/lib/config/pricing'
+import { SEOChecklist, SEOComparisonTable } from '@/components/shared/SEOBlocks'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Open Source Subscription Tracker',
@@ -47,36 +47,36 @@ const comparisonRows = [
     feature: 'Source code available',
     suprascribe: true,
     suprascribeNote: 'Full code on GitHub - inspect exactly what runs',
-    closed: false,
-    closedNote: 'Closed source - you trust a black box',
+    other: false,
+    otherNote: 'Closed source - you trust a black box',
   },
   {
     feature: 'Self-hostable',
     suprascribe: true,
     suprascribeNote: 'Run it on your own infrastructure',
-    closed: false,
-    closedNote: 'Vendor-hosted only',
+    other: false,
+    otherNote: 'Vendor-hosted only',
   },
   {
     feature: 'No bank linking',
     suprascribe: true,
     suprascribeNote: 'Email scanning, never your bank',
-    closed: false,
-    closedNote: 'Many require Plaid access',
+    other: false,
+    otherNote: 'Many require Plaid access',
   },
   {
     feature: 'One-time upgrade',
     suprascribe: true,
     suprascribeNote: 'One-time PRO upgrade only',
-    closed: false,
-    closedNote: 'Most charge monthly or per seat',
+    other: false,
+    otherNote: 'Most charge monthly or per seat',
   },
   {
     feature: 'Privacy verifiable',
     suprascribe: true,
     suprascribeNote: 'Claims are checkable in the code',
-    closed: false,
-    closedNote: 'Take the privacy policy on faith',
+    other: false,
+    otherNote: 'Take the privacy policy on faith',
   },
 ]
 
@@ -105,50 +105,7 @@ export default function OpenSourceSubscriptionTrackerPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-3 pr-4 font-medium">Feature</th>
-                  <th className="text-center py-3 px-4 font-medium">Suprascribe</th>
-                  <th className="text-center py-3 px-4 font-medium text-muted-foreground">
-                    Closed-source apps
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.feature} className="border-b last:border-0">
-                    <td className="py-3 pr-4 font-medium">{row.feature}</td>
-                    <td className="py-3 px-4">
-                      <div className="flex flex-col items-center gap-1">
-                        {row.suprascribe ? (
-                          <Check className="h-4 w-4 text-primary" />
-                        ) : (
-                          <X className="h-4 w-4 text-muted-foreground/50" />
-                        )}
-                        <span className="text-xs text-muted-foreground text-center">
-                          {row.suprascribeNote}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex flex-col items-center gap-1">
-                        {row.closed ? (
-                          <Check className="h-4 w-4 text-muted-foreground/60" />
-                        ) : (
-                          <X className="h-4 w-4 text-muted-foreground/30" />
-                        )}
-                        <span className="text-xs text-muted-foreground text-center">
-                          {row.closedNote}
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <SEOComparisonTable rows={comparisonRows} otherLabel="Closed-source apps" />
 
           <p className="text-xs text-muted-foreground text-center">
             Spotted something inaccurate?{' '}
@@ -188,18 +145,15 @@ export default function OpenSourceSubscriptionTrackerPage() {
           </p>
         </div>
 
-        <div className="border rounded-lg p-5 space-y-3">
-          <h3 className="font-semibold">What you get</h3>
-          <ul className="text-sm text-muted-foreground space-y-1.5">
-            <li>• Full source code on GitHub - auditable and self-hostable</li>
-            <li>• Email-based discovery - no bank account access, ever</li>
-            <li>• Unlimited free tier; PRO is a one-time purchase, no recurring fee</li>
-          </ul>
-          <p className="text-xs text-muted-foreground pt-1">
-            Prefer not to self-host? The hosted version runs the exact same open code, so the
-            privacy guarantees are identical.
-          </p>
-        </div>
+        <SEOChecklist
+          title="What you get"
+          items={[
+            'Full source code on GitHub - auditable and self-hostable',
+            'Email-based discovery - no bank account access, ever',
+            'Unlimited free tier; PRO is a one-time purchase, no recurring fee',
+          ]}
+          footnote="Prefer not to self-host? The hosted version runs the exact same open code, so the privacy guarantees are identical."
+        />
       </SEOSection>
     </SEOPage>
   )

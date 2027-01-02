@@ -1,4 +1,4 @@
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { PageShell } from '@/components/shared/SEOPage'
 import { SiteFooter } from '@/components/shared/SiteFooter'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,7 @@ import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
+import { breadcrumbSchema } from '@/lib/utils/schema'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Subscription Tracker Comparison',
@@ -19,18 +20,7 @@ export const metadata: Metadata = buildMetadata({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Compare',
-          item: 'https://www.suprascribe.com/compare',
-        },
-      ],
-    },
+    breadcrumbSchema('Compare', 'https://www.suprascribe.com/compare'),
     {
       '@type': 'ItemList',
       name: 'Subscription Tracker Comparisons',

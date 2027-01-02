@@ -1,0 +1,38 @@
+# Code health gate for pull requests. Typecheck, lint and tests as usual, then
+# fallow: import cycles and layer boundaries over the whole tree, and an audit
+# of the changed code (dead code, duplication, complexity) that fails only on
+# findings this PR introduces, not ones already on main.
+name: Code health
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm typecheck
+      - run: pnpm lint:check
+      - run: pnpm test
+
+      - name: Architecture (cycles, boundaries)
+        run: pnpm exec fallow architecture
+
+      - name: Audit changed code
+        run: pnpm exec fallow audit --base origin/${{ github.base_ref }}

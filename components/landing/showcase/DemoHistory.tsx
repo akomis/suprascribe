@@ -34,6 +34,7 @@ const DEMO_SUBSCRIPTION_HISTORY: UserSubscriptionWithDetails[] = [
     period: 'MONTHLY' as const,
     payment_method: 'Credit Card',
     source_email: null,
+    unsubscribe_url: null,
     created_at: '2024-12-13',
     subscription_service: {
       name: 'Netflix',
@@ -53,6 +54,7 @@ const DEMO_SUBSCRIPTION_HISTORY: UserSubscriptionWithDetails[] = [
     period: 'MONTHLY' as const,
     payment_method: 'Credit Card',
     source_email: null,
+    unsubscribe_url: null,
     created_at: '2025-06-11',
     subscription_service: {
       name: 'Netflix',
@@ -72,6 +74,7 @@ const DEMO_SUBSCRIPTION_HISTORY: UserSubscriptionWithDetails[] = [
     period: 'MONTHLY' as const,
     payment_method: 'Credit Card',
     source_email: null,
+    unsubscribe_url: null,
     created_at: '2025-12-08',
     subscription_service: {
       name: 'Netflix',

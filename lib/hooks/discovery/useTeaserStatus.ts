@@ -1,7 +1,7 @@
 'use client'
 
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import type { TeaserStatusResponse } from '@/app/api/discovery/teaser/route'
+import type { TeaserStatusResponse } from '@/lib/types/discovery'
 import { STALE_TIME } from '@/lib/hooks/query-keys'
 
 const teaserStatusKey = ['discovery', 'teaser', 'status'] as const

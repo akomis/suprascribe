@@ -7,13 +7,7 @@ import { CurrencyCode } from '@/lib/hooks/useCurrency'
 import type { InsightMode } from '@/lib/types/subscriptions'
 import { formatDateDisplay } from '@/lib/utils'
 import { formatCurrencyAmount } from '@/lib/utils/currency'
-
-const PERIOD_LABEL: Record<string, string> = {
-  MONTHLY: '/mo',
-  YEARLY: '/yr',
-  WEEKLY: '/wk',
-  QUARTERLY: '/qtr',
-}
+import { periodLabel as getPeriodLabel } from '@/lib/utils/period'
 
 type SubscriptionCardProps = {
   name: string
@@ -85,7 +79,7 @@ export function SubscriptionCard({
   totalSpent,
 }: SubscriptionCardProps) {
   const actualPrice = price || 0
-  const periodLabel = PERIOD_LABEL[period] ?? '/mo'
+  const periodLabel = getPeriodLabel(period)
 
   const isPast = new Date(endDate) < new Date()
 

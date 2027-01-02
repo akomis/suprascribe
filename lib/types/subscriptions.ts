@@ -21,6 +21,7 @@ export interface MergedSubscriptionResponse {
 export type GroupByOption = 'service' | 'sourceEmail' | 'category' | 'paymentMethod'
 export type InsightMode = 'spent' | 'forecast'
 export type InsightTab = 'active' | 'past'
+export type SubscriptionView = 'list' | 'calendar' | 'bubbles'
 
 export type PieDataItem = {
   name: string

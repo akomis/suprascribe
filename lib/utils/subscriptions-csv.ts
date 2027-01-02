@@ -8,8 +8,9 @@ import type {
 } from '@/lib/types/forms'
 import type { MergedSubscriptionResponse } from '@/lib/types/subscriptions'
 import type { CurrencyCode } from '@/lib/utils/currency'
-import { toDateString } from '@/lib/utils/date'
+import { fromDateString, toDateString } from '@/lib/utils/date'
 import { isSubscriptionActive } from '@/lib/utils'
+import { resolveUnsubscribeUrl } from '@/lib/utils/unsubscribe'
 
 // Import and export of subscriptions as CSV. Pure and free of server-only
 // imports: the dashboard dialog, the API routes and the one-time scan page all
@@ -28,7 +29,7 @@ export const IMPORT_BATCH_SIZE = 100
 // Export
 // ---------------------------------------------------------------------------
 
-export const EXPORT_HEADERS = [
+const EXPORT_HEADERS = [
   'Name',
   'Price',
   'Currency',
@@ -44,7 +45,7 @@ export const EXPORT_HEADERS = [
   'Total Spent',
 ] as const
 
-export interface ExportRow {
+interface ExportRow {
   name: string
   price: number
   currency: string
@@ -120,8 +121,7 @@ export function rowsFromMerged(subscriptions: MergedSubscriptionResponse[]): Exp
         category: sub.category,
         paymentMethod: sub.paymentMethod,
         website: sub.serviceUrl,
-        cancelUrl: sub.subscriptions.find((s) => s.subscription_service?.unsubscribe_url)
-          ?.subscription_service.unsubscribe_url,
+        cancelUrl: resolveUnsubscribeUrl(sub.subscriptions),
         totalSpent: sub.totalSpent,
       }
     })
@@ -254,7 +254,7 @@ const CANDIDATE_DELIMITERS = [',', ';', '\t', '|']
  * Header names almost never contain a delimiter, so counting them there is the
  * sturdier signal. Returns undefined to fall back to Papa's guess.
  */
-export function detectDelimiter(text: string): string | undefined {
+function detectDelimiter(text: string): string | undefined {
   const counts = new Map<string, number>(CANDIDATE_DELIMITERS.map((d) => [d, 0]))
   let inQuotes = false
   for (const char of text) {
@@ -563,7 +563,7 @@ export function guessMapping(headers: string[]): ColumnMapping {
  * Hints carried by a header rather than the cells under it: a "Monthly cost"
  * column says the period, an "Amount (USD)" column says the currency.
  */
-export function headerHints(header: string | undefined): {
+function headerHints(header: string | undefined): {
   period?: BillingPeriod
   currency?: CurrencyCode
 } {
@@ -597,7 +597,9 @@ const CURRENCY_SYMBOLS: [string, CurrencyCode][] = [
   ['AU$', 'AUD'],
   ['NZ$', 'NZD'],
   ['HK$', 'HKD'],
+  ['MX$', 'MXN'],
   ['R$', 'BRL'],
+  ['S$', 'SGD'],
   ['A$', 'AUD'],
   ['C$', 'CAD'],
   ['zł', 'PLN'],
@@ -619,7 +621,7 @@ function detectCurrencySymbol(text: string): CurrencyCode | undefined {
   return CURRENCY_SYMBOLS.find(([symbol]) => text.includes(symbol))?.[1]
 }
 
-export function parseCurrency(raw: string): CurrencyCode | undefined {
+function parseCurrency(raw: string): CurrencyCode | undefined {
   const text = raw.trim()
   if (!text) return undefined
   const code = text
@@ -923,7 +925,7 @@ const FALSE_WORDS = [
   'non',
 ]
 
-export function parseBool(raw: string): boolean | undefined {
+function parseBool(raw: string): boolean | undefined {
   const text = raw.trim().toLowerCase()
   if (TRUE_WORDS.includes(text)) return true
   if (FALSE_WORDS.includes(text)) return false
@@ -934,7 +936,7 @@ const INACTIVE_STATUS =
   /\b(cancel+ed|inactive|ended|expired|paused|stopped|terminated|past|churned|closed|suspended|archived|disabled|no)\b/
 const ACTIVE_STATUS = /\b(active|yes|running|ongoing|current|trial|trialing|live|enabled|paying)\b/
 
-export function parseStatus(raw: string): boolean | undefined {
+function parseStatus(raw: string): boolean | undefined {
   const text = raw.trim().toLowerCase()
   if (!text) return undefined
   if (INACTIVE_STATUS.test(text)) return false
@@ -942,7 +944,7 @@ export function parseStatus(raw: string): boolean | undefined {
   return undefined
 }
 
-export function parseCategory(raw: string): Category | undefined {
+function parseCategory(raw: string): Category | undefined {
   const text = raw.trim().toLowerCase()
   if (!text) return undefined
   return CATEGORIES.find((c) => c.toLowerCase() === text) as Category | undefined
@@ -991,7 +993,7 @@ export type ImportRowResult = {
   error?: string
 }
 
-export interface ImportRow {
+interface ImportRow {
   /** 1-based data row number, not counting the header. */
   row: number
   data?: CreateSubscriptionFormData
@@ -1010,11 +1012,6 @@ function stepPeriod(date: Date, period: BillingPeriod, steps: number): Date {
     default:
       return addMonths(date, steps)
   }
-}
-
-function fromDateString(value: string): Date {
-  const [y, m, d] = value.split('-').map(Number)
-  return new Date(y, m - 1, d)
 }
 
 // Moves a billing date forward whole periods until it is today or later. The

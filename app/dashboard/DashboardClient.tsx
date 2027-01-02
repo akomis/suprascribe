@@ -1,19 +1,14 @@
 'use client'
 
-import { CalendarViewConnected } from '@/components/dashboard/CalendarViewConnected'
 import { DiscoveryHandlers } from '@/components/dashboard/discovery/DiscoveryHandlers'
 import ControlPanel from '@/components/dashboard/settings/ControlPanel'
 import SubscriptionsSection from '@/components/dashboard/SubscriptionsSection'
 import { TierBadge } from '@/components/dashboard/settings/TierBadge'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import * as React from 'react'
 
 export default function DashboardClient() {
   const [editingSubscriptionId, setEditingSubscriptionId] = React.useState<string | null>(null)
-
-  const handleSubscriptionClick = React.useCallback((subscriptionId: string) => {
-    setEditingSubscriptionId(subscriptionId)
-  }, [])
 
   const handleExternalEditingChange = React.useCallback((subscriptionId: string | null) => {
     setEditingSubscriptionId(subscriptionId)
@@ -31,7 +26,6 @@ export default function DashboardClient() {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <CalendarViewConnected onSubscriptionClick={handleSubscriptionClick} />
             <ControlPanel />
           </div>
         </div>

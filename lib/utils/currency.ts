@@ -25,6 +25,15 @@ export const CURRENCIES = {
   INR: { symbol: '₹', name: 'Indian Rupee' },
   KRW: { symbol: '₩', name: 'South Korean Won' },
   ILS: { symbol: '₪', name: 'Israeli Shekel' },
+  DKK: { symbol: 'kr', name: 'Danish Krone' },
+  SEK: { symbol: 'kr', name: 'Swedish Krona' },
+  NOK: { symbol: 'kr', name: 'Norwegian Krone' },
+  PLN: { symbol: 'zł', name: 'Polish Zloty' },
+  NZD: { symbol: 'NZ$', name: 'New Zealand Dollar' },
+  SGD: { symbol: 'S$', name: 'Singapore Dollar' },
+  HKD: { symbol: 'HK$', name: 'Hong Kong Dollar' },
+  BRL: { symbol: 'R$', name: 'Brazilian Real' },
+  MXN: { symbol: 'MX$', name: 'Mexican Peso' },
 } as const
 
 export type DisplayCurrencyCode = keyof typeof CURRENCIES
@@ -34,37 +43,42 @@ export function isDisplayCurrency(code: string): code is DisplayCurrencyCode {
 }
 
 /**
- * Static rates, keyed only by the currencies offered as display targets.
+ * Static rates per US dollar, from the Frankfurter API, dated 2026-12-31.
  *
- * Partial on purpose: a stored currency with no rate must be detectable rather
- * than producing NaN, which is what indexing a full Record would have done the
- * moment the stored set grew past the display set.
+ * Every display currency must have one. The rest are Partial on purpose: a
+ * stored currency with no rate must be detectable rather than producing NaN,
+ * which is what indexing a full Record would have done the moment the stored
+ * set grew past the display set.
  */
-const EXCHANGE_RATES: Partial<Record<CurrencyCode, number>> = {
-  USD: 1.0,
-  EUR: 0.92,
-  GBP: 0.79,
-  JPY: 149.5,
-  AUD: 1.54,
-  CAD: 1.36,
-  CHF: 0.88,
-  CNY: 7.24,
-  INR: 83.12,
-  KRW: 1319.5,
-  ILS: 3.8,
-}
-
-/** Whether an amount in this currency can be converted into a display total. */
-export function canConvertCurrency(code: string | null | undefined): boolean {
-  return Boolean(code && EXCHANGE_RATES[code as CurrencyCode] !== undefined)
-}
+const EXCHANGE_RATES: Record<DisplayCurrencyCode, number> & Partial<Record<CurrencyCode, number>> =
+  {
+    USD: 1,
+    EUR: 0.94473,
+    GBP: 0.78696,
+    JPY: 162.6,
+    AUD: 1.5427,
+    CAD: 1.4434,
+    CHF: 0.87,
+    CNY: 6.6665,
+    INR: 93.53,
+    KRW: 1328.35,
+    ILS: 3.378,
+    DKK: 7.0625,
+    SEK: 10.607,
+    NOK: 10.0076,
+    PLN: 4.2006,
+    NZD: 1.8728,
+    SGD: 1.3032,
+    HKD: 7.8432,
+    BRL: 5.7177,
+    MXN: 20.03,
+  }
 
 /**
  * Converts between currencies, leaving the amount untouched when either side
  * has no known rate. Returning the figure unconverted keeps a total finite and
  * close, where the previous full-Record lookup silently yielded NaN and took
- * the whole total with it. Pair with canConvertCurrency when a caller needs to
- * tell the user the figure is approximate.
+ * the whole total with it.
  */
 export function convertCurrency(
   amount: number,
@@ -114,7 +128,9 @@ const CURRENCY_ALIASES: [string, CurrencyCode][] = [
   ['AU$', 'AUD'],
   ['NZ$', 'NZD'],
   ['HK$', 'HKD'],
+  ['MX$', 'MXN'],
   ['R$', 'BRL'],
+  ['S$', 'SGD'],
   ['A$', 'AUD'],
   ['C$', 'CAD'],
   ['ZŁ', 'PLN'],

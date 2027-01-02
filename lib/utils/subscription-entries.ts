@@ -1,6 +1,6 @@
 import { addWeeks, addMonths, addYears } from 'date-fns'
 import type { BillingPeriod, CreateSubscriptionFormData } from '@/lib/types/forms'
-import type { CurrencyCode } from '@/lib/hooks/useCurrency'
+import type { CurrencyCode } from '@/lib/utils/currency'
 import { toDateString } from '@/lib/utils/date'
 
 type BillingCycleType = 'weekly' | 'monthly' | 'annually'
@@ -79,20 +79,4 @@ export function generateEntries(params: GenerateEntriesParams): CreateSubscripti
   }
 
   return entries
-}
-
-export function computePreview(
-  params: GenerateEntriesParams,
-): { count: number; from: string; to: string } | null {
-  try {
-    const entries = generateEntries(params)
-    if (entries.length === 0) return null
-    return {
-      count: entries.length,
-      from: entries[0].startDate,
-      to: entries[entries.length - 1].endDate,
-    }
-  } catch {
-    return null
-  }
 }

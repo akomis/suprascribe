@@ -15,7 +15,7 @@ export const PRO_PRODUCT_IMAGE_URL = 'https://www.suprascribe.com/logo.jpg'
 
 // Rendered inside Stripe's hosted checkout, so it is pinned to prod for the same
 // reason as the product image above - a localhost URL would be a dead link.
-export const TERMS_URL = 'https://www.suprascribe.com/terms-and-privacy'
+const TERMS_URL = 'https://www.suprascribe.com/terms-and-privacy'
 
 // Spread into every Checkout Session so both funnels ask for consent in the same
 // words. `terms_of_service: 'required'` puts a checkbox above the pay button and

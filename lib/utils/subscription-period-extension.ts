@@ -1,5 +1,5 @@
 import type { BillingPeriod, DiscoveredSubscription } from '@/lib/types/forms'
-import { toDateString } from '@/lib/utils/date'
+import { addPeriod, daysBetween, toDateString } from '@/lib/utils/date'
 import { serviceKey } from '@/lib/utils/service-key'
 
 // Tolerate a slightly late or missed receipt, both when judging whether two
@@ -23,10 +23,6 @@ function getCycleDays(period: BillingPeriod): number {
 
 function endOf(sub: DiscoveredSubscription): string {
   return sub.end_date || sub.start_date
-}
-
-function daysBetween(from: string, to: string): number {
-  return Math.round((new Date(to).getTime() - new Date(from).getTime()) / (1000 * 60 * 60 * 24))
 }
 
 function todayString(): string {
@@ -77,7 +73,12 @@ function mergeIntoRun(
     service_url: run.service_url || next.service_url,
     unsubscribe_url: next.unsubscribe_url || run.unsubscribe_url,
     payment_method: next.payment_method || run.payment_method,
-    auto_renew: run.auto_renew || next.auto_renew,
+    // The latest segment knows whether the subscription still renews: an
+    // earlier "yes" says nothing about a cancellation that came after it.
+    auto_renew: next.auto_renew,
+    // A run is a trial only while nothing has been paid in it.
+    is_trial: (run.is_trial && next.is_trial) || undefined,
+    trial_end_date: next.trial_end_date ?? run.trial_end_date,
   }
 }
 
@@ -107,21 +108,35 @@ function isRecentlyLapsed(sub: DiscoveredSubscription): boolean {
   return daysBetween(end, todayString()) <= getCycleDays(sub.period) + GRACE_BUFFER_DAYS
 }
 
-// Advances the run's own end date by whole cycles until it covers today. This
-// extends the existing period in place rather than appending a projected one -
-// the renewal edge function owns every period after this.
+// Advances the run's own end date by whole calendar cycles until it covers
+// today. This extends the existing period in place rather than appending a
+// projected one - the renewal edge function owns every period after this.
 function extendToCoverToday(sub: DiscoveredSubscription): DiscoveredSubscription {
-  const cycleDays = getCycleDays(sub.period)
-  const end = new Date(endOf(sub))
+  const anchor = endOf(sub)
+  let end = anchor
 
   // Runs past today rather than up to it, since a period ending today already
   // counts as spent. Bounded: callers only pass runs that ended within one
-  // cycle + grace, so this advances at most twice.
-  while (hasElapsed(toDateString(end))) {
-    end.setDate(end.getDate() + cycleDays)
+  // cycle + grace, so this advances at most twice. Each step is measured from
+  // the anchor so a Jan 31 billing day survives February.
+  for (let cycles = 1; hasElapsed(end); cycles++) {
+    end = addPeriod(anchor, sub.period, cycles)
   }
 
-  return { ...sub, end_date: toDateString(end) }
+  return { ...sub, end_date: end }
+}
+
+/**
+ * A run the evidence says will not charge again: a cancellation, an expiry, or
+ * repeated declined payments. The classifier marks its latest segment.
+ */
+function isStopped(run: DiscoveredSubscription): boolean {
+  return run.auto_renew === false
+}
+
+/** A trial nothing has been paid for yet, ending on its first charge. */
+function isUnpaidTrial(run: DiscoveredSubscription): boolean {
+  return Boolean(run.is_trial && run.trial_end_date)
 }
 
 /**
@@ -168,16 +183,30 @@ export function consolidateSubscriptionPeriods(
     }
 
     // Only the most recent run can still be live. Earlier runs are lapsed
-    // subscriptions and stay where they are.
+    // subscriptions and stay where they are. A stopped run is never stretched:
+    // its receipt is not late, it is not coming. Nor is an unpaid trial, whose
+    // end is the day of its first charge rather than a missed receipt.
     const lastIndex = runs.length - 1
-    if (lastIndex >= 0 && isRecentlyLapsed(runs[lastIndex])) {
-      runs[lastIndex] = extendToCoverToday(runs[lastIndex])
+    const last = runs[lastIndex]
+    if (last && !isStopped(last) && !isUnpaidTrial(last) && isRecentlyLapsed(last)) {
+      runs[lastIndex] = extendToCoverToday(last)
     }
 
+    // A trial that ended with no charge after it never became a subscription:
+    // the user either cancelled it or its first receipt is outside this scan.
+    // Either way there is nothing to show at the trial's price.
+    const live = runs.filter((run) => !(isUnpaidTrial(run) && hasElapsed(endOf(run))))
+
     // A run covering today is one we expect to renew, and the edge function
-    // will append the next period on its own. An elapsed run must never stay
-    // flagged, or that same function would revive a subscription that ended.
-    result.push(...runs.map((run) => ({ ...run, auto_renew: !hasElapsed(endOf(run)) })))
+    // will append the next period on its own - unless the evidence says it has
+    // stopped. An elapsed run must never stay flagged, or that same function
+    // would revive a subscription that ended.
+    result.push(
+      ...live.map((run) => ({
+        ...run,
+        auto_renew: !isStopped(run) && !hasElapsed(endOf(run)),
+      })),
+    )
   }
 
   return result

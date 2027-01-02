@@ -1,6 +1,7 @@
 import { withAuth } from '@/lib/api/withAuth'
 import { captureEvent } from '@/lib/posthog-server'
 import { NextResponse } from 'next/server'
+import { serverError } from '@/lib/api/errors'
 
 // Resets subscription data only. Discovery history is deliberately kept: it is
 // the record of a user's scan quota, so clearing it would hand out a fresh
@@ -23,9 +24,6 @@ export const DELETE = withAuth(async (_req, { user, supabase }) => {
 
     return NextResponse.json({ success: true }, { status: 200 })
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 })

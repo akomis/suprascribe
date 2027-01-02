@@ -26,7 +26,7 @@ export interface RichText {
   emphasis?: string[]
 }
 
-export interface AudiencePageConfig {
+interface AudiencePageConfig {
   id: AudienceId
   path: string
   topics: BlogTopic[]
@@ -150,7 +150,7 @@ export const audiencePages: Record<AudienceId, AudiencePageConfig> = {
       },
       {
         lead: 'Get renewal reminders before the charge.',
-        text: 'PRO emails you ahead of a renewal date and shows every upcoming one on a calendar, so the keep-or-cancel decision happens while it still saves money.',
+        text: 'PRO emails you ahead of a renewal date, and the free calendar view shows every upcoming one, so the keep-or-cancel decision happens while it still saves money.',
       },
       {
         lead: 'Handle multi-currency properly.',
@@ -475,7 +475,7 @@ export const audiencePages: Record<AudienceId, AudiencePageConfig> = {
       },
       {
         lead: 'Reminders before renewal.',
-        text: 'PRO emails you ahead of each renewal date and shows them on a calendar, so an annual plan gets a decision instead of an automatic charge.',
+        text: 'PRO emails you ahead of each renewal date, and the free calendar view shows them all, so an annual plan gets a decision instead of an automatic charge.',
       },
       {
         lead: 'Nothing touches your bank.',

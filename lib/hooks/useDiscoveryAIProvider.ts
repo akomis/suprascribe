@@ -4,7 +4,7 @@ import { EMAIL_DISCOVERY_CONFIG } from '@/lib/config/email-discovery'
 import { useBYOKSettings } from '@/lib/hooks/useBYOKSettings'
 import { PROVIDER_NAMES, type LLMProvider } from '@/lib/services/ai-provider-constants'
 
-export interface DiscoveryAIProvider {
+interface DiscoveryAIProvider {
   aiProvider: string
   aiModel: string
   isLoadingAI: boolean

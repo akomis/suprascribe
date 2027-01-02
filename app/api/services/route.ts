@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
+import { serverError } from '@/lib/api/errors'
 
 /**
  * The table is far larger than PostgREST's 1000-row ceiling, so it can never be
@@ -38,9 +39,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ services: services || [] })
   } catch (error) {
     console.error('Error in services API:', error)
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 }

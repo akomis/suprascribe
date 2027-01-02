@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "entry": ["scripts/**/*.mjs", "public/sw.js"],
+  "duplication": {
+    "minOccurrences": 2
+  },
+  "rules": {
+    "boundary-violation": "error",
+    "boundary-coverage": "warn",
+    "boundary-call-violation": "warn"
+  },
+  "ignoreExports": [
+    {
+      "file": "lib/types/database.ts",
+      "exports": ["*"]
+    },
+    {
+      "file": "lib/database.types.ts",
+      "exports": ["*"]
+    },
+    {
+      "file": "components/ui/**",
+      "exports": ["*"]
+    }
+  ],
+  "boundaries": {
+    "zones": [
+      {
+        "name": "app",
+        "patterns": ["app/**", "middleware.ts", "instrumentation.ts", "instrumentation-client.ts"]
+      },
+      {
+        "name": "ui",
+        "patterns": ["components/ui/**"]
+      },
+      {
+        "name": "shared",
+        "patterns": ["components/shared/**"]
+      },
+      {
+        "name": "providers",
+        "patterns": ["providers/**", "components/providers/**"]
+      },
+      {
+        "name": "features",
+        "patterns": ["components/**"]
+      },
+      {
+        "name": "hooks",
+        "patterns": ["lib/hooks/**", "lib/demo/**"]
+      },
+      {
+        "name": "core",
+        "patterns": [
+          "lib/services/**",
+          "lib/discovery/**",
+          "lib/pricing/**",
+          "lib/api/**",
+          "lib/supabase/**",
+          "lib/prompts/**",
+          "lib/outreach/**",
+          "lib/posthog-server.ts"
+        ]
+      },
+      {
+        "name": "base",
+        "patterns": [
+          "lib/utils/**",
+          "lib/types/**",
+          "lib/schemas/**",
+          "lib/config/**",
+          "lib/database.types.ts"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "from": "app",
+        "allow": ["features", "shared", "ui", "providers", "hooks", "core", "base"]
+      },
+      {
+        "from": "providers",
+        "allow": ["features", "shared", "ui", "hooks", "core", "base"]
+      },
+      {
+        "from": "features",
+        "allow": ["shared", "ui", "providers", "hooks", "core", "base"]
+      },
+      {
+        "from": "shared",
+        "allow": ["ui", "providers", "hooks", "core", "base"]
+      },
+      {
+        "from": "ui",
+        "allow": ["base"]
+      },
+      {
+        "from": "hooks",
+        "allow": ["core", "base"]
+      },
+      {
+        "from": "core",
+        "allow": ["base"]
+      },
+      {
+        "from": "base",
+        "allow": []
+      }
+    ]
+  },
+  "ignoreDependencies": ["shadcn"]
+}

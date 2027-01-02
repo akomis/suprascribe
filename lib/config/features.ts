@@ -2,7 +2,7 @@ import type { Database } from '@/lib/database.types'
 import { MAX_TOTAL_DISCOVERIES } from '../utils/discovery-rate-limit'
 
 export type TierType = Database['public']['Enums']['TIER_TYPE']
-export type FeatureTier = 'basic' | 'pro'
+type FeatureTier = 'basic' | 'pro'
 
 export const TIER = {
   BASIC: 'basic' as const,
@@ -37,6 +37,20 @@ export const Features = {
     key: 'subscription_history',
     name: 'Complete History',
     description: 'Complete subscription history & management',
+    tier: TIER.BASIC,
+    enabled: true,
+  },
+  adaptive_views: {
+    key: 'adaptive_views',
+    name: 'Adaptive Views',
+    description: 'Switch between list, calendar and bubbles views',
+    tier: TIER.BASIC,
+    enabled: true,
+  },
+  search_sort_group: {
+    key: 'search_sort_group',
+    name: 'Search, Sort & Group',
+    description: 'Search, sort and group subscriptions',
     tier: TIER.BASIC,
     enabled: true,
   },
@@ -86,24 +100,10 @@ export const Features = {
     tier: TIER.PRO,
     enabled: true,
   },
-  search_sort_group: {
-    key: 'search_sort_group',
-    name: 'Search, Sort & Group',
-    description: 'Search, sort and group subscriptions',
-    tier: TIER.PRO,
-    enabled: true,
-  },
-  calendar_view: {
-    key: 'calendar_view',
-    name: 'Calendar View',
-    description: 'Calendar view',
-    tier: TIER.PRO,
-    enabled: true,
-  },
   email_support: {
     key: 'email_support',
     name: 'Email Support',
-    description: 'Email support',
+    description: '24/7 Email support',
     tier: TIER.PRO,
     enabled: true,
   },
@@ -111,7 +111,7 @@ export const Features = {
 
 export type FeatureKey = keyof typeof Features
 
-export const Feature = Object.keys(Features).reduce(
+const Feature = Object.keys(Features).reduce(
   (acc, key) => {
     acc[key.toUpperCase() as Uppercase<FeatureKey>] = key as FeatureKey
     return acc

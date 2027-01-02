@@ -18,7 +18,7 @@ const InsightsPieChart = dynamic(() => import('@/components/dashboard/InsightsPi
   ),
 })
 
-export type MergedSubLike = { name: string; subscriptions: UserSubscriptionWithDetails[] }
+type MergedSubLike = { name: string; subscriptions: UserSubscriptionWithDetails[] }
 
 // Kept in its own module, deliberately free of dashboard-only imports. The landing
 // page renders this through the demo showcase, so anything pulled in at the top of
@@ -101,6 +101,15 @@ export function InsightsContentBase({
           }}
         />
       )}
+    </div>
+  )
+}
+
+/** Placeholder the size of the insights chart, while its data loads. */
+export function InsightsFallback() {
+  return (
+    <div className="flex items-center justify-center h-[200px] sm:h-[250px]">
+      <Spinner />
     </div>
   )
 }

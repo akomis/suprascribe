@@ -2,11 +2,11 @@ import { SEOPage } from '@/components/shared/SEOPage'
 import { SEOSection } from '@/components/shared/SEOSection'
 import { faqItems } from '@/lib/config/faq'
 import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from '@/lib/utils/schema'
-import { Check, X } from 'lucide-react'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import Link from 'next/link'
 import { buildProOfferJsonLd } from '@/lib/config/pricing'
+import { SEOChecklist, SEOComparisonTable } from '@/components/shared/SEOBlocks'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Subscription Tracker, No Bank Account',
@@ -47,43 +47,43 @@ const comparisonRows = [
     feature: 'Bank account access required',
     suprascribe: false,
     suprascribeNote: 'Never - your financial accounts are never touched',
-    bankApps: true,
-    bankAppsNote: 'Full transaction history via Plaid',
+    other: true,
+    otherNote: 'Full transaction history via Plaid',
   },
   {
     feature: 'How subscriptions are found',
     suprascribe: true,
     suprascribeNote: 'Scans your email receipts and renewal notices',
-    bankApps: true,
-    bankAppsNote: 'Reads every transaction on your accounts',
+    other: true,
+    otherNote: 'Reads every transaction on your accounts',
   },
   {
     feature: 'Data at risk in a breach',
     suprascribe: true,
     suprascribeNote: 'Only your list of subscriptions',
-    bankApps: false,
-    bankAppsNote: 'Bank connection and full spending history',
+    other: false,
+    otherNote: 'Bank connection and full spending history',
   },
   {
     feature: 'Works with no account linked at all',
     suprascribe: true,
     suprascribeNote: 'Add subscriptions manually, unlimited and free',
-    bankApps: false,
-    bankAppsNote: 'Auto-detection needs a linked bank',
+    other: false,
+    otherNote: 'Auto-detection needs a linked bank',
   },
   {
     feature: 'Recurring monthly fee',
     suprascribe: false,
     suprascribeNote: 'No - one-time PRO upgrade only',
-    bankApps: true,
-    bankAppsNote: 'Most charge $4-$12/month for premium',
+    other: true,
+    otherNote: 'Most charge $4-$12/month for premium',
   },
   {
     feature: 'Open source',
     suprascribe: true,
     suprascribeNote: 'Full source code on GitHub',
-    bankApps: false,
-    bankAppsNote: 'Closed source',
+    other: false,
+    otherNote: 'Closed source',
   },
 ]
 
@@ -111,50 +111,7 @@ export default function SubscriptionTrackerWithoutBankAccountPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b">
-                  <th className="text-left py-3 pr-4 font-medium">Feature</th>
-                  <th className="text-center py-3 px-4 font-medium">Suprascribe</th>
-                  <th className="text-center py-3 px-4 font-medium text-muted-foreground">
-                    Bank-linked apps
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.feature} className="border-b last:border-0">
-                    <td className="py-3 pr-4 font-medium">{row.feature}</td>
-                    <td className="py-3 px-4">
-                      <div className="flex flex-col items-center gap-1">
-                        {row.suprascribe ? (
-                          <Check className="h-4 w-4 text-primary" />
-                        ) : (
-                          <X className="h-4 w-4 text-muted-foreground/50" />
-                        )}
-                        <span className="text-xs text-muted-foreground text-center">
-                          {row.suprascribeNote}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex flex-col items-center gap-1">
-                        {row.bankApps ? (
-                          <Check className="h-4 w-4 text-muted-foreground/60" />
-                        ) : (
-                          <X className="h-4 w-4 text-muted-foreground/30" />
-                        )}
-                        <span className="text-xs text-muted-foreground text-center">
-                          {row.bankAppsNote}
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <SEOComparisonTable rows={comparisonRows} otherLabel="Bank-linked apps" />
 
           <p className="text-xs text-muted-foreground text-center">
             Spotted something inaccurate?{' '}
@@ -195,24 +152,21 @@ export default function SubscriptionTrackerWithoutBankAccountPage() {
           </p>
         </div>
 
-        <div className="border rounded-lg p-5 space-y-3">
-          <h3 className="font-semibold">Two private ways to use Suprascribe</h3>
-          <ul className="text-sm text-muted-foreground space-y-1.5">
-            <li>
-              • <strong className="text-foreground">Fully manual.</strong> Add subscriptions by hand
-              - unlimited and free, with nothing connected at all.
-            </li>
-            <li>
-              • <strong className="text-foreground">Email auto-discovery (PRO).</strong> Connect
-              Gmail or Outlook via OAuth, or iCloud and any other provider over IMAP. Only
+        <SEOChecklist
+          title="Two private ways to use Suprascribe"
+          items={[
+            <>
+              <strong className="text-foreground">Fully manual.</strong> Add subscriptions by hand -
+              unlimited and free, with nothing connected at all.
+            </>,
+            <>
+              <strong className="text-foreground">Email auto-discovery (PRO).</strong> Connect Gmail
+              or Outlook via OAuth, or iCloud and any other provider over IMAP. Only
               subscription-related emails are scanned, and no email content is ever stored.
-            </li>
-          </ul>
-          <p className="text-xs text-muted-foreground pt-1">
-            Either way, your bank account is never involved. Suprascribe is open source, so you can
-            verify exactly how your data is handled.
-          </p>
-        </div>
+            </>,
+          ]}
+          footnote="Either way, your bank account is never involved. Suprascribe is open source, so you can verify exactly how your data is handled."
+        />
       </SEOSection>
     </SEOPage>
   )

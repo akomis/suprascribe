@@ -1,13 +1,7 @@
-import { createClient } from '@/lib/supabase/server'
-import { NextRequest, NextResponse } from 'next/server'
+import { withAuth } from '@/lib/api/withAuth'
+import { NextResponse } from 'next/server'
 
-export async function GET(request: NextRequest) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-
+export const GET = withAuth(async (request) => {
   const provider = request.nextUrl.searchParams.get('provider')
 
   if (!provider || !['google', 'microsoft'].includes(provider)) {
@@ -28,4 +22,4 @@ export async function GET(request: NextRequest) {
   })
 
   return response
-}
+})

@@ -1,5 +1,5 @@
-import { BlogPostCard } from '@/components/blog/BlogPostCard'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { BlogPostCard } from '@/components/shared/BlogPostCard'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { PageShell } from '@/components/shared/SEOPage'
 import { SiteFooter } from '@/components/shared/SiteFooter'
 import { Badge } from '@/components/ui/badge'
@@ -13,6 +13,7 @@ import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { blogPostListSchema, breadcrumbTrail } from '@/lib/utils/schema'
 
 /**
  * A crawlable page per blog category.
@@ -109,29 +110,8 @@ export default async function BlogCategoryPage({ params }: Props) {
         isPartOf: { '@type': 'Blog', '@id': 'https://www.suprascribe.com/blog#blog' },
         mainEntity: { '@id': `${url}#post-list` },
       },
-      {
-        '@type': 'ItemList',
-        '@id': `${url}#post-list`,
-        itemListElement: categoryPosts.map((post, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          url: `https://www.suprascribe.com/blog/${post.slug}`,
-          name: post.title,
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog',
-            item: 'https://www.suprascribe.com/blog',
-          },
-          { '@type': 'ListItem', position: 3, name: copy.title, item: url },
-        ],
-      },
+      blogPostListSchema(`${url}#post-list`, categoryPosts),
+      breadcrumbTrail(['Blog', 'https://www.suprascribe.com/blog'], [copy.title, url]),
     ],
   }
 

@@ -1,18 +1,18 @@
-import { BlogPostCard } from '@/components/blog/BlogPostCard'
+import { BlogPostCard } from '@/components/shared/BlogPostCard'
 // import { BadgeLinks } from '@/components/landing/BadgeLinks'
 import { CompetitorTable } from '@/components/landing/CompetitorTable'
 import { DiscoveryLearnMoreButton } from '@/components/landing/DiscoveryLearnMoreButton'
-import { FAQSection } from '@/components/landing/FAQSection'
+import { FAQSection } from '@/components/shared/FAQSection'
 import { LandingCTA } from '@/components/landing/LandingCTA'
 import { ShinyBrandline } from '@/components/landing/ShinyBrandline'
 import { ShinyText } from '@/components/landing/ShinyText'
 import { StaticGridBackground } from '@/components/landing/StaticGridBackground'
 import { WhySection } from '@/components/landing/WhySection'
 import { SiteFooter } from '@/components/shared/SiteFooter'
-import { CurrencyToggle } from '@/components/landing/CurrencyToggle'
 import { OnceScanPrice } from '@/components/shared/OnceScanPrice'
+import { ProTierBadge } from '@/components/shared/ProTierBadge'
 import { getDiscountStatus } from '@/lib/config/discount'
-import { FREE_PRICES, PRO_DISCOUNT_PRICES, PRO_FULL_PRICES } from '@/lib/config/pricing'
+import { PRO_DISCOUNT_PRICES, PRO_FULL_PRICES } from '@/lib/config/pricing'
 import dynamic from 'next/dynamic'
 
 const FeatureCard = dynamic(() =>
@@ -26,6 +26,7 @@ const ScreenshotsShowcase = dynamic(() =>
 const TierCard = dynamic(() =>
   import('@/components/landing/TierCard').then((m) => ({ default: m.TierCard })),
 )
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { getHomepageBlogPosts } from '@/lib/config/blog'
@@ -191,27 +192,27 @@ export default function Home() {
               <p className="text-base sm:text-lg text-muted-foreground">
                 We track subscriptions. We don&apos;t sell one.
               </p>
-              <CurrencyToggle className="mt-4" />
             </div>
 
             <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
               <TierCard
-                name="Basic"
+                name={
+                  <Badge variant="outline" className="px-3 py-1 text-xl font-bold">
+                    Basic
+                  </Badge>
+                }
                 description="Perfect for getting started"
-                priceCents={FREE_PRICES}
-                period=""
                 features={basicFeatures}
                 buttonText="Get Started"
                 buttonVariant="outline"
                 href="/login?tab=signup"
               />
               <TierCard
-                name="PRO"
-                description="Built for dozens of subscriptions, not a handful"
+                name={<ProTierBadge size="lg" />}
+                description="Built for dozens of subscriptions"
                 priceCents={PRO_FULL_PRICES}
                 discountPriceCents={PRO_DISCOUNT_PRICES}
                 discount={getDiscountStatus()}
-                period="once, forever"
                 features={proFeatures}
                 buttonText="Upgrade to PRO"
                 buttonVariant="default"
@@ -233,7 +234,10 @@ export default function Home() {
               </div>
               <Button size="lg" variant="outline" asChild className="shrink-0">
                 <Link href="/one-time-scan">
-                  Scan 1 inbox for <OnceScanPrice />
+                  Scan 1 inbox
+                  <Badge variant="secondary" className="ml-1">
+                    <OnceScanPrice />
+                  </Badge>
                 </Link>
               </Button>
             </div>

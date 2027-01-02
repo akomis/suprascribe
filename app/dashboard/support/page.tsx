@@ -1,5 +1,5 @@
 import { ContactForm } from '@/components/dashboard/ContactForm'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 
 export default async function ContactPage({
   searchParams,

@@ -5,6 +5,13 @@ import { createServiceClient } from '@/lib/supabase/server'
 import { getUserTier } from '@/lib/supabase/tier'
 import { NextResponse } from 'next/server'
 
+/** 403 unless the user is PRO. USER_TIERS is read with the service role client. */
+async function requirePro(userId: string) {
+  const tier = await getUserTier(createServiceClient(), userId)
+  if (tier === 'PRO') return null
+  return NextResponse.json({ error: 'BYOK requires a PRO subscription' }, { status: 403 })
+}
+
 export const GET = withAuth(async (_req, { user, supabase }) => {
   const { data: keys, error: keysError } = await supabase
     .from('USER_API_KEYS')
@@ -28,11 +35,8 @@ export const GET = withAuth(async (_req, { user, supabase }) => {
 })
 
 export const POST = withAuth(async (request, { user, supabase }) => {
-  // Use service role client for USER_TIERS lookup
-  const tier = await getUserTier(createServiceClient(), user.id)
-  if (tier !== 'PRO') {
-    return NextResponse.json({ error: 'BYOK requires a PRO subscription' }, { status: 403 })
-  }
+  const notPro = await requirePro(user.id)
+  if (notPro) return notPro
 
   const {
     provider,
@@ -99,11 +103,8 @@ export const POST = withAuth(async (request, { user, supabase }) => {
 })
 
 export const PUT = withAuth(async (request, { user, supabase }) => {
-  // Use service role client for USER_TIERS lookup
-  const tier = await getUserTier(createServiceClient(), user.id)
-  if (tier !== 'PRO') {
-    return NextResponse.json({ error: 'BYOK requires a PRO subscription' }, { status: 403 })
-  }
+  const notPro = await requirePro(user.id)
+  if (notPro) return notPro
 
   const body = await request.json()
 

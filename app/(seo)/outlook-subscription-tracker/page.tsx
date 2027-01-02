@@ -6,6 +6,7 @@ import { Mail, Search, Shield, Zap } from 'lucide-react'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
+import { SEOChecklist, SEOFeatureGrid } from '@/components/shared/SEOBlocks'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Outlook Subscription Tracker - Free Scan',
@@ -92,17 +93,7 @@ export default function OutlookSubscriptionTrackerPage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
-            {outlookFeatures.map((feature) => (
-              <div key={feature.title} className="space-y-2 p-4 border rounded-lg">
-                <div className="flex items-center gap-2">
-                  <span className="text-muted-foreground">{feature.icon}</span>
-                  <h3 className="font-semibold">{feature.title}</h3>
-                </div>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+          <SEOFeatureGrid features={outlookFeatures} />
 
           <figure className="space-y-2 mx-auto max-w-sm">
             <Image
@@ -142,17 +133,17 @@ export default function OutlookSubscriptionTrackerPage() {
           </p>
         </div>
 
-        <div className="border rounded-lg p-5 space-y-3">
-          <h3 className="font-semibold">What Outlook scanning finds</h3>
-          <ul className="text-sm text-muted-foreground space-y-1.5">
-            <li>• Microsoft charges (Microsoft 365, Xbox Game Pass, OneDrive storage upgrades)</li>
-            <li>• Streaming services (Netflix, Spotify, Disney+, Prime Video)</li>
-            <li>• SaaS tools (Adobe, Dropbox, LinkedIn Premium, Grammarly)</li>
-            <li>• Free trials that converted to paid without notice</li>
-            <li>• Annual subscriptions billed once a year and easily forgotten</li>
-            <li>• Receipts sent to an old Hotmail or Live alias you no longer check</li>
-          </ul>
-        </div>
+        <SEOChecklist
+          title="What Outlook scanning finds"
+          items={[
+            'Microsoft charges (Microsoft 365, Xbox Game Pass, OneDrive storage upgrades)',
+            'Streaming services (Netflix, Spotify, Disney+, Prime Video)',
+            'SaaS tools (Adobe, Dropbox, LinkedIn Premium, Grammarly)',
+            'Free trials that converted to paid without notice',
+            'Annual subscriptions billed once a year and easily forgotten',
+            'Receipts sent to an old Hotmail or Live alias you no longer check',
+          ]}
+        />
       </SEOSection>
     </SEOPage>
   )

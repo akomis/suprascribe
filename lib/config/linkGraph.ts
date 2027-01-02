@@ -1,7 +1,7 @@
 import { blogPosts, getInboundLinkCount } from './blog'
 import type { BlogPost } from './blog'
-import { seoPages, seoPagesByPath, type SeoPageNode } from './seoPages'
-import { homepageBlogSlugs } from './seoPages'
+import { seoPages, seoPagesByPath } from './seoPages'
+import './seoPages'
 
 /**
  * The internal link graph across the marketing pages and the blog.
@@ -17,7 +17,7 @@ import { homepageBlogSlugs } from './seoPages'
  * influence the weights that choose auto-filled links.
  */
 
-export interface RelatedLink {
+interface RelatedLink {
   href: string
   label: string
 }
@@ -56,7 +56,7 @@ for (const path of [
   countSeoInbound(path, 3)
 countSeoInbound('/subscription-cost-calculator', 3)
 
-export function getSeoPageInboundCount(path: string): number {
+function getSeoPageInboundCount(path: string): number {
   return seoInbound.get(path) ?? 0
 }
 
@@ -187,6 +187,3 @@ const seoPagesForPost = new Map<string, RelatedLink[]>()
 export function getSeoPagesForPost(post: BlogPost): RelatedLink[] {
   return seoPagesForPost.get(post.slug) ?? post.relatedPageLinks
 }
-
-export type { SeoPageNode }
-export { homepageBlogSlugs }

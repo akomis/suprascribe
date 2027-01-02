@@ -1,3 +1,22 @@
+import type { UserSubscriptionWithDetails } from '@/lib/types/database'
+
+type UnsubscribeLinkSource = Pick<UserSubscriptionWithDetails, 'unsubscribe_url'> & {
+  subscription_service: Pick<
+    UserSubscriptionWithDetails['subscription_service'],
+    'unsubscribe_url'
+  > | null
+}
+
+/** The user's own link from any billing period first, then the curated catalogue link. */
+export function resolveUnsubscribeUrl(periods: UnsubscribeLinkSource[]): string | null {
+  return (
+    periods.find((p) => p.unsubscribe_url)?.unsubscribe_url ??
+    periods.find((p) => p.subscription_service?.unsubscribe_url)?.subscription_service
+      ?.unsubscribe_url ??
+    null
+  )
+}
+
 export function openExternalUrl(url: string | null | undefined) {
   if (!url) return
   window.open(url.startsWith('http') ? url : `https://${url}`, '_blank', 'noopener,noreferrer')

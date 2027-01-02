@@ -9,7 +9,7 @@ import type { BlogDiagram, BlogPost } from './types'
  * build rather than warning. If a rule fires on a legitimate use, reword the sentence; only widen
  * the pattern's exceptions when the wording cannot change (a product name, a quoted title).
  */
-export interface HumanizeRule {
+interface HumanizeRule {
   id: string
   pattern: RegExp
   /** What to do instead, shown in the failure message. */
@@ -106,9 +106,16 @@ export const HUMANIZE_RULES: HumanizeRule[] = [
     pattern: /[“”‘’]/,
     fix: 'Use straight quotes.',
   },
+  {
+    id: 'hidden-whitespace',
+    // Soft hyphen, non-breaking and other Unicode spaces, zero-width characters, line and
+    // paragraph separators, bidi controls, and the BOM. Escaped so the pattern stays readable.
+    pattern: /[\u00AD\u00A0\u061C\u1680\u180E\u2000-\u200F\u2028-\u202F\u205F-\u206F\u3000\uFEFF]/,
+    fix: 'Delete the invisible character, or replace it with an ordinary space.',
+  },
 ]
 
-export interface HumanizeHit {
+interface HumanizeHit {
   slug: string
   field: string
   rule: string
@@ -143,7 +150,7 @@ function diagramStrings(diagram: BlogDiagram): [string, string][] {
 }
 
 /** Every piece of reader-facing prose in a post, labelled by where it sits. */
-export function postProse(post: BlogPost): [string, string][] {
+function postProse(post: BlogPost): [string, string][] {
   const out: [string, string][] = [
     ['title', post.title],
     ['description', post.description],

@@ -105,7 +105,7 @@ function getStaticLogo(serviceName?: string, serviceUrl?: string): string | null
   return null
 }
 
-export type LogoState = {
+type LogoState = {
   /** Current candidate to render, or null once every candidate has failed. */
   src: string | null
   /** True while candidates are being resolved or the current one is still loading. */

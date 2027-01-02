@@ -1,6 +1,6 @@
 import type { MergedSubscriptionResponse } from '@/lib/types/subscriptions'
 import type { UserSubscriptionWithDetails, CurrencyCode, Database } from '@/lib/types/database'
-import { toDateString } from '@/lib/utils/date'
+import { shiftDate, toDateString } from '@/lib/utils/date'
 
 type BillingPeriod = Database['public']['Enums']['BILLING_PERIOD']
 
@@ -13,13 +13,9 @@ export type DemoMergedSubscription = Omit<MergedSubscriptionResponse, 'subscript
   subscriptions: DemoSubscriptionWithDetails[]
 }
 
-export const DEMO_TODAY = new Date()
+const DEMO_TODAY = new Date()
 const today = DEMO_TODAY
-const daysFromNow = (days: number) => {
-  const date = new Date(today)
-  date.setDate(date.getDate() + days)
-  return toDateString(date)
-}
+const daysFromNow = (days: number) => shiftDate(today, days)
 const daysAgo = (days: number) => daysFromNow(-days)
 const yearsAgo = (years: number, monthOffset = 0) => {
   const date = new Date(today)
@@ -60,6 +56,7 @@ function createSubscription(
     auto_renew: autoRenew,
     payment_method: paymentMethod,
     source_email: null,
+    unsubscribe_url: null,
     category,
     created_at: startDate,
     subscription_service: {

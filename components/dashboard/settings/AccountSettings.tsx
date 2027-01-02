@@ -68,12 +68,21 @@ function PasswordChangeView({
   )
 }
 
-function ResetDataDialog({
+/** A destructive action that only unlocks once the user types `keyword`. */
+function ConfirmByTypingDialog({
+  triggerLabel,
+  title,
+  description,
+  keyword,
   onConfirm,
   isPending,
   confirmText,
   onConfirmTextChange,
 }: {
+  triggerLabel: string
+  title: string
+  description: React.ReactNode
+  keyword: string
   onConfirm: () => void
   isPending: boolean
   confirmText: string
@@ -87,75 +96,26 @@ function ResetDataDialog({
     >
       <AlertDialogTrigger asChild>
         <Button variant="outline" className="text-destructive" disabled={isPending}>
-          Reset data
+          {triggerLabel}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Reset account data?</AlertDialogTitle>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>
-            This action is permanent and cannot be undone. All current and past subscriptions will
-            be permanently deleted. Your discovery history and scan allowance are not affected. Type{' '}
-            <strong>RESET</strong> to confirm.
+            {description} Type <strong>{keyword}</strong> to confirm.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <Input
           value={confirmText}
           onChange={(e) => onConfirmTextChange(e.target.value)}
-          placeholder="Type RESET to confirm"
+          placeholder={`Type ${keyword} to confirm`}
           className="mt-2"
         />
         <AlertDialogFooter>
           <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} disabled={isPending || confirmText !== 'RESET'}>
-            RESET
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  )
-}
-
-function DeleteAccountDialog({
-  onConfirm,
-  isPending,
-  confirmText,
-  onConfirmTextChange,
-}: {
-  onConfirm: () => void
-  isPending: boolean
-  confirmText: string
-  onConfirmTextChange: (v: string) => void
-}) {
-  return (
-    <AlertDialog
-      onOpenChange={(isOpen) => {
-        if (!isOpen) onConfirmTextChange('')
-      }}
-    >
-      <AlertDialogTrigger asChild>
-        <Button variant="outline" className="text-destructive" disabled={isPending}>
-          Delete account
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Delete account?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This action is permanent and will remove your account and all associated data. Type{' '}
-            <strong>DELETE</strong> to confirm.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <Input
-          value={confirmText}
-          onChange={(e) => onConfirmTextChange(e.target.value)}
-          placeholder="Type DELETE to confirm"
-          className="mt-2"
-        />
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} disabled={isPending || confirmText !== 'DELETE'}>
-            DELETE
+          <AlertDialogAction onClick={onConfirm} disabled={isPending || confirmText !== keyword}>
+            {keyword}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -365,13 +325,21 @@ function AccountSettings({ open, onOpenChange, email, showPasswordChange }: Acco
               </Button>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <ResetDataDialog
+                <ConfirmByTypingDialog
+                  triggerLabel="Reset data"
+                  title="Reset account data?"
+                  description="This action is permanent and cannot be undone. All current and past subscriptions will be permanently deleted. Your discovery history and scan allowance are not affected."
+                  keyword="RESET"
                   onConfirm={handleResetAccountData}
                   isPending={resetAccountData.isPending}
                   confirmText={resetConfirmText}
                   onConfirmTextChange={setResetConfirmText}
                 />
-                <DeleteAccountDialog
+                <ConfirmByTypingDialog
+                  triggerLabel="Delete account"
+                  title="Delete account?"
+                  description="This action is permanent and will remove your account and all associated data."
+                  keyword="DELETE"
                   onConfirm={handleDeleteAccount}
                   isPending={deleteAccount.isPending}
                   confirmText={deleteConfirmText}

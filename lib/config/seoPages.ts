@@ -25,7 +25,7 @@ export const homepageBlogSlugs: string[] = [
   'ftc-click-to-cancel-rule-2026',
 ]
 
-export interface SeoPageNode {
+interface SeoPageNode {
   /** Path with a leading slash. Also the key every consumer looks the page up by. */
   path: string
   /** Anchor text used when another page auto-links here. */

@@ -1,7 +1,9 @@
 'use client'
 
+import { IntroDialog, useIntroAutoOpen } from '@/components/dashboard/IntroDialog'
 import AccountSettings from '@/components/dashboard/settings/AccountSettings'
 import { BYOKDialog } from '@/components/dashboard/settings/BYOKDialog'
+import { CalculationModeSelector } from '@/components/dashboard/settings/CalculationModeSelector'
 import { CurrencySelector } from '@/components/dashboard/settings/CurrencySelector'
 import { ImportExportDialog } from '@/components/dashboard/settings/ImportExportDialog'
 import LogoutButton from '@/components/dashboard/settings/LogoutButton'
@@ -20,7 +22,7 @@ import {
 import { isFeatureEnabled } from '@/lib/config/features'
 import { createClient } from '@/lib/supabase/client'
 import { SupportButton } from '@/components/shared/SupportButton'
-import { ArrowLeftRight, Bell, Key, Link2, Settings, User } from 'lucide-react'
+import { ArrowLeftRight, Bell, CircleHelp, Key, Link2, Settings, User } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import * as React from 'react'
@@ -35,6 +37,10 @@ function ControlPanelInner() {
   const [remindersOpen, setRemindersOpen] = React.useState(false)
   const [importExportOpen, setImportExportOpen] = React.useState(false)
   const [passwordChangeMode, setPasswordChangeMode] = React.useState(false)
+  const [introOpen, setIntroOpen] = React.useState(false)
+
+  const openIntro = React.useCallback(() => setIntroOpen(true), [])
+  useIntroAutoOpen(openIntro)
 
   React.useEffect(() => {
     // Use setTimeout to avoid synchronous setState during effect
@@ -88,26 +94,27 @@ function ControlPanelInner() {
           align="end"
           alignOffset={-5}
           sideOffset={5}
-          className="min-w-[150px] max-w-[calc(100vw-2rem)] w-fit px-2 py-4 flex flex-col gap-2"
+          className="min-w-[200px] max-w-[calc(100vw-2rem)] w-fit px-2 py-4 flex flex-col gap-2"
         >
           <div className="flex items-center gap-1 sm:gap-2">
-            <div className="">
-              <CurrencySelector triggerClassName="w-24 text-xs sm:text-sm" />
+            <div className="flex-1">
+              <CurrencySelector triggerClassName="w-full text-xs sm:text-sm" />
             </div>
             <div className="flex-1">
               <ThemePicker triggerClassName="w-full" />
             </div>
           </div>
+          <CalculationModeSelector triggerClassName="w-full text-xs sm:text-sm" />
           <ProGate feature="auto_discovery" className="w-full">
             <Button
               variant="outline"
               type="button"
               aria-label="Open API key settings"
               onClick={() => setByokOpen(true)}
-              className="w-full justify-start gap-2 text-muted-foreground font-normal"
+              className="w-full justify-start gap-2 text-muted-foreground"
             >
               <Key className="h-4 w-4" />
-              API Keys (BYOK)
+              API Keys
             </Button>
           </ProGate>
           <ProGate feature="renewal_reminders" className="w-full">
@@ -116,7 +123,7 @@ function ControlPanelInner() {
               type="button"
               aria-label="Open reminder settings"
               onClick={() => setRemindersOpen(true)}
-              className="w-full justify-start gap-2 text-muted-foreground font-normal"
+              className="w-full justify-start gap-2 text-muted-foreground"
             >
               <Bell className="h-4 w-4" />
               Renewal Reminders
@@ -128,7 +135,7 @@ function ControlPanelInner() {
               type="button"
               aria-label="Open import and export"
               onClick={() => setImportExportOpen(true)}
-              className="w-full justify-start gap-2 text-muted-foreground font-normal"
+              className="w-full justify-start gap-2 text-muted-foreground"
             >
               <ArrowLeftRight className="h-4 w-4" />
               Import & Export
@@ -139,7 +146,7 @@ function ControlPanelInner() {
             type="button"
             aria-label="Open account settings"
             onClick={() => setSettingsOpen(true)}
-            className="w-full justify-start gap-2 text-muted-foreground font-normal"
+            className="w-full justify-start gap-2 text-muted-foreground"
           >
             <User className="h-4 w-4" />
             Account Settings
@@ -148,7 +155,7 @@ function ControlPanelInner() {
             <Button
               variant="outline"
               type="button"
-              className="w-full justify-start gap-2 text-muted-foreground font-normal"
+              className="w-full justify-start gap-2 text-muted-foreground"
             >
               <Link2 className="h-4 w-4" />
               Affiliate Program
@@ -160,7 +167,7 @@ function ControlPanelInner() {
 
           <div className="flex gap-2">
             <ProGate feature="email_support" className="flex-1">
-              <SupportButton className="w-full flex-1 justify-center gap-2 text-muted-foreground font-normal" />
+              <SupportButton className="w-full flex-1 justify-center gap-2 text-muted-foreground" />
             </ProGate>
             <LogoutButton
               variant="secondary"
@@ -199,6 +206,16 @@ function ControlPanelInner() {
             >
               Terms
             </Link>
+            {' · '}
+            <button
+              type="button"
+              aria-label="Show introduction"
+              title="Show introduction"
+              onClick={() => setIntroOpen(true)}
+              className="inline-flex align-middle hover:text-foreground hover:cursor-pointer"
+            >
+              <CircleHelp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </DropdownMenuContent>
         <AccountSettings
@@ -213,6 +230,7 @@ function ControlPanelInner() {
         <BYOKDialog open={byokOpen} onOpenChange={setByokOpen} />
         <RemindersDialog open={remindersOpen} onOpenChange={setRemindersOpen} />
         <ImportExportDialog open={importExportOpen} onOpenChange={setImportExportOpen} />
+        <IntroDialog open={introOpen} onOpenChange={setIntroOpen} />
       </DropdownMenu>
     </ClientOnly>
   )

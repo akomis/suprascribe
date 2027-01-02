@@ -1,4 +1,4 @@
-import type { CurrencyCode } from '@/lib/hooks/useCurrency'
+import type { CurrencyCode } from '@/lib/utils/currency'
 import type {
   GroupByOption,
   InsightData,
@@ -73,52 +73,8 @@ function getActiveMonthsInYearFull(sub: Subscription, year: number): number {
   return monthsInclusive(effectiveStart, effectiveEnd)
 }
 
-// Clamps to today - use for YTD spent calculations
-function getActiveMonthsInYear(sub: Subscription, year: number, today = new Date()): number {
-  const effectiveStart = new Date(
-    Math.max(new Date(sub.startDate).getTime(), new Date(year, 0, 1).getTime()),
-  )
-  const effectiveEnd = new Date(
-    Math.min(new Date(sub.endDate).getTime(), new Date(year, 11, 31).getTime(), today.getTime()),
-  )
-  if (effectiveEnd < effectiveStart) return 0
-  return monthsInclusive(effectiveStart, effectiveEnd)
-}
-
 function calculateSpentInYear(sub: Subscription, year: number): number {
   return sub.monthlyCost * getActiveMonthsInYearFull(sub, year)
-}
-
-function _calculateSpentThisYear(sub: Subscription, today = new Date()): number {
-  return sub.monthlyCost * getActiveMonthsInYear(sub, today.getFullYear(), today)
-}
-
-function _calculateForecastThisYear(sub: Subscription, today = new Date()): number {
-  const currentYear = today.getFullYear()
-  const jan1st = new Date(currentYear, 0, 1)
-  const dec31st = new Date(currentYear, 11, 31)
-
-  const startDate = new Date(sub.startDate)
-  const endDate = new Date(sub.endDate)
-
-  if (startDate > dec31st || endDate < jan1st) return 0
-
-  const spentMonths = getActiveMonthsInYear(sub, currentYear, today)
-
-  if (endDate > today && sub.autoRenew) {
-    const remainingStart = new Date(today.getFullYear(), today.getMonth() + 1, 1)
-    const effectiveEnd = new Date(Math.min(endDate.getTime(), dec31st.getTime()))
-
-    if (effectiveEnd >= remainingStart) {
-      const remainingMonths =
-        (effectiveEnd.getFullYear() - remainingStart.getFullYear()) * 12 +
-        (effectiveEnd.getMonth() - remainingStart.getMonth()) +
-        1
-      return sub.monthlyCost * (spentMonths + Math.max(0, remainingMonths))
-    }
-  }
-
-  return sub.monthlyCost * spentMonths
 }
 
 export function calculateServiceSpentThisYear(
@@ -164,6 +120,14 @@ export function calculateServiceSpentThisYear(
   return 0
 }
 
+/** The row with the latest start date, ignoring rows without one. */
+function latestByStartDate<T extends { start_date: string | null }>(subs: T[]): T | null {
+  return subs.reduce<T | null>((latest, s) => {
+    if (!s.start_date) return latest
+    return latest === null || s.start_date > (latest.start_date ?? '') ? s : latest
+  }, null)
+}
+
 export function calculateServiceForecastThisYear(
   subs: { start_date: string | null; end_date: string | null; price: number | null }[],
   monthlyPrice: number,
@@ -179,18 +143,12 @@ export function calculateServiceForecastThisYear(
   if (!autoRenew) return spent
 
   if (period === 'YEARLY') {
-    const mostRecentSub = subs.reduce<(typeof subs)[0] | null>((latest, s) => {
-      if (!s.start_date) return latest
-      return latest === null || s.start_date > (latest.start_date ?? '') ? s : latest
-    }, null)
+    const mostRecentSub = latestByStartDate(subs)
     return mostRecentSub?.price || spent
   }
 
   if (period === 'QUARTERLY') {
-    const mostRecentSub = subs.reduce<(typeof subs)[0] | null>((latest, s) => {
-      if (!s.start_date) return latest
-      return latest === null || s.start_date > (latest.start_date ?? '') ? s : latest
-    }, null)
+    const mostRecentSub = latestByStartDate(subs)
     const quarterlyPrice = mostRecentSub?.price || 0
     const quartersInYear = 4
     return quarterlyPrice * quartersInYear
@@ -323,37 +281,21 @@ export function buildInsights(
   }
 }
 
+const PIE_GROUP_KEYS: Partial<Record<GroupByOption, (s: Subscription) => string>> = {
+  category: (s) => s.category || 'Other',
+  paymentMethod: (s) => s.paymentMethod || 'Unknown',
+  sourceEmail: (s) => s.sourceEmail || 'Manually Added',
+}
+
 function generatePieData(subs: Subscription[], groupBy: GroupByOption): PieDataItem[] {
   if (groupBy === 'service') {
     return subs.map((s) => ({ name: s.name, value: s.monthlyCost, fill: '' }))
   }
 
-  if (groupBy === 'category') {
-    const grouped = new Map<string, number>()
-    subs.forEach((s) => {
-      const category = s.category || 'Other'
-      grouped.set(category, (grouped.get(category) || 0) + s.monthlyCost)
-    })
-    return Array.from(grouped.entries()).map(([name, value]) => ({ name, value, fill: '' }))
-  }
+  const keyOf = PIE_GROUP_KEYS[groupBy]
+  if (!keyOf) return []
 
-  if (groupBy === 'paymentMethod') {
-    const grouped = new Map<string, number>()
-    subs.forEach((s) => {
-      const method = s.paymentMethod || 'Unknown'
-      grouped.set(method, (grouped.get(method) || 0) + s.monthlyCost)
-    })
-    return Array.from(grouped.entries()).map(([name, value]) => ({ name, value, fill: '' }))
-  }
-
-  if (groupBy === 'sourceEmail') {
-    const grouped = new Map<string, number>()
-    subs.forEach((s) => {
-      const email = s.sourceEmail || 'Manually Added'
-      grouped.set(email, (grouped.get(email) || 0) + s.monthlyCost)
-    })
-    return Array.from(grouped.entries()).map(([name, value]) => ({ name, value, fill: '' }))
-  }
-
-  return []
+  const grouped = new Map<string, number>()
+  for (const s of subs) grouped.set(keyOf(s), (grouped.get(keyOf(s)) || 0) + s.monthlyCost)
+  return Array.from(grouped.entries()).map(([name, value]) => ({ name, value, fill: '' }))
 }

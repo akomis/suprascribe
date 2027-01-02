@@ -22,7 +22,7 @@ export const faqItems: FAQItem[] = [
   {
     question: "What's the difference between Basic and PRO?",
     answer:
-      'Basic gives you manual subscription management, complete history, and multi-currency support. PRO adds auto-discovery (scans your inbox to find subscriptions automatically), quick unsubscribe, search/sort/group, renewal reminders, a calendar view, and email support - all for a one-time payment.',
+      'Basic gives you manual subscription management, complete history, search/sort/group, list, calendar and bubble views, and multi-currency support. PRO adds auto-discovery (scans your inbox to find subscriptions automatically), quick unsubscribe, renewal reminders, and email support - all for a one-time payment.',
   },
   {
     question: 'Is my data safe and private?',

@@ -2,9 +2,9 @@
 
 import { DemoControlPanel } from '@/components/demo/DemoControlPanel'
 import { DemoEmailProviderSelection } from '@/components/demo/DemoEmailProviderSelection'
-import { DemoProvider, useDemoContext } from '@/components/demo/DemoProvider'
+import { DemoProvider, useDemoContext } from '@/lib/demo/DemoProvider'
 import DemoSubscriptionsSection from '@/components/demo/DemoSubscriptionsSection'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { InsightsSettingsProvider } from '@/providers/InsightsSettingsProvider'
 
 function DiscoverContent() {

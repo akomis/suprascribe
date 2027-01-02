@@ -28,6 +28,7 @@ export function CurrencyToggle({ className }: { className?: string }) {
             type="button"
             onClick={() => setCurrency(code)}
             aria-pressed={currency === code}
+            aria-label={code.toUpperCase()}
             className={cn(
               'rounded-sm px-2.5 py-1 text-sm font-medium transition-colors',
               currency === code
@@ -35,7 +36,7 @@ export function CurrencyToggle({ className }: { className?: string }) {
                 : 'text-muted-foreground hover:text-foreground',
             )}
           >
-            {PRICING[code].symbol} {code.toUpperCase()}
+            {PRICING[code].symbol}
           </button>
         </Fragment>
       ))}

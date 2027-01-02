@@ -1,3 +1,4 @@
+// fallow-ignore-file unused-file -- parked on purpose, see the BadgeLinks note in app/page.tsx
 interface Badge {
   href: string
   imgSrc: string

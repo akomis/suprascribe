@@ -1,21 +1,10 @@
-import { createClient, createServiceClient } from '@/lib/supabase/server'
+import { withAdminAuth } from '@/lib/api/withAuth'
 import { NextResponse } from 'next/server'
 
-export async function GET() {
+// USER_TIERS is read with the service role: only admin should manage this table.
+export const GET = withAdminAuth(async (_req, { user, admin }) => {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser()
-    if (userError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // Use service role for USER_TIERS access - only admin should manage this table
-    const supabaseAdmin = createServiceClient()
-
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await admin
       .from('USER_TIERS')
       .select('tier')
       .eq('user_id', user.id)
@@ -31,4 +20,4 @@ export async function GET() {
   } catch (err: any) {
     return NextResponse.json({ error: err?.message || 'Unexpected error' }, { status: 500 })
   }
-}
+})

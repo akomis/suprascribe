@@ -56,7 +56,7 @@ function MissingUnsubscribeLinkDialog({
   )
 }
 
-export type UnsubscribeButtonProps = {
+type UnsubscribeButtonProps = {
   serviceName: string
   unsubscribeUrl?: string | null
   surface: UnsubscribeSurface

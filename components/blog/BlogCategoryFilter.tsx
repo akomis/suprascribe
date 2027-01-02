@@ -1,4 +1,4 @@
-import { BlogPostCard } from '@/components/blog/BlogPostCard'
+import { BlogPostCard } from '@/components/shared/BlogPostCard'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { BLOG_CATEGORIES } from '@/lib/config/blog/types'

@@ -21,9 +21,7 @@ import {
   isLoopbackHost,
 } from './email-fetcher'
 
-type _Provider = 'google' | 'microsoft' | 'imap'
-
-export interface OAuthCredentials {
+interface OAuthCredentials {
   token: string
 }
 
@@ -35,11 +33,11 @@ export interface ImapCredentials {
   useTls?: boolean
 }
 
-export type DiscoveryInput =
+type DiscoveryInput =
   | { provider: 'google' | 'microsoft'; credentials: OAuthCredentials; byokConfig?: ProviderConfig }
   | { provider: 'imap'; credentials: ImapCredentials; byokConfig?: ProviderConfig }
 
-export interface DiscoveryResult {
+interface DiscoveryResult {
   subscriptions: DiscoveredSubscription[]
   emailCount: number
   email: string
@@ -62,6 +60,14 @@ export interface DiscoveryResult {
    * against a body-free listing that cannot tell them apart.
    */
   excluded: Partial<Record<EmailExclusion, number>>
+  /** Charges dropped because no email of their unit prints their amount. */
+  ungroundedAmounts: number
+  /** Charges whose citation was moved to the email that prints their amount. */
+  recitedCharges: number
+  /** Charges dated more than two months from their email. Telemetry only. */
+  farDatedCharges: number
+  /** Lifecycle events (cancellations, expiries, trials) Stage A reported. */
+  eventCount: number
   /** True when the mailbox held more matching email than the scan cap allows. */
   truncated: boolean
   /** Received date of the oldest email actually scanned, YYYY-MM-DD. */
@@ -170,6 +176,10 @@ export async function discover(
       rejectedCount: 0,
       creditPurchases: 0,
       excluded: {},
+      ungroundedAmounts: 0,
+      recitedCharges: 0,
+      farDatedCharges: 0,
+      eventCount: 0,
       truncated: false,
     }
   }
@@ -189,6 +199,10 @@ export async function discover(
     rejectedCount,
     creditPurchases,
     excluded,
+    ungroundedAmounts,
+    recitedCharges,
+    farDatedCharges,
+    eventCount,
     totalUsage,
   } = await analyzeEmailsBatch(
     rawEmails,
@@ -213,6 +227,10 @@ export async function discover(
     rejectedCount,
     creditPurchases,
     excluded,
+    ungroundedAmounts,
+    recitedCharges,
+    farDatedCharges,
+    eventCount,
     truncated,
     oldestEmailDate,
   }

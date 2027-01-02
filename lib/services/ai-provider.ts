@@ -20,7 +20,12 @@ export { DEFAULT_MODELS } from './ai-provider-constants'
 
 import type { ProviderConfig } from './ai-provider-constants'
 
-export function createModel(config: ProviderConfig): LanguageModel {
+interface ModelOptions {
+  /** OpenRouter only: refuse any endpoint that stores or trains on the input. */
+  zeroDataRetention?: boolean
+}
+
+export function createModel(config: ProviderConfig, options: ModelOptions = {}): LanguageModel {
   switch (config.provider) {
     case 'openai': {
       const openai = createOpenAI({ apiKey: config.apiKey })
@@ -79,7 +84,10 @@ export function createModel(config: ProviderConfig): LanguageModel {
         usage: { include: true },
         // Only route to upstreams that honour every parameter we send
         // (max_tokens, seed) rather than silently dropping them.
-        provider: { require_parameters: true },
+        provider: {
+          require_parameters: true,
+          ...(options.zeroDataRetention && { zdr: true }),
+        },
         // Deliberately NOT strict: the charge schema relies on optional fields
         // being omitted to mean "the email did not say" (stated_period is the
         // load-bearing one), and strict mode forces every property to be

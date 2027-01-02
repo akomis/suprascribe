@@ -8,7 +8,7 @@ export interface RateLimitInfo {
   maxDiscoveries: number
 }
 
-export interface RateLimitCheckResult {
+interface RateLimitCheckResult {
   canDiscover: boolean
   reason?: string
 }

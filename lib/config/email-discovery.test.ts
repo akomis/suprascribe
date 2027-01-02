@@ -64,6 +64,21 @@ describe('buildSearchQuery', () => {
       expect(EMAIL_DISCOVERY_CONFIG.subjectKeywords).not.toContain('order confirmation')
     })
 
+    it('fetches lifecycle mail on every provider', () => {
+      // Cancellation, expiry and trial notices are what tell discovery a
+      // subscription will not charge again - or is about to start charging.
+      for (const word of ['trial', 'cancelled', 'canceled', 'expired', 'expires', 'renews']) {
+        expect(EMAIL_DISCOVERY_CONFIG.subjectKeywords).toContain(word)
+        expect(EMAIL_DISCOVERY_CONFIG.outlookSubjectTokens).toContain(word)
+      }
+    })
+
+    it('matches plain payment subjects on Gmail and IMAP as broadly as on Outlook', () => {
+      for (const word of ['payment', 'billing', 'bill', 'charge']) {
+        expect(EMAIL_DISCOVERY_CONFIG.subjectKeywords).toContain(word)
+      }
+    })
+
     it('keeps consumer firehose senders out of the unconditional list', () => {
       for (const domain of ['paypal.com', 'apple.com', 'google.com']) {
         expect(EMAIL_DISCOVERY_CONFIG.dedicatedBillingSenders).not.toContain(domain)

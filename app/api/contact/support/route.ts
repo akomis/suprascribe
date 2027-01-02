@@ -1,25 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { createClient, createServiceClient } from '@/lib/supabase/server'
+import { withAdminAuth } from '@/lib/api/withAuth'
+import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { hasFeatureAccess } from '@/lib/config/features'
 import { getUserTier } from '@/lib/supabase/tier'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-export async function POST(request: NextRequest) {
+export const POST = withAdminAuth(async (request, { user, admin }) => {
   try {
-    const supabase = await createClient()
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser()
-
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    // Use service role client for USER_TIERS lookup
-    const userTier = await getUserTier(createServiceClient(), user.id)
+    // Service role client for the USER_TIERS lookup
+    const userTier = await getUserTier(admin, user.id)
     const hasAccess = hasFeatureAccess(userTier, 'email_support')
 
     if (!hasAccess) {
@@ -64,4 +54,4 @@ ${message}
     console.error('Support contact error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
-}
+})

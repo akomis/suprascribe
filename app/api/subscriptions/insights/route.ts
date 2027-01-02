@@ -1,5 +1,5 @@
 import { withAuth } from '@/lib/api/withAuth'
-import type { CurrencyCode } from '@/lib/hooks/useCurrency'
+import type { CurrencyCode } from '@/lib/utils/currency'
 import type { ApiResponse } from '@/lib/types/api'
 import type {
   GroupByOption,
@@ -12,7 +12,9 @@ import { buildInsights } from '@/lib/utils/subscription-analytics'
 import { mergeSubscriptionsByService, getMostRecent } from '@/lib/utils/subscription-aggregation'
 import { convertCurrency } from '@/lib/utils/currency'
 import { toMonthlyCost } from '@/lib/utils'
+import { queryUserSubscriptions } from '@/lib/services/subscriptions-server'
 import { NextResponse } from 'next/server'
+import { serverError } from '@/lib/api/errors'
 
 export const GET = withAuth(
   async (request, { user, supabase }): Promise<NextResponse<ApiResponse<InsightData>>> => {
@@ -25,17 +27,7 @@ export const GET = withAuth(
       const yearParam = searchParams.get('year')
       const year = yearParam ? parseInt(yearParam, 10) : undefined
 
-      const { data, error } = await supabase
-        .from('USER_SUBSCRIPTIONS')
-        .select(
-          `
-        *,
-        subscription_service:SUBSCRIPTION_SERVICES!subscription_service_id(name, url, category)
-        `,
-        )
-        .eq('user_id', user.id)
-        .is('deleted_at', null)
-        .order('created_at', { ascending: false })
+      const { data, error } = await queryUserSubscriptions(supabase, user.id)
 
       if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 })
@@ -81,10 +73,7 @@ export const GET = withAuth(
 
       return NextResponse.json({ data: insightData })
     } catch (error) {
-      return NextResponse.json(
-        { error: error instanceof Error ? error.message : 'Unknown error' },
-        { status: 500 },
-      )
+      return serverError(error)
     }
   },
 )

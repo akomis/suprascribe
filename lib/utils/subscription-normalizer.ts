@@ -64,7 +64,7 @@ const TRAILING_CYCLE_PATTERNS = [
   new RegExp(`${SEP}+${CYCLE_LEAD}${CYCLE_COUNT}(?:${CYCLE_NOUNS.join('|')})s?\\.?$`, 'i'),
 ]
 
-export type NormalizationResult =
+type NormalizationResult =
   { ok: true; subscription: DiscoveredSubscription } | { ok: false; field: string; reason: string }
 
 interface ValidationResult {

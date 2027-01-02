@@ -11,7 +11,7 @@ export type DiscoveryErrorKind =
   | 'validation_error'
   | 'unknown'
 
-export interface DiscoverySuccessResponse {
+interface DiscoverySuccessResponse {
   success: true
   teaser?: false
   subscriptions: DiscoveredSubscription[]
@@ -45,7 +45,7 @@ export interface TeaserPreviewGroup {
   is_active: boolean
 }
 
-export interface DiscoveryTeaserResponse {
+interface DiscoveryTeaserResponse {
   success: true
   teaser: true
   subscriptionsFound: number
@@ -56,7 +56,7 @@ export interface DiscoveryTeaserResponse {
   expiresAt: string
 }
 
-export interface DiscoveryFailureResponse {
+interface DiscoveryFailureResponse {
   success: false
   kind: DiscoveryErrorKind
   error: string
@@ -64,3 +64,21 @@ export interface DiscoveryFailureResponse {
 
 export type DiscoveryResponse =
   DiscoverySuccessResponse | DiscoveryTeaserResponse | DiscoveryFailureResponse
+
+/** GET /api/discovery/teaser */
+export interface TeaserStatusResponse {
+  freeScanUsed: boolean
+  hasPendingTeaser: boolean
+  subscriptionsFound: number
+  isPro: boolean
+  /** When the saved results are deleted; null when there is nothing pending. */
+  expiresAt: string | null
+  /** The inbox the free scan read, its provider and when it ran; null when nothing is pending. */
+  email: string | null
+  provider: string | null
+  scannedAt: string | null
+}
+
+/** GET /api/discovery/teaser/preview */
+export type TeaserPreviewResponse =
+  { success: true; preview: TeaserPreviewGroup[] } | { success: false; error: string }

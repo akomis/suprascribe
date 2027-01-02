@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { useUpgradeDialog } from '@/providers/UpgradeDialogProvider'
+import { useUpgradeDialog } from '@/lib/hooks/useUpgradeDialog'
 import { Sparkles } from 'lucide-react'
 interface UpgradeButtonProps {
   /**

@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og'
 
-// fallow-ignore-next-line unused-export
 export const runtime = 'edge'
 export const alt = 'Suprascribe - Free Subscription Tracker & Manager'
 export const size = { width: 1200, height: 630 }

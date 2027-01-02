@@ -1,7 +1,7 @@
 'use client'
 
 import { SSOButton } from '@/components/auth/SSOButton'
-import { SuprascribeLogo } from '@/components/landing/SuprascribeLogo'
+import { SuprascribeLogo } from '@/components/shared/SuprascribeLogo'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -10,6 +10,7 @@ import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import { createClient } from '@/lib/supabase/client'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import posthog from 'posthog-js'
@@ -52,6 +53,7 @@ function AuthView({
 }) {
   const isDisabled = loading || (activeTab === 'signup' && signedUp)
   const needsTerms = activeTab === 'signup' && !acceptedTerms
+  const [showPassword, setShowPassword] = useState(false)
   return (
     <>
       <div className="space-y-4">
@@ -117,15 +119,28 @@ function AuthView({
                 </button>
               )}
             </div>
-            <Input
-              id="password"
-              type="password"
-              autoComplete={activeTab === 'signin' ? 'current-password' : 'new-password'}
-              required
-              {...register('password')}
-              placeholder="Password"
-              disabled={isDisabled}
-            />
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete={activeTab === 'signin' ? 'current-password' : 'new-password'}
+                required
+                {...register('password')}
+                placeholder="Password"
+                disabled={isDisabled}
+                className="pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                disabled={isDisabled}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            </div>
             {errors.password?.message && (
               <p className="mt-1 text-xs text-destructive">{errors.password.message}</p>
             )}

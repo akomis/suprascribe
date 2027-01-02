@@ -14,6 +14,7 @@ export const metadata: Metadata = buildMetadata({
 })
 import { ArrowLeft, Database, Eye, Lock, Mail, Shield } from 'lucide-react'
 import Link from 'next/link'
+import { LegalSection } from '@/components/shared/LegalSection'
 
 export default function SafetyPage() {
   return (
@@ -49,11 +50,7 @@ export default function SafetyPage() {
               </p>
             </CardHeader>
             <CardContent className="prose prose-gray max-w-none space-y-6">
-              <section>
-                <h2 className="text-lg font-semibold flex items-center gap-2">
-                  <Mail className="h-5 w-5" />
-                  Secure Email Access
-                </h2>
+              <LegalSection as="h2" icon={<Mail className="h-5 w-5" />} title="Secure Email Access">
                 <p className="text-muted-foreground">
                   When you choose to connect your email provider, we use industry-standard OAuth 2.0
                   authentication. This means:
@@ -68,13 +65,9 @@ export default function SafetyPage() {
                   </li>
                   <li>All connections are encrypted end-to-end using TLS/SSL protocols</li>
                 </ul>
-              </section>
+              </LegalSection>
 
-              <section>
-                <h2 className="text-lg font-semibold flex items-center gap-2">
-                  <Eye className="h-5 w-5" />
-                  What We Look At
-                </h2>
+              <LegalSection as="h2" icon={<Eye className="h-5 w-5" />} title="What We Look At">
                 <p className="text-muted-foreground">
                   Our system is specifically designed to identify and analyze only
                   subscription-related emails. We scan for:
@@ -91,13 +84,13 @@ export default function SafetyPage() {
                   non-subscription-related content. Our algorithms are trained to recognize
                   subscription patterns and skip everything else.
                 </p>
-              </section>
+              </LegalSection>
 
-              <section>
-                <h2 className="text-lg font-semibold flex items-center gap-2">
-                  <Eye className="h-5 w-5" />
-                  How The Analysis Works
-                </h2>
+              <LegalSection
+                as="h2"
+                icon={<Eye className="h-5 w-5" />}
+                title="How The Analysis Works"
+              >
                 <p className="text-muted-foreground">
                   Emails matching the billing search above go through two steps. First, a
                   classification model checks each one and keeps only emails about a subscription -
@@ -127,13 +120,9 @@ export default function SafetyPage() {
                     skipped and the analysis runs through the provider and model you choose
                   </li>
                 </ul>
-              </section>
+              </LegalSection>
 
-              <section>
-                <h2 className="text-lg font-semibold flex items-center gap-2">
-                  <Database className="h-5 w-5" />
-                  What We Store
-                </h2>
+              <LegalSection as="h2" icon={<Database className="h-5 w-5" />} title="What We Store">
                 <p className="text-muted-foreground">
                   We extract and store only the essential information needed to help you manage your
                   subscriptions:
@@ -150,7 +139,7 @@ export default function SafetyPage() {
                   beyond the service name, attachments, or any other email metadata. Once we&apos;ve
                   extracted the subscription information, we discard the email data immediately.
                 </p>
-              </section>
+              </LegalSection>
             </CardContent>
           </Card>
 

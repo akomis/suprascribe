@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { serverError } from '@/lib/api/errors'
 
 /**
  * Brandfetch serves its own logo as the default placeholder for unknown brands,
@@ -54,9 +55,6 @@ export async function GET(request: NextRequest) {
       },
     )
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 }

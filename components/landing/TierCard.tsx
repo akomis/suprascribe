@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { CurrencyToggle } from '@/components/landing/CurrencyToggle'
 import { ShinyText } from '@/components/landing/ShinyText'
 import { UpgradeButton } from '@/components/UpgradeButton'
 import { FeatureDefinition } from '@/lib/config/features'
@@ -18,18 +19,20 @@ import { type PriceByCurrency } from '@/lib/config/pricing'
 import { usePricingCurrency } from '@/lib/hooks/usePricingCurrency'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 interface TierCardProps {
-  name: string
+  /** Plain text, or markup such as the PRO badge. */
+  name: ReactNode
   description: string
   /**
    * Full price in cents, in every currency. Shown as-is, or struck through next to
    * `discountPriceCents` while the discount runs. A map rather than a formatted
    * string because the card picks the visitor's currency itself - the server render
    * it comes from is cached and shared, so it cannot know which one to pick.
+   * Omit to hide the price row entirely.
    */
-  priceCents: PriceByCurrency
+  priceCents?: PriceByCurrency
   /** Discounted price in cents. Only used while the discount is active - pass together with `discount`. */
   discountPriceCents?: PriceByCurrency
   /**
@@ -38,7 +41,6 @@ interface TierCardProps {
    * the badge and the discount for the visitor.
    */
   discount?: DiscountStatus
-  period: string
   features: FeatureDefinition[]
   buttonText: string
   buttonVariant?: 'default' | 'outline'
@@ -78,7 +80,6 @@ export function TierCard({
   priceCents,
   discountPriceCents,
   discount,
-  period,
   features,
   buttonText,
   buttonVariant = 'outline',
@@ -93,11 +94,14 @@ export function TierCard({
   const status = useLiveDiscountStatus(discount)
   const { currency, format } = usePricingCurrency()
 
-  const fullCents = priceCents[currency]
-  const discountActive = Boolean(status?.active && discountPriceCents)
+  const fullCents = priceCents?.[currency]
+  const discountActive = Boolean(priceCents && status?.active && discountPriceCents)
   const discountLabel = status ? formatDiscountLabel(status) : null
-  const displayPrice = format(discountActive ? discountPriceCents![currency] : fullCents)
-  const struckPrice = discountActive ? format(fullCents) : null
+  const displayPrice =
+    fullCents === undefined
+      ? null
+      : format(discountActive ? discountPriceCents![currency] : fullCents)
+  const struckPrice = discountActive && fullCents !== undefined ? format(fullCents) : null
 
   return (
     <Card className={cn('relative h-full', highlighted && 'border-primary')}>
@@ -116,14 +120,7 @@ export function TierCard({
               <ShinyText text={discountLabel} speed={3} color="#888888" shineColor="#ffffff" />
             </Badge>
           )}
-        </div>
-        <CardDescription>{description}</CardDescription>
-        <div className="mt-4 flex items-baseline gap-2">
-          {struckPrice && (
-            <span className="text-xl text-muted-foreground line-through">{struckPrice}</span>
-          )}
-          <span className="text-4xl font-bold">{displayPrice}</span>
-          <span className="text-muted-foreground">{period}</span>
+          <CardDescription className="ml-auto text-right">{description}</CardDescription>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -147,18 +144,36 @@ export function TierCard({
           ))}
         </ul>
       </CardContent>
-      <CardFooter className="mt-auto">
+      <CardFooter className="mt-auto gap-3">
+        {/* Next to the price it changes, so nobody reaches checkout in the wrong currency. */}
+        {displayPrice && (
+          <div className="flex shrink-0 items-stretch gap-3">
+            <CurrencyToggle />
+            <Badge
+              variant="secondary"
+              className="items-baseline gap-1.5 px-3 py-1 text-xl font-bold"
+            >
+              {struckPrice && (
+                <span className="text-sm font-normal text-muted-foreground line-through">
+                  {struckPrice}
+                </span>
+              )}
+              {displayPrice}
+            </Badge>
+          </div>
+        )}
         {isUpgradeButton ? (
           <UpgradeButton
             // The card is the price, so there is nothing to show first.
             checkout
             text={buttonText}
+            showIcon={false}
             variant={buttonVariant as any}
-            fullWidth={true}
+            className="ml-auto"
             location={upgradeLocation}
           />
         ) : (
-          <Link href={href!} className="w-full">
+          <Link href={href!} className={displayPrice ? 'ml-auto' : 'w-full'}>
             <Button variant={buttonVariant} className="w-full">
               {buttonText}
             </Button>

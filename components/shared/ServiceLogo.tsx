@@ -7,6 +7,9 @@ import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import * as React from 'react'
 
+/** Solid-black marks that vanish on a dark background, so they flip to white in dark mode. */
+const INVERT_ON_DARK = new Set(['/logos/apple.svg'])
+
 interface ServiceLogoProps {
   name: string
   serviceUrl?: string
@@ -46,6 +49,7 @@ export function ServiceLogo({
     : fetched.isLoading
   const handleLoad = isPreResolved ? () => setPreResolvedLoaded(true) : fetched.onLoad
   const handleError = isPreResolved ? () => setPreResolvedError(true) : fetched.onError
+  const invertOnDark = src !== null && INVERT_ON_DARK.has(src)
 
   // Callers that pass a className own the sizing; otherwise size the box inline.
   const boxStyle = className ? undefined : { width: size, height: size }
@@ -64,7 +68,7 @@ export function ServiceLogo({
           width={size}
           height={size}
           style={{ maxWidth: size, maxHeight: size, width: 'auto', height: 'auto' }}
-          className={cn('object-contain', className)}
+          className={cn('object-contain', invertOnDark && 'dark:invert', className)}
           onLoad={handleLoad}
           onError={handleError}
         />
@@ -84,6 +88,7 @@ export function ServiceLogo({
           height={size}
           className={cn('h-full w-full object-contain transition-opacity', {
             'opacity-0': isLoading,
+            'dark:invert': invertOnDark,
           })}
           unoptimized
           onLoad={handleLoad}

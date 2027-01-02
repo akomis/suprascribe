@@ -41,7 +41,7 @@ export const DEFAULT_CURRENCY: PricingCurrency = 'usd'
 export const PRICING_CURRENCY_COOKIE = 'suprascribe_pricing_currency'
 export const PRICING_CURRENCY_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
-export interface CurrencyPricing {
+interface CurrencyPricing {
   symbol: string
   /** Undiscounted PRO price. */
   proFullCents: number
@@ -89,7 +89,6 @@ function priceByCurrency(pick: (prices: CurrencyPricing) => number): PriceByCurr
   ) as PriceByCurrency
 }
 
-export const FREE_PRICES: PriceByCurrency = priceByCurrency(() => 0)
 export const PRO_FULL_PRICES: PriceByCurrency = priceByCurrency((p) => p.proFullCents)
 export const PRO_DISCOUNT_PRICES: PriceByCurrency = priceByCurrency((p) => p.proDiscountCents)
 

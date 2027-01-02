@@ -14,18 +14,41 @@ export function faqPageSchema(items: FaqItem[]) {
   }
 }
 
-export function breadcrumbSchema(name: string, url: string) {
+const SITE_URL = 'https://www.suprascribe.com'
+
+/** BreadcrumbList from Home through each `[name, url]` crumb in order. */
+export function breadcrumbTrail(...crumbs: [name: string, url: string][]) {
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-      { '@type': 'ListItem', position: 2, name, item: url },
-    ],
+    itemListElement: [['Home', SITE_URL], ...crumbs].map(([name, item], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item,
+    })),
   }
 }
 
-export const SOFTWARE_APP_ID = 'https://www.suprascribe.com/#software'
-export const ORGANIZATION_ID = 'https://www.suprascribe.com/#organization'
+export function breadcrumbSchema(name: string, url: string) {
+  return breadcrumbTrail([name, url])
+}
+
+/** Blog posts as an ItemList: URL and name only, descriptions live on the posts. */
+export function blogPostListSchema(id: string, posts: { slug: string; title: string }[]) {
+  return {
+    '@type': 'ItemList',
+    '@id': id,
+    itemListElement: posts.map((post, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      name: post.title,
+    })),
+  }
+}
+
+const SOFTWARE_APP_ID = 'https://www.suprascribe.com/#software'
+const ORGANIZATION_ID = 'https://www.suprascribe.com/#organization'
 
 interface SoftwareApplicationInput {
   /** Page-specific angle on the same product. */

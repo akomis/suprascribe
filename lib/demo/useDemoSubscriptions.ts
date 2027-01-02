@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback } from 'react'
-import { useDemoContext } from '@/components/demo/DemoProvider'
+import { useDemoContext } from '@/lib/demo/DemoProvider'
 import type { DemoMergedSubscription, DemoSubscriptionWithDetails } from '@/lib/demo/sampleData'
 import type { CurrencyCode } from '@/lib/types/database'
 import type { CreateSubscriptionFormData } from '@/lib/types/forms'
@@ -30,6 +30,7 @@ function createSubscriptionDetails(
     auto_renew: data.autoRenew,
     payment_method: data.paymentMethod || null,
     source_email: null,
+    unsubscribe_url: null,
     category: data.serviceCategory || undefined,
     created_at: new Date().toISOString(),
     subscription_service: {

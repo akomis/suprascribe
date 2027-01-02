@@ -1,7 +1,7 @@
 // Shared client-side OAuth kickoff for email discovery. Sets the CSRF state
 // cookie and an optional flow marker so the callback knows where to return the
 // user (dashboard discovery vs. the anonymous one-time "/one-time-scan" funnel).
-export type DiscoveryFlow = 'dashboard' | 'once'
+type DiscoveryFlow = 'dashboard' | 'once'
 
 export function redirectToOAuth(config: {
   authBaseUrl: string

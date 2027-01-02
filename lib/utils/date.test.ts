@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { earliestDate, fromDateString, toDateString } from '@/lib/utils/date'
+import { addPeriod, earliestDate, fromDateString, toDateString } from '@/lib/utils/date'
 
 // Every input below is a real Gmail or Outlook envelope date. The first version
 // of this sorted the raw strings and sliced ten characters off the winner,
@@ -53,5 +53,33 @@ describe('fromDateString', () => {
 
   it('round-trips through toDateString', () => {
     expect(toDateString(fromDateString('2031-12-31'))).toBe('2031-12-31')
+  })
+})
+
+describe('addPeriod', () => {
+  it('renews monthly on the same day of the month, not every 30 days', () => {
+    expect(addPeriod('2026-01-15', 'MONTHLY')).toBe('2026-02-15')
+    expect(addPeriod('2026-03-15', 'MONTHLY')).toBe('2026-04-15')
+  })
+
+  it('clamps to the last day of a shorter month', () => {
+    expect(addPeriod('2026-01-31', 'MONTHLY')).toBe('2026-02-28')
+    expect(addPeriod('2028-01-31', 'MONTHLY')).toBe('2028-02-29')
+    expect(addPeriod('2026-08-31', 'QUARTERLY')).toBe('2026-11-30')
+  })
+
+  it('measures several cycles from the original day, not an earlier clamp', () => {
+    expect(addPeriod('2026-01-31', 'MONTHLY', 2)).toBe('2026-03-31')
+  })
+
+  it('crosses year ends and handles leap days for yearly plans', () => {
+    expect(addPeriod('2026-12-10', 'MONTHLY')).toBe('2027-01-10')
+    expect(addPeriod('2028-02-29', 'YEARLY')).toBe('2029-02-28')
+    expect(addPeriod('2026-11-01', 'QUARTERLY')).toBe('2027-02-01')
+  })
+
+  it('steps weeks in days', () => {
+    expect(addPeriod('2026-12-29', 'WEEKLY')).toBe('2027-01-05')
+    expect(addPeriod('2026-12-29', 'WEEKLY', 2)).toBe('2027-01-12')
   })
 })

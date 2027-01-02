@@ -5,6 +5,7 @@ import { CreateSubscriptionFormData } from '@/lib/types/forms'
 import { transformFormToDatabaseInserts } from '@/lib/utils'
 import { updateSubscription } from '@/lib/services/subscription-intake'
 import type { createClient } from '@/lib/supabase/server'
+import { serverError } from '@/lib/api/errors'
 
 type Params = { params: Promise<{ id: string }> }
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>
@@ -62,10 +63,7 @@ export const PUT = withAuth<Params>(async (request, { user, supabase, params }) 
 
     return NextResponse.json({ data: result.subscription }, { status: 200 })
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 })
 
@@ -119,10 +117,7 @@ export const PATCH = withAuth<Params>(async (request, { user, supabase, params }
 
     return NextResponse.json({ data: updatedSubscription }, { status: 200 })
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 })
 
@@ -152,9 +147,6 @@ export const DELETE = withAuth<Params>(async (_request, { user, supabase, params
 
     return NextResponse.json({ success: true }, { status: 200 })
   } catch (error) {
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Unknown error' },
-      { status: 500 },
-    )
+    return serverError(error)
   }
 })

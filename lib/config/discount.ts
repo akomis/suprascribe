@@ -15,7 +15,7 @@
  * Outside every window every surface falls back to the full price with no badge
  * and no struck-through original price.
  */
-export interface DiscountWindow {
+interface DiscountWindow {
   /** Offer name shown in the pricing card badge. */
   name: string
   /** First day the offer is honoured, inclusive, in YYYY-MM-DD. */

@@ -38,6 +38,11 @@ describe('humanize rules', () => {
     ['stock-word', 'This serves as your record.'],
     ['chatbot-residue', 'I hope this helps.'],
     ['curly-quote', 'He said “no”.'],
+    ['hidden-whitespace', 'Cancel\u00A0now.'],
+    ['hidden-whitespace', 'Can\u200Bcel now.'],
+    ['hidden-whitespace', 'Can\u00ADcel now.'],
+    ['hidden-whitespace', '\uFEFFCancel now.'],
+    ['hidden-whitespace', 'Cancel \u202Enow.'],
   ])('flags %s in %j', (rule, text) => {
     expect(rulesHit(text)).toContain(rule)
   })

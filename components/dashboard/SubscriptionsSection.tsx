@@ -1,6 +1,5 @@
 'use client'
 
-import { ClientOnly } from '@/components/shared/ClientOnly'
 import { ProGate } from '@/components/shared/ProGate'
 import Insights from '@/components/dashboard/Insights'
 import { SubscriptionCard } from '@/components/dashboard/SubscriptionCard'
@@ -13,7 +12,12 @@ import { useSubscriptionsSuspense } from '@/lib/hooks/useSubscriptions'
 import type { CurrencyCode, UserSubscriptionWithDetails } from '@/lib/types/database'
 import { usePersistedState } from '@/lib/hooks/usePersistedState'
 import { useInsightsSettings } from '@/providers/InsightsSettingsProvider'
-import type { InsightMode, InsightTab, MergedSubscriptionResponse } from '@/lib/types/subscriptions'
+import type {
+  InsightMode,
+  InsightTab,
+  MergedSubscriptionResponse,
+  SubscriptionView,
+} from '@/lib/types/subscriptions'
 
 import * as React from 'react'
 import AddSubscriptionDialog, { type ViewType } from './AddSubscriptionDialog'
@@ -23,15 +27,12 @@ import { SubscriptionDetailsDialog } from './SubscriptionDetailsDialog'
 import { SubscriptionGroupBy, toInsightsGroupBy, type GroupByValue } from './SubscriptionGroupBy'
 import { SubscriptionSearch } from './SubscriptionSearch'
 import { SubscriptionSort } from './SubscriptionSort'
+import { SubscriptionBubbles } from './SubscriptionBubbles'
+import { SubscriptionCalendar } from './SubscriptionCalendar'
+import { isSubscriptionView, SubscriptionViewSwitcher } from './SubscriptionViewSwitcher'
 import { Button } from '@/components/ui/button'
-import { Calculator, Check, FileUp, PenLine } from 'lucide-react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { Separator } from '@/components/ui/separator'
+import { FileUp, PenLine } from 'lucide-react'
 
 // ── Pure helpers (outside component to avoid re-creation) ────────────────────
 
@@ -98,6 +99,7 @@ function buildGroupByMaps(
 
 function SubscriptionList({
   items,
+  view,
   groupBy,
   groupMap,
   groupKeys,
@@ -106,6 +108,7 @@ function SubscriptionList({
   showMode = true,
 }: {
   items: MergedSubscriptionResponse[]
+  view: SubscriptionView
   groupBy: GroupByValue
   groupMap: Map<string, MergedSubscriptionResponse[]>
   groupKeys: string[]
@@ -113,6 +116,31 @@ function SubscriptionList({
   onCardClick: (merged: MergedSubscriptionResponse) => void
   showMode?: boolean
 }) {
+  if (view === 'calendar') {
+    // Calendar entries carry the first row's id (or the name when there is none).
+    const handleCalendarClick = (subscriptionId: string) => {
+      const merged = items.find(
+        (m) =>
+          m.subscriptions.some((s) => s.id?.toString() === subscriptionId) ||
+          m.name === subscriptionId,
+      )
+      if (merged) onCardClick(merged)
+    }
+    return <SubscriptionCalendar subscriptions={items} onSubscriptionClick={handleCalendarClick} />
+  }
+
+  const isGrouped = groupBy !== 'service' && groupKeys.length > 0
+
+  if (view === 'bubbles') {
+    const groups = isGrouped
+      ? groupKeys.map((key) => ({
+          key,
+          items: (groupMap.get(key) || []).filter((m) => items.includes(m)),
+        }))
+      : undefined
+    return <SubscriptionBubbles items={items} groups={groups} onBubbleClick={onCardClick} />
+  }
+
   const renderCard = (merged: MergedSubscriptionResponse, i: number, cardShowMode = true) => (
     <SubscriptionCard
       key={`${merged.name}-${i}`}
@@ -132,7 +160,7 @@ function SubscriptionList({
     />
   )
 
-  if (groupBy !== 'service' && groupKeys.length > 0) {
+  if (isGrouped) {
     return (
       <>
         {groupKeys.map((key) => {
@@ -162,13 +190,14 @@ function SubscriptionControls({
   onSortOrderChange,
   groupBy,
   onGroupByChange,
-  mode,
-  onModeChange,
   hasSearchSort,
+  hasAdaptiveViews,
   isSearchExpanded,
   onSearchExpandedChange,
   isSortExpanded,
   onSortExpandedChange,
+  view,
+  onViewChange,
 }: {
   hasSubscriptions: boolean
   searchQuery: string
@@ -179,13 +208,14 @@ function SubscriptionControls({
   onSortOrderChange: (v: 'asc' | 'desc') => void
   groupBy: GroupByValue
   onGroupByChange: (v: GroupByValue) => void
-  mode: InsightMode
-  onModeChange: (v: InsightMode) => void
   hasSearchSort: boolean
+  hasAdaptiveViews: boolean
   isSearchExpanded: boolean
   onSearchExpandedChange: (v: boolean) => void
   isSortExpanded: boolean
   onSortExpandedChange: (v: boolean) => void
+  view: SubscriptionView
+  onViewChange: (v: SubscriptionView) => void
 }) {
   if (!hasSubscriptions) return null
 
@@ -196,6 +226,12 @@ function SubscriptionControls({
 
   return (
     <div className="flex flex-row items-center gap-2">
+      {hasAdaptiveViews && (
+        <>
+          <SubscriptionViewSwitcher view={view} onViewChange={onViewChange} />
+          <Separator orientation="vertical" className="!h-5" />
+        </>
+      )}
       {!isSortExpanded &&
         gate(
           <SubscriptionSearch
@@ -209,7 +245,9 @@ function SubscriptionControls({
             }}
           />,
         )}
-      {!isSearchExpanded &&
+      {/* Bubbles are laid out by size and the calendar by date, so sort only means something in the list. */}
+      {view === 'list' &&
+        !isSearchExpanded &&
         gate(
           <SubscriptionSort
             sortBy={sortBy}
@@ -224,7 +262,8 @@ function SubscriptionControls({
             }}
           />,
         )}
-      {!isSearchExpanded &&
+      {view !== 'calendar' &&
+        !isSearchExpanded &&
         !isSortExpanded &&
         gate(
           <SubscriptionGroupBy
@@ -233,33 +272,6 @@ function SubscriptionControls({
             disabled={!hasSearchSort}
           />,
         )}
-      {!isSearchExpanded && !isSortExpanded && (
-        <ClientOnly>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="h-8 w-8"
-                aria-label="Calculation mode"
-              >
-                <Calculator className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" sideOffset={5}>
-              <DropdownMenuLabel>Calculate</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => onModeChange('forecast')}>
-                Forecast
-                {mode === 'forecast' && <Check className="h-3 w-3 ml-auto" />}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onModeChange('spent')}>
-                Current
-                {mode === 'spent' && <Check className="h-3 w-3 ml-auto" />}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </ClientOnly>
-      )}
     </div>
   )
 }
@@ -267,6 +279,7 @@ function SubscriptionControls({
 function ActiveContent({
   active,
   filteredActive,
+  view,
   groupBy,
   groupMap,
   groupKeys,
@@ -277,6 +290,7 @@ function ActiveContent({
 }: {
   active: MergedSubscriptionResponse[]
   filteredActive: MergedSubscriptionResponse[]
+  view: SubscriptionView
   groupBy: GroupByValue
   groupMap: Map<string, MergedSubscriptionResponse[]>
   groupKeys: string[]
@@ -295,6 +309,7 @@ function ActiveContent({
   return (
     <SubscriptionList
       items={filteredActive}
+      view={view}
       groupBy={groupBy}
       groupMap={groupMap}
       groupKeys={groupKeys}
@@ -311,6 +326,7 @@ function PastContent({
   selectedYear,
   onYearChange,
   pastByYear,
+  view,
   groupBy,
   groupMap,
   groupKeys,
@@ -323,6 +339,7 @@ function PastContent({
   selectedYear: string | null
   onYearChange: (year: string) => void
   pastByYear: Map<string, MergedSubscriptionResponse[]>
+  view: SubscriptionView
   groupBy: GroupByValue
   groupMap: Map<string, MergedSubscriptionResponse[]>
   groupKeys: string[]
@@ -353,6 +370,7 @@ function PastContent({
         >
           <SubscriptionList
             items={pastByYear.get(year) || []}
+            view={view}
             groupBy={groupBy}
             groupMap={groupMap}
             groupKeys={groupKeys}
@@ -380,6 +398,7 @@ export type SubscriptionsSectionActions = {
   hasSubscriptionHistory: boolean
   hasAutoDiscovery: boolean
   hasSearchSort: boolean
+  hasAdaptiveViews: boolean
   storagePrefix: string
   externalEditingSubscriptionId?: string | null
   onExternalEditingChange?: (subscriptionId: string | null) => void
@@ -406,6 +425,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
     error,
     hasSubscriptionHistory,
     hasSearchSort,
+    hasAdaptiveViews,
     storagePrefix,
     externalEditingSubscriptionId,
     onExternalEditingChange,
@@ -416,7 +436,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
     renderActiveTabEmpty,
   } = actions
 
-  const { mode, setMode, setGroupBy: setInsightsGroupBy } = useInsightsSettings()
+  const { mode, setGroupBy: setInsightsGroupBy } = useInsightsSettings()
   const [internalEditingSubscription, setInternalEditingSubscription] =
     React.useState<UserSubscriptionWithDetails | null>(null)
   const [editingMergedSubscriptions, setEditingMergedSubscriptions] = React.useState<
@@ -466,6 +486,14 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
     'service',
     isGroupByValue,
   )
+
+  const [persistedView, setView] = usePersistedState<SubscriptionView>(
+    `${storagePrefix}_view`,
+    'list',
+    isSubscriptionView,
+  )
+  // Without adaptive views only the list exists; keep the stored choice for when access returns.
+  const view: SubscriptionView = hasAdaptiveViews ? persistedView : 'list'
 
   const setGroupBy = React.useCallback(
     (value: GroupByValue) => {
@@ -546,10 +574,11 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
     }
   }, [mergedSubscriptions, searchQuery, sortBy, sortOrder, hasSearchSort, groupBy])
 
-  // The Past tab is only rendered while past subscriptions exist. Without this, a user who
-  // switched to Past and then lost their last past subscription keeps driving the insights
-  // and the count badge off a tab that is no longer on screen.
-  const effectiveTab = past.length > 0 ? activeTab : 'active'
+  // The Active/Past tabs belong to the list view only, and only while past subscriptions exist.
+  // Whenever they are hidden (calendar/bubbles, or the last past subscription is gone), fall back
+  // to Active so the insights and count badge don't follow a tab that is no longer on screen.
+  const showPastTabs = view === 'list' && past.length > 0
+  const effectiveTab = showPastTabs ? activeTab : 'active'
 
   React.useEffect(() => {
     if (pastYears.length > 0 && (!selectedYear || !pastYears.includes(selectedYear))) {
@@ -598,13 +627,18 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
                 onSortOrderChange={setSortOrder}
                 groupBy={groupBy}
                 onGroupByChange={setGroupBy}
-                mode={mode}
-                onModeChange={setMode}
                 hasSearchSort={hasSearchSort}
+                hasAdaptiveViews={hasAdaptiveViews}
                 isSearchExpanded={isSearchExpanded}
                 onSearchExpandedChange={setIsSearchExpanded}
                 isSortExpanded={isSortExpanded}
                 onSortExpandedChange={setIsSortExpanded}
+                view={view}
+                onViewChange={(next) => {
+                  setView(next)
+                  // The sort control is list-only; don't leave its expanded state hiding search.
+                  if (next !== 'list') setIsSortExpanded(false)
+                }}
               />
             </div>
             <div className="flex items-center gap-1 sm:gap-2">
@@ -629,7 +663,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
               <div className="flex flex-col items-center justify-center gap-3 py-6 sm:py-8">
                 {renderEmptyState(openManualDialog)}
               </div>
-            ) : past.length > 0 ? (
+            ) : showPastTabs ? (
               <Tabs
                 value={activeTab}
                 onValueChange={(value) => setActiveTab(value as 'active' | 'past')}
@@ -649,6 +683,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
                   <ActiveContent
                     active={active}
                     filteredActive={filteredActive}
+                    view={view}
                     groupBy={groupBy}
                     groupMap={activeGroupMap}
                     groupKeys={activeGroupKeys}
@@ -666,6 +701,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
                     selectedYear={selectedYear}
                     onYearChange={setSelectedYear}
                     pastByYear={pastByYear}
+                    view={view}
                     groupBy={groupBy}
                     groupMap={pastGroupMap}
                     groupKeys={pastGroupKeys}
@@ -679,6 +715,7 @@ export function SubscriptionsSectionBase({ actions }: { actions: SubscriptionsSe
                 <ActiveContent
                   active={active}
                   filteredActive={filteredActive}
+                  view={view}
                   groupBy={groupBy}
                   groupMap={activeGroupMap}
                   groupKeys={activeGroupKeys}
@@ -762,6 +799,7 @@ function SubscriptionsSectionContent({
   const { hasAccess: hasSubscriptionHistory } = useFeatureAccess('subscription_history')
   const { hasAccess: hasAutoDiscovery } = useAutoDiscoveryAccess()
   const { hasAccess: hasSearchSort } = useFeatureAccess('search_sort_group')
+  const { hasAccess: hasAdaptiveViews } = useFeatureAccess('adaptive_views')
   const [importOpen, setImportOpen] = React.useState(false)
 
   const actions: SubscriptionsSectionActions = {
@@ -770,6 +808,7 @@ function SubscriptionsSectionContent({
     hasSubscriptionHistory,
     hasAutoDiscovery: Boolean(hasAutoDiscovery),
     hasSearchSort,
+    hasAdaptiveViews,
     storagePrefix: 'suprascribe',
     externalEditingSubscriptionId,
     onExternalEditingChange,

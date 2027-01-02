@@ -28,12 +28,13 @@ import { Clock, ExternalLink } from 'lucide-react'
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/utils/metadata'
 import { formatBlogDate } from '@/lib/utils/date'
-import { BlogPostCard } from '@/components/blog/BlogPostCard'
+import { BlogPostCard } from '@/components/shared/BlogPostCard'
 import { BlogDiagram } from '@/components/blog/BlogDiagram'
 import type { ReactElement, ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { breadcrumbTrail } from '@/lib/utils/schema'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -327,24 +328,10 @@ export default async function BlogArticlePage({ params }: Props) {
             },
           ]
         : []),
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.suprascribe.com' },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog',
-            item: 'https://www.suprascribe.com/blog',
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: post.title,
-            item: `https://www.suprascribe.com/blog/${post.slug}`,
-          },
-        ],
-      },
+      breadcrumbTrail(
+        ['Blog', 'https://www.suprascribe.com/blog'],
+        [post.title, `https://www.suprascribe.com/blog/${post.slug}`],
+      ),
     ],
   }
 

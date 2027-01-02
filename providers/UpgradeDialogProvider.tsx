@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { UpgradeDialogContext } from '@/lib/hooks/useUpgradeDialog'
 import * as React from 'react'
 
 // Loaded on open, not on mount: the dialog pulls in the pricing card and the dialog
@@ -9,13 +10,6 @@ const UpgradeDialog = dynamic(
   () => import('@/components/UpgradeDialog').then((m) => m.UpgradeDialog),
   { ssr: false },
 )
-
-interface UpgradeDialogContextValue {
-  /** @param location what prompted the upgrade, for PostHog attribution. */
-  openUpgradeDialog: (location: string) => void
-}
-
-const UpgradeDialogContext = React.createContext<UpgradeDialogContextValue | undefined>(undefined)
 
 /**
  * Hosts the single upgrade dialog for the whole app, so any upsell can open it
@@ -48,12 +42,4 @@ export function UpgradeDialogProvider({ children }: { children: React.ReactNode 
       )}
     </UpgradeDialogContext.Provider>
   )
-}
-
-export function useUpgradeDialog() {
-  const context = React.useContext(UpgradeDialogContext)
-  if (context === undefined) {
-    throw new Error('useUpgradeDialog must be used within an UpgradeDialogProvider')
-  }
-  return context
 }

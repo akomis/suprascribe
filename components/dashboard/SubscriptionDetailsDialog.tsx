@@ -18,7 +18,7 @@ import { CreateSubscriptionFormData } from '@/lib/types/forms'
 import { cn, formatLocalizedDate } from '@/lib/utils'
 import { toDateString } from '@/lib/utils/date'
 import { formatCurrencyAmount } from '@/lib/utils/currency'
-import { openExternalUrl } from '@/lib/utils/unsubscribe'
+import { openExternalUrl, resolveUnsubscribeUrl } from '@/lib/utils/unsubscribe'
 import { useQueryClient } from '@tanstack/react-query'
 import { ExternalLink, Info, Pencil, Plus, Trash2 } from 'lucide-react'
 import * as React from 'react'
@@ -142,6 +142,7 @@ function AddBillingPeriodDialog({
 type SubscriptionHeaderProps = {
   subscription: UserSubscriptionWithDetails
   mostRecentSubscription: UserSubscriptionWithDetails
+  unsubscribeUrl: string | null
   isPast: boolean | null | Date | string
   hasQuickUnsubscribe: boolean
   onOpenServiceUrl: () => void
@@ -151,6 +152,7 @@ type SubscriptionHeaderProps = {
 function SubscriptionHeader({
   subscription,
   mostRecentSubscription,
+  unsubscribeUrl,
   isPast,
   hasQuickUnsubscribe,
   onOpenServiceUrl,
@@ -159,7 +161,7 @@ function SubscriptionHeader({
   const unsubscribeButton = (
     <UnsubscribeButton
       serviceName={subscription.subscription_service?.name ?? ''}
-      unsubscribeUrl={subscription.subscription_service?.unsubscribe_url}
+      unsubscribeUrl={unsubscribeUrl}
       surface="dashboard"
       onUnsubscribeOpened={onUnsubscribeOpened}
       iconOnlyOnMobile
@@ -458,6 +460,7 @@ export function SubscriptionDetailsDialogBase({
         )}
       >
         <SubscriptionHeader
+          unsubscribeUrl={resolveUnsubscribeUrl(subscriptionsToShow)}
           subscription={subscription}
           mostRecentSubscription={mostRecentSubscription}
           isPast={isPast}

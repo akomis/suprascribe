@@ -1,12 +1,8 @@
 import type { DiscoveredSubscription } from '@/lib/types/forms'
-import { toDateString } from '@/lib/utils/date'
+import { shiftDate } from '@/lib/utils/date'
 
 const now = new Date()
-const shift = (days: number): string => {
-  const d = new Date(now)
-  d.setDate(d.getDate() + days)
-  return toDateString(d)
-}
+const shift = (days: number): string => shiftDate(now, days)
 
 // Fixed curated set the simulated demo discovery "finds". Only services we ship a
 // static logo for (see STATIC_LOGOS in lib/hooks/useLogo.ts), with a mix of active

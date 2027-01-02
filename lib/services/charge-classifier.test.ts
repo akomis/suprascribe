@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Charge } from '@/lib/schemas/charge'
+import type { Charge, LifecycleEvent } from '@/lib/schemas/charge'
 import { classifyCharges } from '@/lib/services/charge-classifier'
 
 function charge(
@@ -475,8 +475,9 @@ describe('recall gaps found by running against real mailboxes', () => {
     })
 
     it('is dropped when a free trial notice is all there is', () => {
-      // is_trial lets a zero amount past the intake filter, so this one does
-      // reach a verdict - and there is still no price to put on a card.
+      // A $0 trial is trial evidence rather than a payment. With no trial end
+      // date and no price it converts to, there is still nothing to put on a
+      // card, so it is dropped - as a trial, not as a zero-amount group.
       const result = classifyCharges([
         charge({
           merchant: 'Figma',
@@ -489,7 +490,8 @@ describe('recall gaps found by running against real mailboxes', () => {
       ])
 
       expect(only(result).outcome).toBe('dropped')
-      expect(only(result).reason).toBe('zero_amount')
+      expect(only(result).reason).toBe('trial_no_end')
+      expect(result.subscriptions).toHaveLength(0)
     })
   })
 
@@ -932,5 +934,220 @@ describe('notices that announce the same charge', () => {
     expect(only(result).outcome).toBe('recurring')
     expect(only(result).period).toBe('YEARLY')
     expect(result.subscriptions[0].start_date).toBe('2025-12-25')
+  })
+})
+
+function event(
+  overrides: Partial<LifecycleEvent> & Pick<LifecycleEvent, 'merchant' | 'kind' | 'email_date'>,
+): LifecycleEvent {
+  return { email_index: 0, sender_domain: 'example.com', ...overrides }
+}
+
+describe('grouping repairs', () => {
+  it('does not fold a plan-less charge at a different price into the plan', () => {
+    // An add-on or usage line billed beside the plan is not the plan.
+    const result = classifyCharges([
+      ...monthly('Acme', 20, '2026-06-01', 3).map((c) => ({ ...c, plan: 'Pro' })),
+      charge({ merchant: 'Acme', amount: 5, charge_date: '2026-07-10' }),
+    ])
+
+    const pro = result.verdicts.find((v) => v.display_name === 'Acme Pro')
+    expect(pro?.outcome).toBe('recurring')
+    expect(pro?.charge_count).toBe(3)
+  })
+
+  it('does not fill a plan when the merchant has two named plans', () => {
+    const result = classifyCharges([
+      charge({ merchant: 'Acme', plan: 'Pro', amount: 20, charge_date: '2026-06-01' }),
+      charge({ merchant: 'Acme', plan: 'Team', amount: 20, charge_date: '2026-07-01' }),
+      charge({ merchant: 'Acme', amount: 20, charge_date: '2026-08-01' }),
+    ])
+    expect(result.verdicts.every((v) => v.charge_count === 1)).toBe(true)
+  })
+
+  it('does not fill a currency for a merchant billing in two', () => {
+    const result = classifyCharges([
+      charge({ merchant: 'Acme', amount: 10, currency: 'USD', charge_date: '2026-06-01' }),
+      charge({ merchant: 'Acme', amount: 10, currency: 'EUR', charge_date: '2026-07-01' }),
+      charge({ merchant: 'Acme', amount: 10, currency: undefined, charge_date: '2026-08-01' }),
+    ])
+    expect(result.verdicts).toHaveLength(3)
+  })
+
+  it('keeps a weekly plan weekly: a week apart is not a duplicate', () => {
+    const result = classifyCharges(
+      ['2026-06-01', '2026-06-08', '2026-06-15', '2026-06-22'].map((d) =>
+        charge({ merchant: 'Meal Kit', amount: 60, charge_date: d }),
+      ),
+    )
+    expect(only(result).period).toBe('WEEKLY')
+    expect(result.subscriptions).toHaveLength(4)
+  })
+
+  it('keeps two different prices a day apart as two payments', () => {
+    const result = classifyCharges([
+      ...monthly('Acme', 10, '2026-06-01', 3),
+      charge({ merchant: 'Acme', amount: 12, charge_date: '2026-06-02' }),
+    ])
+    expect(only(result).charge_count).toBe(4)
+  })
+})
+
+describe('end dates', () => {
+  it('ends the current period on the next charge date a later notice prints', () => {
+    const result = classifyCharges([
+      ...monthly('Acme', 10, '2026-09-01', 3),
+      charge({
+        merchant: 'Acme',
+        amount: 10,
+        doc_type: 'renewal_notice',
+        charge_date: '2026-11-25',
+        next_billing_date: '2026-12-03',
+        renewal_evidence: 'next_date_stated',
+      }),
+    ])
+    expect(result.subscriptions.at(-1)?.end_date).toBe('2026-12-03')
+  })
+
+  it('ignores a printed next date that is not about one cycle out', () => {
+    const result = classifyCharges([
+      ...monthly('Acme', 10, '2026-09-01', 2),
+      charge({
+        merchant: 'Acme',
+        amount: 10,
+        charge_date: '2026-10-31',
+        next_billing_date: '2027-06-01',
+        renewal_evidence: 'next_date_stated',
+      }),
+    ])
+    expect(result.subscriptions.at(-1)?.end_date).toBe('2026-11-30')
+  })
+})
+
+describe('lifecycle', () => {
+  const plan = () => monthly('Acme', 10, '2026-09-01', 3) // last charge 2026-10-31
+
+  it('stops renewal on a cancellation dated after the last payment', () => {
+    const result = classifyCharges(plan(), [
+      event({
+        merchant: 'Acme',
+        kind: 'cancelled',
+        email_date: '2026-11-05',
+        effective_date: '2026-11-30',
+      }),
+    ])
+    expect(only(result).stopped).toBe('cancelled')
+    expect(result.subscriptions.at(-1)).toMatchObject({ end_date: '2026-11-30', auto_renew: false })
+    // Only the final segment is marked; earlier ones say nothing about renewing.
+    expect(result.subscriptions[0].auto_renew).toBe(true)
+  })
+
+  it('matches a cancellation naming the legal entity to the product', () => {
+    const result = classifyCharges(plan(), [
+      event({ merchant: 'Acme Inc.', kind: 'expired', email_date: '2026-12-01' }),
+    ])
+    expect(only(result).stopped).toBe('cancelled')
+  })
+
+  it('applies a plan-less cancellation to the most recently paid plan only', () => {
+    const result = classifyCharges(
+      [
+        ...monthly('Acme', 10, '2026-03-01', 3).map((c) => ({ ...c, plan: 'Basic' })),
+        ...monthly('Acme', 30, '2026-09-01', 3).map((c) => ({ ...c, plan: 'Pro' })),
+      ],
+      [event({ merchant: 'Acme', kind: 'cancelled', email_date: '2026-11-05' })],
+    )
+    const byName = Object.fromEntries(result.verdicts.map((v) => [v.display_name, v]))
+    expect(byName['Acme Pro'].stopped).toBe('cancelled')
+    expect(byName['Acme Basic'].stopped).toBeUndefined()
+  })
+
+  it('does not lapse on a single declined payment', () => {
+    const result = classifyCharges([
+      ...plan(),
+      charge({
+        merchant: 'Acme',
+        amount: 10,
+        doc_type: 'failed_payment',
+        charge_date: '2026-11-30',
+      }),
+    ])
+    expect(only(result).stopped).toBeUndefined()
+  })
+
+  it('does not lapse when a payment succeeded after the declines', () => {
+    const result = classifyCharges([
+      ...plan(),
+      charge({
+        merchant: 'Acme',
+        amount: 10,
+        doc_type: 'failed_payment',
+        charge_date: '2026-11-30',
+      }),
+      charge({
+        merchant: 'Acme',
+        amount: 10,
+        doc_type: 'failed_payment',
+        charge_date: '2026-12-02',
+      }),
+      charge({ merchant: 'Acme', amount: 10, charge_date: '2026-12-03' }),
+    ])
+    expect(only(result).stopped).toBeUndefined()
+  })
+})
+
+describe('trials', () => {
+  const trialEvent = (overrides: Partial<LifecycleEvent> = {}) =>
+    event({
+      merchant: 'Acme',
+      kind: 'trial_ends',
+      email_date: '2026-12-20',
+      effective_date: '2027-01-03',
+      next_amount: 9.99,
+      stated_period: 'MONTHLY',
+      ...overrides,
+    })
+
+  it('shows a running trial as its upcoming charge', () => {
+    const result = classifyCharges([], [trialEvent()])
+    expect(only(result)).toMatchObject({ outcome: 'recurring', evidence: 'trial_notice' })
+    expect(result.subscriptions[0]).toMatchObject({
+      price: 9.99,
+      period: 'MONTHLY',
+      start_date: '2026-12-20',
+      end_date: '2027-01-03',
+      trial_end_date: '2027-01-03',
+      is_trial: true,
+      auto_renew: true,
+    })
+  })
+
+  it.each([
+    ['trial_no_price', { next_amount: undefined }],
+    ['trial_no_cycle', { stated_period: undefined }],
+    ['trial_no_end', { effective_date: undefined }],
+  ] as const)('drops a trial as %s', (reason, overrides) => {
+    const result = classifyCharges([], [trialEvent(overrides)])
+    expect(only(result).reason).toBe(reason)
+    expect(result.subscriptions).toHaveLength(0)
+  })
+
+  it('drops a trial the user cancelled', () => {
+    const result = classifyCharges(
+      [],
+      [trialEvent(), event({ merchant: 'Acme', kind: 'cancelled', email_date: '2026-12-22' })],
+    )
+    expect(only(result).reason).toBe('trial_cancelled')
+  })
+
+  it('keeps a $0 trial receipt out of the cadence of the plan it became', () => {
+    // A trial a week before the first charge used to put a 7-day gap into a
+    // monthly cadence, which fit nothing.
+    const result = classifyCharges([
+      charge({ merchant: 'Acme', amount: 0, is_trial: true, charge_date: '2026-08-25' }),
+      ...monthly('Acme', 10, '2026-09-01', 3),
+    ])
+    expect(only(result).period).toBe('MONTHLY')
+    expect(result.subscriptions.every((s) => s.price === 10)).toBe(true)
   })
 })

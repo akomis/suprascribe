@@ -1,4 +1,4 @@
-import { FAQSection } from '@/components/landing/FAQSection'
+import { FAQSection } from '@/components/shared/FAQSection'
 import { Button } from '@/components/ui/button'
 import { faqItems } from '@/lib/config/faq'
 import { breadcrumbSchema, faqPageSchema } from '@/lib/utils/schema'

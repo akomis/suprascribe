@@ -201,11 +201,12 @@ export default function RocketMoneyAlternativePage() {
             <li>• Full dashboard with spend insights</li>
             <li>• Multi-currency support</li>
             <li>• Complete subscription history</li>
+            <li>• List, calendar and bubble views of your renewals</li>
+            <li>• Search, sort and group your subscriptions</li>
             <li>• No credit card, no bank access, no recurring fee</li>
           </ul>
           <p className="text-xs text-muted-foreground pt-1">
-            PRO (one-time) adds email auto-discovery, renewal reminders, calendar view, search, and
-            unsubscribe assistance.
+            PRO (one-time) adds email auto-discovery, renewal reminders, and unsubscribe assistance.
           </p>
         </div>
       </SEOSection>

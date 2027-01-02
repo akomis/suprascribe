@@ -1,6 +1,5 @@
 'use client'
 
-import type { TeaserPreviewResponse } from '@/app/api/discovery/teaser/preview/route'
 import { ActivePastTabs } from '@/components/dashboard/discovery/ActivePastTabs'
 import { TeaserPreviewList } from '@/components/dashboard/discovery/DiscoveryDialog'
 import { OneTimePurchaseNote } from '@/components/shared/OneTimePurchaseNote'
@@ -17,7 +16,7 @@ import {
 import { Spinner } from '@/components/ui/spinner'
 import { openTeaserReview } from '@/lib/hooks/discovery/teaserReviewStore'
 import { useInvalidateTeaserStatus, useTeaserStatus } from '@/lib/hooks/discovery/useTeaserStatus'
-import type { DiscoveryResponse } from '@/lib/types/discovery'
+import type { DiscoveryResponse, TeaserPreviewResponse } from '@/lib/types/discovery'
 import { formatTeaserExpiry } from '@/lib/utils/teaser-preview'
 import { useQuery } from '@tanstack/react-query'
 import { Inbox } from 'lucide-react'
@@ -150,7 +149,9 @@ export function SavedScanButton() {
             quick unsubscribe links and renewal reminders.
           </p>
 
-          <DialogFooter className="flex-col sm:flex-row gap-2 pt-2">
+          <OneTimePurchaseNote className="text-right" />
+
+          <DialogFooter className="flex-col sm:flex-row gap-2">
             <Button variant="outline" onClick={() => setOpen(false)}>
               Close
             </Button>
@@ -161,8 +162,6 @@ export function SavedScanButton() {
               text="Upgrade & Import"
             />
           </DialogFooter>
-
-          <OneTimePurchaseNote className="text-right pt-1" />
         </DialogContent>
       </Dialog>
     </>

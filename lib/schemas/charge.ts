@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const SUBSCRIPTION_CATEGORIES = [
+const SUBSCRIPTION_CATEGORIES = [
   'Entertainment',
   'Utilities',
   'Other',
@@ -14,7 +14,7 @@ export const SUBSCRIPTION_CATEGORIES = [
   'Transportation',
 ] as const
 
-export const BILLING_PERIODS = ['WEEKLY', 'MONTHLY', 'QUARTERLY', 'YEARLY'] as const
+const BILLING_PERIODS = ['WEEKLY', 'MONTHLY', 'QUARTERLY', 'YEARLY'] as const
 
 /**
  * One payment read off one email.
@@ -25,7 +25,7 @@ export const BILLING_PERIODS = ['WEEKLY', 'MONTHLY', 'QUARTERLY', 'YEARLY'] as c
  * is what turned a parking ticket into a $50/month plan.
  */
 
-export const CHARGE_DOC_TYPES = [
+const CHARGE_DOC_TYPES = [
   'receipt',
   'invoice_due',
   'renewal_notice',
@@ -39,17 +39,9 @@ export const CHARGE_DOC_TYPES = [
  * What the email actually said about recurring, as opposed to what the merchant
  * makes it tempting to assume. A familiar brand is not evidence.
  */
-export const RENEWAL_EVIDENCE = [
-  'none',
-  'recurring_wording',
-  'next_date_stated',
-  'cancellation',
-] as const
+const RENEWAL_EVIDENCE = ['none', 'recurring_wording', 'next_date_stated', 'cancellation'] as const
 
-export type ChargeDocType = (typeof CHARGE_DOC_TYPES)[number]
-export type RenewalEvidence = (typeof RENEWAL_EVIDENCE)[number]
-
-export const ChargeSchema = z.object({
+const ChargeSchema = z.object({
   email_index: z
     .number()
     .int()
@@ -91,24 +83,81 @@ export const ChargeSchema = z.object({
   receipt_url: z.string().optional().describe('Link to the hosted invoice, copied verbatim.'),
 })
 
+/**
+ * Something that happened to a subscription without money moving.
+ *
+ * A cancellation notice usually carries no amount, so as a Charge it was either
+ * never reported or reported as $0 and thrown away - and a subscription the user
+ * had cancelled kept showing as renewing, because nothing else in the pipeline
+ * can tell "receipt not found yet" from "will never charge again". A trial
+ * notice is the mirror image: no money yet, but a charge on a known date.
+ */
+const LIFECYCLE_EVENT_KINDS = ['cancelled', 'expired', 'trial_started', 'trial_ends'] as const
+
+export type LifecycleEventKind = (typeof LIFECYCLE_EVENT_KINDS)[number]
+
+const LifecycleEventSchema = z.object({
+  email_index: z
+    .number()
+    .int()
+    .describe('The EMAIL n number this event was read from. Required on every object.'),
+  merchant: z.string().describe('Same rules as a charge: the product, no tier, no legal suffix.'),
+  plan: z.string().optional().describe('Plan or tier if the email names one.'),
+  kind: z
+    .enum(LIFECYCLE_EVENT_KINDS)
+    .describe(
+      'cancelled: the subscription was cancelled or set not to renew. expired: it has ended. trial_started / trial_ends: a free or introductory trial began / is ending.',
+    ),
+  effective_date: z
+    .string()
+    .optional()
+    .describe(
+      'YYYY-MM-DD. cancelled/expired: the last day of access. trial_*: the day the trial ends and the first charge lands. Only when the email states it.',
+    ),
+  next_amount: z
+    .number()
+    .optional()
+    .describe('trial_*: the price charged once the trial ends, when the email states it.'),
+  currency: z.string().optional().describe('ISO-4217 code of next_amount.'),
+  stated_period: z
+    .enum(BILLING_PERIODS)
+    .optional()
+    .describe('ONLY when the email names the cycle that follows ("then $9.99/month").'),
+})
+
 export const ChargeExtractionResultSchema = z.object({
   charges: z
     .array(ChargeSchema)
     .describe('One object per payment found. Never merge two emails into one object.'),
+  events: z
+    .array(LifecycleEventSchema)
+    .describe(
+      'Cancellations, expiries and trial notices, including ones with no amount. Empty when there are none.',
+    ),
 })
 
 export type RawCharge = z.infer<typeof ChargeSchema>
+export type RawLifecycleEvent = z.infer<typeof LifecycleEventSchema>
+
+/** An event with the facts we hold ourselves attached, as for Charge. */
+export type LifecycleEvent = RawLifecycleEvent & {
+  sender_domain: string
+  /** The day the email arrived, YYYY-MM-DD (UTC), from the envelope. */
+  email_date: string
+}
 
 /**
  * A charge with the facts we hold ourselves attached.
  *
- * Sender domain, received date and the List-Unsubscribe header come from the
- * envelope, so they are joined in code by `email_index` rather than asked of
- * the model - which cannot hallucinate what it was never asked for.
+ * Sender domain and received date come from the envelope, so they are joined in
+ * code by `email_index` rather than asked of the model - which cannot
+ * hallucinate what it was never asked for.
+ *
+ * The List-Unsubscribe header is deliberately not carried. It opts out of a
+ * newsletter rather than cancelling billing, and its URL identifies the recipient.
  */
 export type Charge = RawCharge & {
   sender_domain: string
-  list_unsubscribe?: string
   /**
    * Whether the source email contains any recurrence wording at all, measured
    * in code against our own copy. The model's recurrence claims are checked

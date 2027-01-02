@@ -3,7 +3,7 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Features, type FeatureKey } from '@/lib/config/features'
 import { useFeatureAccess } from '@/lib/hooks/useFeatureAccess'
-import { useUpgradeDialog } from '@/providers/UpgradeDialogProvider'
+import { useUpgradeDialog } from '@/lib/hooks/useUpgradeDialog'
 import { cn } from '@/lib/utils'
 import { Lock } from 'lucide-react'
 

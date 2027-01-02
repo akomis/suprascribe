@@ -1,7 +1,6 @@
 import type { FAQItem } from '../faq'
 
-export type BlogSectionType =
-  'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'callout' | 'table' | 'image' | 'diagram'
+type BlogSectionType = 'h2' | 'h3' | 'p' | 'ul' | 'ol' | 'callout' | 'table' | 'image' | 'diagram'
 
 export interface BlogSectionLink {
   /** Exact substring of `text` (or of an entry in `items`) to turn into an anchor. */
@@ -9,7 +8,7 @@ export interface BlogSectionLink {
   href: string
 }
 
-export interface BlogSectionTable {
+interface BlogSectionTable {
   headers: string[]
   /** Each row must have the same length as `headers`. */
   rows: string[][]
@@ -22,7 +21,7 @@ export interface BlogSectionTable {
   rowHeaders?: boolean
 }
 
-export interface BlogSectionImage {
+interface BlogSectionImage {
   /** Path under /public, with a leading slash. */
   src: string
   alt: string
@@ -39,7 +38,7 @@ export interface BlogSectionImage {
  * Add a kind only when a post actually holds the data to fill it. A diagram built from numbers
  * the post cannot source is worse than no diagram.
  */
-export interface CancelPathBranch {
+interface CancelPathBranch {
   /** The situation the reader is in, e.g. "You signed up in the app". */
   condition: string
   action: string
@@ -50,7 +49,7 @@ export interface CancelPathData {
   branches: CancelPathBranch[]
 }
 
-export interface TimelineEvent {
+interface TimelineEvent {
   date: string
   label: string
   detail?: string
@@ -61,7 +60,7 @@ export interface TimelineData {
   events: TimelineEvent[]
 }
 
-export interface ComparePoint {
+interface ComparePoint {
   text: string
   good: boolean
 }

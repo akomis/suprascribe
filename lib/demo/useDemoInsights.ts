@@ -11,7 +11,7 @@ import type { CurrencyCode } from '@/lib/hooks/useCurrency'
 import { toMonthlyCost } from '@/lib/utils'
 import { convertCurrency } from '@/lib/utils/currency'
 import { buildInsights } from '@/lib/utils/subscription-analytics'
-import { useDemoContext } from '@/components/demo/DemoProvider'
+import { useDemoContext } from '@/lib/demo/DemoProvider'
 
 function transformSubscriptions(
   subscriptions: DemoMergedSubscription[],

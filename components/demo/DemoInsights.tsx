@@ -1,9 +1,8 @@
 'use client'
 
-import { InsightsContentBase } from '@/components/dashboard/InsightsContentBase'
+import { InsightsContentBase, InsightsFallback } from '@/components/dashboard/InsightsContentBase'
 import dynamic from 'next/dynamic'
-import { Spinner } from '@/components/ui/spinner'
-import { useDemoContext } from '@/components/demo/DemoProvider'
+import { useDemoContext } from '@/lib/demo/DemoProvider'
 import { useCurrency } from '@/lib/hooks/useCurrency'
 import { useDemoInsights } from '@/lib/demo/useDemoInsights'
 import { useInsightsSettings } from '@/providers/InsightsSettingsProvider'
@@ -51,14 +50,6 @@ function DemoInsightsContent({ tab, year, hideNextExpiring }: DemoInsightsConten
   )
 }
 
-function DemoInsightsFallback() {
-  return (
-    <div className="flex items-center justify-center h-[200px] sm:h-[250px]">
-      <Spinner />
-    </div>
-  )
-}
-
 type DemoInsightsProps = {
   tab?: InsightTab
   year?: number
@@ -77,7 +68,7 @@ export default function DemoInsights({
   hideNextExpiring = false,
 }: DemoInsightsProps) {
   return (
-    <Suspense fallback={<DemoInsightsFallback />}>
+    <Suspense fallback={<InsightsFallback />}>
       <DemoInsightsContent tab={tab} year={year} hideNextExpiring={hideNextExpiring} />
     </Suspense>
   )

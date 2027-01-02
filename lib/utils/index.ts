@@ -22,7 +22,7 @@ export function transformFormToDatabaseInserts(
   formData: CreateSubscriptionFormData,
   userId: string,
 ): {
-  service: SubscriptionServiceInsert
+  service: Omit<SubscriptionServiceInsert, 'unsubscribe_url'>
   subscription: Omit<UserSubscriptionInsert, 'subscription_service_id'>
 } {
   const serviceName = formData.serviceName.trim()
@@ -34,7 +34,6 @@ export function transformFormToDatabaseInserts(
     service: {
       name: serviceName,
       url: formData.serviceUrl,
-      ...(formData.serviceUnsubscribeUrl && { unsubscribe_url: formData.serviceUnsubscribeUrl }),
       ...(formData.serviceCategory && { category: formData.serviceCategory }),
     },
     subscription: {
@@ -52,6 +51,8 @@ export function transformFormToDatabaseInserts(
       period: formData.period ?? 'MONTHLY',
       ...(formData.paymentMethod && { payment_method: formData.paymentMethod }),
       ...(formData.sourceEmail && { source_email: formData.sourceEmail }),
+      // On the user's own row, never the shared service: the link may identify them.
+      ...(formData.serviceUnsubscribeUrl && { unsubscribe_url: formData.serviceUnsubscribeUrl }),
     },
   }
 }

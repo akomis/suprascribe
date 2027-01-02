@@ -1,6 +1,10 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
+import {
+  ContactField,
+  ContactFormActions,
+  useContactSubmit,
+} from '@/components/shared/ContactFormKit'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import {
@@ -11,7 +15,6 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
@@ -40,8 +43,7 @@ export function ContactForm({
   initialSubject,
   initialMessage,
 }: ContactFormProps) {
-  const router = useRouter()
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const { isSubmitting, submit } = useContactSubmit('/api/contact/support', '/dashboard')
   const validCategories = Object.keys(CATEGORIES) as CategoryType[]
   const safeInitial = validCategories.includes(initialCategory as CategoryType)
     ? (initialCategory as CategoryType)
@@ -60,33 +62,7 @@ export function ContactForm({
       return
     }
 
-    setIsSubmitting(true)
-
-    try {
-      const response = await fetch('/api/contact/support', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (!response.ok) {
-        const error = await response.json()
-        throw new Error(error.error || 'Failed to send message')
-      }
-
-      toast.success("Message sent successfully! We'll get back to you soon.")
-      setFormData({ category: 'question', subject: '', message: '' })
-
-      setTimeout(() => {
-        router.push('/dashboard')
-      }, 2000)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Failed to send message')
-    } finally {
-      setIsSubmitting(false)
-    }
+    await submit(formData, () => setFormData({ category: 'question', subject: '', message: '' }))
   }
 
   return (
@@ -97,13 +73,7 @@ export function ContactForm({
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label
-              htmlFor="category"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Category
-            </label>
+          <ContactField id="category" label="Category">
             <Select
               value={formData.category}
               onValueChange={(value) =>
@@ -122,15 +92,9 @@ export function ContactForm({
                 ))}
               </SelectContent>
             </Select>
-          </div>
+          </ContactField>
 
-          <div>
-            <label
-              htmlFor="subject"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Subject
-            </label>
+          <ContactField id="subject" label="Subject">
             <Input
               id="subject"
               type="text"
@@ -140,15 +104,9 @@ export function ContactForm({
               disabled={isSubmitting}
               className="w-full bg-white dark:bg-neutral-950"
             />
-          </div>
+          </ContactField>
 
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1"
-            >
-              Message
-            </label>
+          <ContactField id="message" label="Message">
             <Textarea
               id="message"
               value={formData.message}
@@ -157,24 +115,13 @@ export function ContactForm({
               disabled={isSubmitting}
               className="w-full min-h-[200px]"
             />
-          </div>
+          </ContactField>
 
-          <div className="flex gap-2 justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => router.push('/dashboard')}
-              disabled={isSubmitting}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              disabled={isSubmitting || !formData.subject.trim() || !formData.message.trim()}
-            >
-              {isSubmitting ? 'Sending...' : 'Send Message'}
-            </Button>
-          </div>
+          <ContactFormActions
+            cancelHref="/dashboard"
+            isSubmitting={isSubmitting}
+            canSubmit={Boolean(formData.subject.trim() && formData.message.trim())}
+          />
         </form>
       </CardContent>
     </Card>

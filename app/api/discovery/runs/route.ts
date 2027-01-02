@@ -1,19 +1,8 @@
-import { createClient } from '@/lib/supabase/server'
+import { withAuth } from '@/lib/api/withAuth'
 import { NextResponse } from 'next/server'
 
-export async function GET() {
+export const GET = withAuth(async (_req, { user, supabase }) => {
   try {
-    const supabase = await createClient()
-
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser()
-
-    if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
     const { data: runs, error } = await supabase
       .from('DISCOVERY_RUNS')
       .select('*')
@@ -31,4 +20,4 @@ export async function GET() {
     console.error('[Discovery Runs] Unexpected error:', error)
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
-}
+})

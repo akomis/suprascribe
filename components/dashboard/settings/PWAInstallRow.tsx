@@ -6,7 +6,7 @@ import { usePWAInstall } from '@/providers/PWAInstallProvider'
 import { Check, Download } from 'lucide-react'
 import * as React from 'react'
 
-const ROW_CLASSNAME = 'w-full justify-start gap-2 text-muted-foreground font-normal'
+const ROW_CLASSNAME = 'w-full justify-start gap-2 text-muted-foreground'
 
 export function PWAInstallRow() {
   const { isInstalled, isIOS, canInstall, promptInstall } = usePWAInstall()

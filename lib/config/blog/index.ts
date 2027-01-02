@@ -1,5 +1,6 @@
 import type { BlogPost, BlogTopic } from './types'
 import { cancelGuides } from './posts/cancel-guides'
+import { serviceCancelGuides } from './posts/cancel-guides-services'
 import { platformGuides } from './posts/platform-guides'
 import { comparisonGuides } from './posts/comparisons'
 import { newsAndData } from './posts/news-and-data'
@@ -15,6 +16,7 @@ export * from './types'
  */
 export const blogPosts: BlogPost[] = [
   ...cancelGuides,
+  ...serviceCancelGuides,
   ...platformGuides,
   ...comparisonGuides,
   ...newsAndData,
